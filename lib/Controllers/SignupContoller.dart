@@ -16,9 +16,8 @@ class SignUpContoller extends GetxController {
   late SharedPreferences _prefs;
   RxString countryDialCode = "+49".obs;
 
-  RxString dialogIconsUrl = "lib/assets/images/signuperrorimage.png"
-      .obs; // lib/assets/images/signuperrorimage.png
-  int dialogButtonColor = 0xff39B54A; // 0xFF8073 for error
+  RxString dialogIconsUrl = "lib/assets/images/signuperrorimage.png".obs;
+  int dialogButtonColor = 0xff39B54A;
   RxString emailAddressErrorText = "".obs;
   RxString nameErrorText = "".obs;
   RxString phoneErrorText = "".obs;
@@ -73,7 +72,7 @@ class SignUpContoller extends GetxController {
             Constants.resendAvailableAt =
                 jsonData['data']['resend_available_at'].toString();
           }
-          Get.toNamed(
+          Get.offNamed(
             AppLinks.otp_verification_screen,
             arguments: {
               "email": emailTextField.value.text.toString(),
@@ -94,11 +93,11 @@ class SignUpContoller extends GetxController {
         Map<String, dynamic> jsonDataError = jsonData['errors'];
         if (jsonDataError.keys.contains('email')) {
           String msg = jsonDataError['email'];
-          Fluttertoast.showToast(msg: msg);
+          // Fluttertoast.showToast(msg: msg);
           return msg;
         } else if (jsonDataError.keys.contains("phone")) {
           String msg = jsonDataError['phone'];
-          Fluttertoast.showToast(msg: msg);
+          // Fluttertoast.showToast(msg: msg);
           return msg;
         } else {}
         return "";

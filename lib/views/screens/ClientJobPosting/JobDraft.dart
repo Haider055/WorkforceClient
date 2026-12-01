@@ -127,6 +127,7 @@ class JobDraftService {
   static Future<void> save({
     required int step,
     Map<String, dynamic>? answers,
+    List<File>? images,
   }) async {
     try {
       if (Constants.selectedServiceId <= 0) return;
@@ -137,7 +138,7 @@ class JobDraftService {
         answers: answers ?? answersFrom(Constants.questionsList),
         title: Constants.jobTitle,
         description: Constants.jobDescription,
-        imagePaths: await _persistImages(Constants.selectedImages),
+        imagePaths: await _persistImages(images ?? Constants.selectedImages),
         address: Constants.jobPostingAddress,
         city: Constants.jobPostingCity,
         state: Constants.jobPostingState,
@@ -390,14 +391,14 @@ class JobDraftService {
     _busy = true;
     try {
       // Questions are fetched fresh — the same call a service tap makes —
-      // and it pushes the title screen when it succeeds.
+      // and it pushes the title screen when it succeeds. The loader is an
+      // overlay, so it stays on top while the screens are pushed below it.
       Commons.showProgressDialog(Get.context!);
       await Get.find<SelectServiceController>()
           .pleaseGetAllServiceQuestions(draft.serviceId, draft.serviceName);
-      Commons.hideProgressDialog();
 
       // Let the title route build so its binding has run.
-      await Future.delayed(const Duration(milliseconds: 350));
+      await Future.delayed(const Duration(milliseconds: 250));
       if (Get.currentRoute != AppLinks.job_title_screen) return;
 
       final baseSteps = Constants.jobPostingSteps;
@@ -414,8 +415,6 @@ class JobDraftService {
         Get.find<JobTitleController>().titleTextField.value.text = draft.title;
       }
 
-      // Step 1 is the title, then one step per question, then
-      // description, photos and address.
       if (step < 2) return;
       if (count > 0) {
         _pendingResume = (
@@ -426,21 +425,23 @@ class JobDraftService {
         Get.to(() => const CheckBoxQuestionsScreen());
       }
       if (step >= count + 2) {
-        await Future.delayed(const Duration(milliseconds: 250));
+        await Future.delayed(const Duration(milliseconds: 200));
         Get.toNamed(AppLinks.job_description_screen);
       }
       if (step >= count + 3) {
-        await Future.delayed(const Duration(milliseconds: 250));
+        await Future.delayed(const Duration(milliseconds: 200));
         Get.toNamed(AppLinks.upload_job_image_screen);
       }
       if (step >= count + 4) {
-        await Future.delayed(const Duration(milliseconds: 250));
+        await Future.delayed(const Duration(milliseconds: 200));
         Get.toNamed(AppLinks.pick_address_screen);
       }
+      // Let the last screen's transition finish before revealing it.
+      await Future.delayed(const Duration(milliseconds: 350));
     } catch (e) {
-      Commons.hideProgressDialog();
       debugPrint('JobDraftService.resume failed: $e');
     } finally {
+      Commons.hideLoadingStepsProgress();
       _busy = false;
     }
   }

@@ -128,12 +128,12 @@ class SelectServiceController extends GetxController
   void init() async {
     isEnabled.value = true;
     Constants.fromWhere = '';
-    await getAllOptionsOfServices();
-    await getNotificationsCount();
     if (Constants.checkProfile) {
       Constants.checkProfile = false;
       await getProfileInfo();
     }
+    await getAllOptionsOfServices();
+    await getNotificationsCount();
     manageIfFcmTokenNotSaved();
     await checkIsLoggedIn();
 
@@ -187,11 +187,12 @@ class SelectServiceController extends GetxController
     if (isLoggedIn.value != "loggedOut") {
       AllChatsContoller controller = Get.put(AllChatsContoller());
       controller.dispose();
-      await getUnredMessagesCount();
       startChatListener();
+      await getUnredMessagesCount();
       manageIfComesFromNotificationClick();
     }
     isLoading.value = false;
+
     // manageIfComesFromNotificationClick();
   }
 
@@ -270,7 +271,15 @@ class SelectServiceController extends GetxController
   }
 
   Future<void> getAllOptionsOfServices() async {
-    allListOptions.value = await pleaseGetAllServices();
+    if (Constants.servicesList.isEmpty) {
+      print("services fetched");
+      allListOptions.value = await pleaseGetAllServices();
+      Constants.servicesList.assignAll(allListOptions);
+    } else {
+      print("services not fetched");
+      allListOptions.clear();
+      allListOptions.assignAll(Constants.servicesList);
+    }
   }
 
   Future<void> getNotificationsCount() async {
@@ -507,6 +516,8 @@ class SelectServiceController extends GetxController
             }
           }
           Constants.questionsList = qList;
+          Constants.radioAddedSubQues = {};
+          Constants.checkBoxAddedSubQues = {};
 
           if (qList.isNotEmpty) {
             isEnabled.value = false;
@@ -797,7 +808,6 @@ class SelectServiceController extends GetxController
               'two_factor_enabled',
               userObj['two_factor_enabled'] ?? false,
             );
-            Fluttertoast.showToast(msg: "profile updates");
             String serverLanguage = userObj['language'];
             String lang = await Commons.getPrefLanguageValue();
             if (serverLanguage != lang) {
@@ -826,7 +836,6 @@ class SelectServiceController extends GetxController
 
   Future<bool> pleaseUpdateLanguage() async {
     try {
-      Fluttertoast.showToast(msg: "language updates");
       String lang = await Commons.getPrefLanguageValue();
       final response = await http
           .post(

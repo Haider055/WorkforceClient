@@ -10,10 +10,14 @@ class Strings {
       AppLocalizations.of(context)!.jobPostText;
   static String myJobsText(BuildContext context) =>
       AppLocalizations.of(context)!.myJobsText;
+  static String okText(BuildContext context) =>
+      AppLocalizations.of(context)!.okText;
   static String galleryText(BuildContext context) =>
       AppLocalizations.of(context)!.galleryText;
   static String cameraText(BuildContext context) =>
       AppLocalizations.of(context)!.cameraText;
+  static String submitText(BuildContext context) =>
+      AppLocalizations.of(context)!.submitText;
   static String yesText(BuildContext context) =>
       AppLocalizations.of(context)!.yesText;
   static String noText(BuildContext context) =>
@@ -42,6 +46,8 @@ class Strings {
       AppLocalizations.of(context)!.userUnblockedText;
   static String alreadyHaveAnAccountText(BuildContext context) =>
       AppLocalizations.of(context)!.alreadyHaveAnAccountText;
+  static String jobTitleMustBeAtLeast(BuildContext context) =>
+      AppLocalizations.of(context)!.jobTitleMustBeAtLeast;
 
   static String uploadPhotosText(BuildContext context) =>
       AppLocalizations.of(context)!.uploadPhotosText;
@@ -57,6 +63,10 @@ class Strings {
       AppLocalizations.of(context)!.updateNowText;
   static String notNowText(BuildContext context) =>
       AppLocalizations.of(context)!.notNowText;
+  static String jobPostedat(BuildContext context) =>
+      AppLocalizations.of(context)!.jobPostedat;
+  static String inprogressText(BuildContext context) =>
+      AppLocalizations.of(context)!.inprogressText;
 
   static String noteText(BuildContext context) =>
       AppLocalizations.of(context)!.noteText;
@@ -265,8 +275,6 @@ class Strings {
       AppLocalizations.of(context)!.yesterdayText;
   static String reject(BuildContext context) =>
       AppLocalizations.of(context)!.rejectText;
-  static String active(BuildContext context) =>
-      AppLocalizations.of(context)!.activeText;
   static String activeWithinText(BuildContext context) =>
       AppLocalizations.of(context)!.activeWithinText;
   static String activeWithinOfText(BuildContext context) =>
@@ -639,6 +647,12 @@ class Strings {
       AppLocalizations.of(context)!.endOrderReason4;
   static String endOrderReason5(BuildContext context) =>
       AppLocalizations.of(context)!.endOrderReason5;
+  static String endOrderReason6(BuildContext context) =>
+      AppLocalizations.of(context)!.endOrderReason6;
+  static String otherReasonHint(BuildContext context) =>
+      AppLocalizations.of(context)!.otherReasonHintText;
+  static String otherReasonRequired(BuildContext context) =>
+      AppLocalizations.of(context)!.otherReasonRequiredText;
   static String nameMustBeAtLeast(BuildContext context) =>
       AppLocalizations.of(context)!.nameMustbeAtleastText;
   static String passwordHasBeenUpdated(BuildContext context) =>

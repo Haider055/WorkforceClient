@@ -307,7 +307,7 @@ class _AllChatsState extends State<AllChats> {
           clipBehavior: Clip.none,
           children: [
             Card(
-              color: const Color(MyColors.colorNeutral100),
+              color: Colors.white38,
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.0.r),
@@ -327,7 +327,7 @@ class _AllChatsState extends State<AllChats> {
                                   ? Padding(
                                       padding: EdgeInsets.all(8.0.r),
                                       child: CircleAvatar(
-                                        radius: 30.r,
+                                        radius: 26.r,
                                         backgroundImage: NetworkImage(
                                             chat.profileImg.toString()),
                                       ),
@@ -374,10 +374,10 @@ class _AllChatsState extends State<AllChats> {
                                       child: Text.rich(TextSpan(
                                     text: chat.tradesmenName ?? "N/A",
                                     style: TextStyle(
-                                        fontSize: 15.0.sp,
+                                        fontSize: 14.0.sp,
                                         color: Colors.black,
-                                        fontWeight: FontWeight.w500),
-                                    children: [],
+                                        fontWeight: FontWeight.w600),
+                                    children: const [],
                                   ))),
                                   Headingdescription(
                                       text: chat.lastMessage == null
@@ -414,8 +414,10 @@ class _AllChatsState extends State<AllChats> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 1.5),
                                   decoration: BoxDecoration(
+                                    color: Color(MyColors.themeRedColor)
+                                        .withValues(alpha: 0.06),
                                     border: Border.all(
-                                      color: Colors.grey,
+                                      color: Colors.white70,
                                       width: 1,
                                     ),
                                     borderRadius: BorderRadius.circular(6),
@@ -423,11 +425,11 @@ class _AllChatsState extends State<AllChats> {
                                   child: Text(
                                     chat.jobTitle ?? "N/A",
                                     textAlign: TextAlign.center,
-                                    maxLines: 1,
+                                    maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 12.5,
+                                      color: Color(MyColors.themeRedColor),
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w500,
                                       fontFamily: 'Poppins',
                                     ),
@@ -449,7 +451,7 @@ class _AllChatsState extends State<AllChats> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                           color: Colors.black,
-                                          fontSize: 13.0.sp,
+                                          fontSize: 12.5.sp,
                                           fontWeight:
                                               chat.unreadCount.value == 0
                                                   ? FontWeight.w400

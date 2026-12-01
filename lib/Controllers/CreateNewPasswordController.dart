@@ -11,7 +11,6 @@ import 'package:http/http.dart' as http;
 
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
-import 'package:workforceclientapp/Others/routes.dart';
 
 class CreateNewPasswordController extends GetxController {
   late SharedPreferences _prefs;
@@ -39,7 +38,7 @@ class CreateNewPasswordController extends GetxController {
     }
   }
 
-  Future<void> pleaseResetPassword(String email) async {
+  Future<bool> pleaseResetPassword(String email) async {
     try {
       final response = await http
           .post(
@@ -61,16 +60,16 @@ class CreateNewPasswordController extends GetxController {
         String msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);
         updatePassword();
-        Get.toNamed(
-          AppLinks.password_updated_screen,
-        );
+        return true;
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
       } else {
         String msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);
+        return false;
       }
     } on TimeoutException {
       //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
@@ -104,7 +103,7 @@ class CreateNewPasswordController extends GetxController {
       if (response.statusCode == 200) {
         String msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);
-        updatePassword();
+        await updatePassword();
         return true;
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(
@@ -129,7 +128,7 @@ class CreateNewPasswordController extends GetxController {
   Future<void> updatePassword() async {
     _prefs = await SharedPreferences.getInstance();
     await _prefs.setString('password', passwordTextField.value.text ?? "");
-    Future.delayed(const Duration(milliseconds: 500), () {
+    Future.delayed(const Duration(milliseconds: 200), () {
       passwordTextField.value.text = "";
       confirmPasswordTextField.value.text = "";
     });

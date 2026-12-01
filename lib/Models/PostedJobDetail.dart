@@ -23,6 +23,7 @@ class PostedJobDetail {
   List<String>? imageList = [];
   String? createdAt;
   String? humanReadableCreatedAt;
+  RxBool isSelected = false.obs;
 
   PostedJobDetail({
     this.id,

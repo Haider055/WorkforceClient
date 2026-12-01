@@ -53,8 +53,6 @@ class NotificationScreenContoller extends GetxController {
 
   void getNotificationList(String cursor) async {
     try {
-      // postedOrders!.postedJobsList.clear();
-      print("called");
       notificationList = await getAllNotificationList(Get.context!, cursor);
       if (notificationList != null) {
         if (notificationList!.notificationsList != null) {
@@ -62,9 +60,6 @@ class NotificationScreenContoller extends GetxController {
             notiList.clear();
           }
           notiList.addAll(notificationList!.notificationsList!);
-          print("lenght");
-          print(notiList.length);
-          // update count
           Constants.unreadNotificationsCount.value = 0;
           for (var i = 0;
               i < notificationList!.notificationsList!.length;

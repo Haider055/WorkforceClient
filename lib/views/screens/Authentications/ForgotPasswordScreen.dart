@@ -13,7 +13,6 @@ import 'package:workforceclientapp/views/widgets/CommonTextField.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
-import 'package:workforceclientapp/views/widgets/RedClickableText.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButton.dart';
 import 'package:get/get.dart';
 
@@ -63,7 +62,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(vertical: 20.0.h),
+                  padding: EdgeInsets.symmetric(vertical: 12.0.h),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -72,7 +71,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
                       Image.asset(
                         "lib/assets/images/forgot_password_image.png",
                         fit: BoxFit.contain,
-                        height: 220.0.h,
+                        height: 200.0.h,
                         width: 167.5.w,
                       ),
                       Padding(
@@ -205,7 +204,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
                                   maxFontSize: 15,
                                   minFontSize: 11,
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 15,
                                     color: Colors.red,
                                     fontWeight: FontWeight.w500,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +8,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Models/CheckBoxQuestion.dart';
 import 'package:workforceclientapp/Models/QuestionOption.dart';
 import 'package:workforceclientapp/Models/RadioQuestion.dart';
@@ -19,6 +22,7 @@ import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart'
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
+import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class CheckBoxQuestionsScreen extends StatefulWidget {
@@ -41,8 +45,23 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
   Map<String, List<int>> radioAddedSubQues = {};
   Map<String, List<int>> checkBoxAddedSubQues = {};
   late SharedPreferences prefs;
+  bool preventNav = false;
 
-  void _nextPage() {
+  /// Text answers are saved once typing pauses, not on every keystroke.
+  Timer? _textDraftTimer;
+
+  void _nextPage() async {
+    if (preventNav) {
+      return;
+    }
+    preventNav = true;
+    Future.delayed(
+      const Duration(milliseconds: 210),
+      () {
+        preventNav = false;
+      },
+    );
+
     if (questionsList.elementAt(_currentIndex).entries.first.key ==
         "checkbox") {
       CheckBoxQuestion ques =
@@ -79,24 +98,35 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
       // prefs.setString('answer1', questionsList.elementAt(_currentIndex))
 
       _pageController.nextPage(
-          duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+          duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
     } else {
       Constants.questionsList = questionsList;
       Constants.currentJobPostingStep.value++;
       JobDraftService.save(step: Constants.currentJobPostingStep.value);
-      Get.toNamed(AppLinks.job_description_screen);
+      await Get.toNamed(AppLinks.job_description_screen);
     }
   }
 
   void _previousPage() {
+    if (preventNav) {
+      return;
+    }
+    preventNav = true;
+    Future.delayed(
+      const Duration(milliseconds: 210),
+      () {
+        preventNav = false;
+      },
+    );
     if (_currentIndex > 0) {
       Constants.currentJobPostingStep.value--;
       JobDraftService.save(step: Constants.currentJobPostingStep.value);
       _pageController.previousPage(
-          duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+          duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
       FocusScope.of(context).unfocus();
     } else {
       Constants.currentJobPostingStep.value--;
+      JobDraftService.save(step: Constants.currentJobPostingStep.value);
       Get.back();
       setState(() {});
       // Get.offNamed(AppLinks.job_title_screen);
@@ -111,9 +141,13 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
     final resume = JobDraftService.takeResume();
     if (resume != null) {
       _currentIndex = resume.index;
-      radioAddedSubQues = resume.radioSubQues;
-      checkBoxAddedSubQues = resume.checkBoxSubQues;
+      Constants.radioAddedSubQues = resume.radioSubQues;
+      Constants.checkBoxAddedSubQues = resume.checkBoxSubQues;
     }
+    // Same map objects as in Constants, so what this screen records outlives
+    // it and is there again when the user comes back from the title screen.
+    radioAddedSubQues = Constants.radioAddedSubQues;
+    checkBoxAddedSubQues = Constants.checkBoxAddedSubQues;
     manageLastJob();
 
     Future.delayed(const Duration(milliseconds: 100), () {
@@ -142,14 +176,14 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
-            leading: Card(
-              color: const Color(MyColors.appbackgroundColor),
-              shadowColor: const Color.fromARGB(158, 219, 219, 219),
-              elevation: 2,
-              shape: const Border(
+            leading: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
                   bottom: BorderSide(
-                      color: Color.fromARGB(147, 203, 203, 203),
-                      style: BorderStyle.solid)),
+                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                ),
+              ),
               child: Center(
                 child: Stack(
                   children: [
@@ -188,31 +222,31 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                     Obx(() {
                       return Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 0),
-                        child: LinearProgressBar(
-                          maxSteps: Constants.jobPostingSteps,
-                          progressType: LinearProgressBar.progressTypeLinear,
-                          minHeight: 6,
+                            horizontal: 10.0.w, vertical: 7.0.h),
+                        child: StepProgressIndicator(
+                          direction: Axis.horizontal,
+                          totalSteps: Constants.jobPostingSteps,
                           currentStep: Constants.currentJobPostingStep.value,
-                          progressColor: const Color(MyColors.themeRedColor),
-                          backgroundColor:
-                              const Color(MyColors.lightSilverColor),
-                          borderRadius: BorderRadius.circular(2),
+                          selectedColor: const Color(MyColors.themeRedColor),
+                          unselectedColor: const Color(MyColors.silverColor)
+                              .withOpacity(0.8),
                         ),
                       );
                     }),
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 5.0.h, right: 15.0.w),
-                        child: Text(
-                          "${Strings.step(Get.context!)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
-                          style: TextStyle(
-                              fontSize: 14.5.sp,
-                              color: const Color(MyColors.midGrayColor)),
+                    Obx(() {
+                      return Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: EdgeInsets.only(top: 0.0.h, right: 15.0.w),
+                          child: Text(
+                            "${Strings.step(Get.context!)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
+                            style: TextStyle(
+                                fontSize: 14.5.sp,
+                                color: const Color(MyColors.midGrayColor)),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                   ],
                 ),
                 Expanded(
@@ -274,7 +308,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                         child: Padding(
                           padding: EdgeInsets.only(left: 25.0.w, right: 12.0.w),
                           child: FullWidthOutlineButton(
-                              text: Strings.back(context),
+                              text: Strings.back(Get.context!),
                               fontsize: 15.0,
                               color: MyColors.themeRedColor,
                               onPressed: () {
@@ -313,13 +347,16 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
         children: [
           Padding(
             padding: EdgeInsets.only(top: 12.0.h, left: 12.0.w, right: 12.0.w),
-            child: HeadingTextW500(
-                text: question.question!,
-                centerAlign: false,
-                size: 20,
-                minSize: 17),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: HeadingTextW600(
+                  text: question.question!,
+                  centerAlign: false,
+                  size: 20,
+                  minSize: 17),
+            ),
           ),
-          SizedBox(height: 12.0.h),
+          SizedBox(height: 6.0.h),
           Align(
             alignment: Alignment.topLeft,
             child: Padding(
@@ -328,8 +365,8 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                   text:
                       question.description == null ? "" : question.description!,
                   centerAlign: false,
-                  size: 16,
-                  minSize: 12),
+                  size: 14,
+                  minSize: 10),
             ),
           ),
           Expanded(
@@ -355,52 +392,111 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
     );
   }
 
+  // ------------------------------------------------------ sub-questions
+  //
+  // A sub-question goes into questionsList as the very same map object that
+  // sits in its option's questionsList, so it is found again by identity.
+  // Stored positions went stale as soon as anything was inserted or removed
+  // in front of them.
+
+  int _indexOf(Map<String, dynamic> question) =>
+      questionsList.indexWhere((q) => identical(q, question));
+
+  /// Options currently chosen on [question]; none for a text question.
+  List<QuestionOption> _chosenOptions(Map<String, dynamic> question) {
+    final entry = question.entries.first;
+    if (entry.key == "checkbox") {
+      CheckBoxQuestion ques = entry.value;
+      return (ques.options ?? const <QuestionOption>[])
+          .where((o) => o.selected)
+          .toList();
+    }
+    if (entry.key == "radio") {
+      RadioQuestion ques = entry.value;
+      return (ques.options ?? const <QuestionOption>[])
+          .where((o) => o.id != null && o.id == ques.selectedOptionId)
+          .toList();
+    }
+    return const [];
+  }
+
+  /// Inserts [option]'s sub-questions after position [at]. Each is followed
+  /// by the sub-questions of answers it still holds from earlier, so nothing
+  /// below it goes missing. Returns the position after the last insert.
+  int _insertSubQuestions(int at, QuestionOption option) {
+    var next = at + 1;
+    for (final sub in option.questionsList) {
+      if (_indexOf(sub) != -1) continue;
+      questionsList.insert(next, sub);
+      Constants.jobPostingSteps++;
+      next++;
+      for (final chosen in _chosenOptions(sub)) {
+        next = _insertSubQuestions(next - 1, chosen);
+      }
+    }
+    return next;
+  }
+
+  /// Removes [option]'s sub-questions together with everything they in turn
+  /// added, wherever they sit in the list now.
+  void _removeSubQuestions(QuestionOption option) {
+    for (final sub in option.questionsList) {
+      if (_indexOf(sub) == -1) continue;
+      for (final chosen in _chosenOptions(sub)) {
+        _removeSubQuestions(chosen);
+      }
+      questionsList.removeAt(_indexOf(sub));
+      Constants.jobPostingSteps--;
+    }
+  }
+
+  int _positionOf(Object question) {
+    final index =
+        questionsList.indexWhere((q) => identical(q.values.first, question));
+    return index == -1 ? _currentIndex : index;
+  }
+
+  void _setCheckboxOption(
+      CheckBoxQuestion question, QuestionOption option, bool selected) {
+    setState(() {
+      option.selected = selected;
+      if (selected) {
+        if (!question.selectedOptionsIds.contains(option.id)) {
+          question.selectedOptions.add(option.optionText!);
+          question.selectedOptionsIds.add(option.id!);
+        }
+        _insertSubQuestions(_positionOf(question), option);
+      } else {
+        question.selectedOptions.remove(option.optionText);
+        question.selectedOptionsIds.remove(option.id);
+        _removeSubQuestions(option);
+      }
+    });
+    JobDraftService.save(step: Constants.currentJobPostingStep.value);
+  }
+
+  void _selectRadioOption(RadioQuestion question, QuestionOption option) {
+    setState(() {
+      for (final previous in question.options ?? const <QuestionOption>[]) {
+        if (previous.id == question.selectedOptionId &&
+            !identical(previous, option)) {
+          _removeSubQuestions(previous);
+        }
+      }
+      question.selectedOption = option.optionText!;
+      question.selectedOptionId = option.id!;
+      _insertSubQuestions(_positionOf(question), option);
+    });
+    JobDraftService.save(step: Constants.currentJobPostingStep.value);
+  }
+
   Widget _buildCheckboxOption(
       QuestionOption option, CheckBoxQuestion question) {
     bool selectAnswer = option.selected;
     return Padding(
       padding: EdgeInsets.all(5.0.r),
       child: GestureDetector(
-        onTap: () {
-          setState(() {
-            option.selected = !option.selected;
-            if (question.selectedOptions.contains(option.optionText)) {
-              question.selectedOptions.remove(option.optionText);
-              question.selectedOptionsIds.remove(option.id);
-            } else {
-              question.selectedOptions.add(option.optionText!);
-              question.selectedOptionsIds.add(option.id!);
-            }
-
-            if (option.selected) {
-              List<int> newIndices = [];
-              List<Map<String, dynamic>> qList = option.questionsList;
-              for (var i = 0; i < qList.length; i++) {
-                int insertIndex = _currentIndex + (i + 1);
-                Constants.jobPostingSteps++;
-                newIndices.add(insertIndex);
-                questionsList.insert(
-                    _currentIndex + (i + 1), qList.elementAt(i));
-              }
-
-              checkBoxAddedSubQues[option.id.toString()] = newIndices;
-            } else {
-              if (checkBoxAddedSubQues.containsKey(option.id.toString())) {
-                List<int> indicesToRemove =
-                    checkBoxAddedSubQues[option.id.toString()]!
-                      ..sort((a, b) => b.compareTo(a));
-                for (var index in indicesToRemove) {
-                  if (index >= 0 && index < questionsList.length) {
-                    questionsList.removeAt(index);
-                    Constants.jobPostingSteps--;
-                  }
-                }
-
-                checkBoxAddedSubQues.remove(option.id.toString());
-              }
-            }
-          });
-        },
+        onTap: () => _setCheckboxOption(question, option, !option.selected),
         child: Card(
           color: Colors.white,
           shape: RoundedRectangleBorder(
@@ -449,48 +545,8 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                     width: 2.0.w,
                   ),
                   value: selectAnswer,
-                  onChanged: (bool? value) {
-                    setState(() {
-                      option.selected = value!;
-                      if (question.selectedOptions
-                          .contains(option.optionText)) {
-                        question.selectedOptions.remove(option.optionText);
-                        question.selectedOptionsIds.remove(option.id);
-                      } else {
-                        question.selectedOptions.add(option.optionText!);
-                        question.selectedOptionsIds.add(option.id!);
-                      }
-
-                      if (value) {
-                        List<Map<String, dynamic>> qList = option.questionsList;
-                        List<int> newIndices = [];
-                        for (var i = 0; i < qList.length; i++) {
-                          int insertIndex = _currentIndex + (i + 1);
-                          Constants.jobPostingSteps++;
-                          newIndices.add(insertIndex);
-                          questionsList.insert(
-                              _currentIndex + (i + 1), qList.elementAt(i));
-                        }
-                        checkBoxAddedSubQues[question.id.toString()] =
-                            newIndices;
-                      } else {
-                        if (checkBoxAddedSubQues
-                            .containsKey(question.id.toString())) {
-                          List<int> indicesToRemove =
-                              checkBoxAddedSubQues[question.id.toString()]!
-                                ..sort((a, b) => b.compareTo(a));
-                          for (var index in indicesToRemove) {
-                            if (index >= 0 && index < questionsList.length) {
-                              questionsList.removeAt(index);
-                              Constants.jobPostingSteps--;
-                            }
-                          }
-
-                          checkBoxAddedSubQues.remove(question.id.toString());
-                        }
-                      }
-                    });
-                  },
+                  onChanged: (bool? value) =>
+                      _setCheckboxOption(question, option, value ?? false),
                   activeColor: const Color(MyColors.themeRedColor),
                 ),
               ),
@@ -504,13 +560,9 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
   Widget _buildMCQOptions(QuestionOption option, RadioQuestion question) {
     String selectAnswer = question.selectedOption.toString();
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectAnswer = option.optionText!;
-          question.selectedOption = option.optionText!;
-          question.selectedOptionId = option.id!;
-        });
-      },
+      // Same path as the radio itself: a tap on the card used to set the
+      // answer without adding or removing its sub-questions.
+      onTap: () => _selectRadioOption(question, option),
       child: Padding(
         padding: EdgeInsets.only(left: 12.0.w, right: 12.0.w),
         child: Card(
@@ -540,38 +592,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                     height: 28.h,
                   )
                 : const SizedBox(),
-            onChanged: (value) {
-              setState(() {
-                selectAnswer = value!;
-                question.selectedOption = option.optionText!;
-                question.selectedOptionId = option.id!;
-
-                if (radioAddedSubQues.containsKey(question.id.toString())) {
-                  List<int> indicesToRemove =
-                      radioAddedSubQues[question.id.toString()]!
-                        ..sort((a, b) => b.compareTo(a));
-                  for (var index in indicesToRemove) {
-                    if (index >= 0 && index < questionsList.length) {
-                      questionsList.removeAt(index);
-                      Constants.jobPostingSteps--;
-                    }
-                  }
-
-                  radioAddedSubQues.remove(question.id.toString());
-                }
-
-                List<Map<String, dynamic>> qList = option.questionsList;
-                List<int> newIndices = [];
-                for (var i = 0; i < qList.length; i++) {
-                  int insertIndex = _currentIndex + (i + 1);
-                  Constants.jobPostingSteps++;
-                  newIndices.add(insertIndex);
-                  questionsList.insert(
-                      _currentIndex + (i + 1), qList.elementAt(i));
-                }
-                radioAddedSubQues[question.id.toString()] = newIndices;
-              });
-            },
+            onChanged: (value) => _selectRadioOption(question, option),
           ),
         ),
       ),
@@ -590,24 +611,26 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
             children: [
               // Question Title
               Padding(
-                padding: EdgeInsets.only(top: 12.0.h, left: 20.0.w),
-                child: HeadingTextW500(
+                padding:
+                    EdgeInsets.only(top: 12.0.h, left: 20.0.w, right: 20.0.w),
+                child: HeadingTextW600(
                   text: question.question ?? '',
                   centerAlign: false,
-                  size: 20,
-                  minSize: 17,
+                  size: 18,
+                  minSize: 15,
                 ),
               ),
               // Question Description
               Padding(
-                padding: EdgeInsets.only(left: 20.0.w, top: 15.0.h),
+                padding:
+                    EdgeInsets.only(left: 20.0.w, top: 10.0.h, right: 20.0.w),
                 child: Headingdescription(
                     text: question.description ?? '',
                     centerAlign: false,
-                    size: 16,
-                    minSize: 12),
+                    size: 14,
+                    minSize: 10),
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 12.h),
               // Options list - scrolls only if needed
               Expanded(
                 child: ListView.builder(
@@ -640,7 +663,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                 child: Padding(
                   padding:
                       EdgeInsets.only(top: 12.0.h, left: 20.0.w, right: 20.0.w),
-                  child: HeadingTextW500(
+                  child: HeadingTextW600(
                       text: question.question!,
                       centerAlign: false,
                       size: 20,
@@ -670,6 +693,12 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                   controller: question.editField(question.editField.value),
                   onChanged: (value) {
                     question.answer = value;
+                    _textDraftTimer?.cancel();
+                    _textDraftTimer =
+                        Timer(const Duration(milliseconds: 500), () {
+                      JobDraftService.save(
+                          step: Constants.currentJobPostingStep.value);
+                    });
                   },
                   cursorColor: const Color(MyColors.themeRedColor),
                   decoration: InputDecoration(

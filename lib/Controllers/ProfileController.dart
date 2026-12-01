@@ -13,7 +13,6 @@ import 'package:http/http.dart' as http;
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
-import 'package:workforceclientapp/views/screens/Authentications/PasswordUpdatedScreen.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
 
 class ProfileController extends GetxController {
@@ -45,11 +44,6 @@ class ProfileController extends GetxController {
         String msg = jsonData['message'];
 
         Fluttertoast.showToast(msg: msg);
-        Get.to(
-          const PasswordUpdatedScreen(),
-          transition: Transition.rightToLeft,
-          duration: const Duration(milliseconds: 500),
-        );
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));

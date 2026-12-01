@@ -7,12 +7,14 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_api_flutter/google_places_api_flutter.dart';
 import 'package:linear_progress_bar/linear_progress_bar.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Controllers/PickAddressController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
+import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 
@@ -28,6 +30,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Constants.currentJobPostingStep.value--;
+          JobDraftService.save(step: Constants.currentJobPostingStep.value);
         }
       },
       child: Scaffold(
@@ -35,14 +38,14 @@ class PickAddressScreen extends GetView<PickAddressController> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width,
-          leading: Card(
-            color: const Color(MyColors.appbackgroundColor),
-            shadowColor: const Color.fromARGB(158, 219, 219, 219),
-            elevation: 2,
-            shape: const Border(
+          leading: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
                 bottom: BorderSide(
-                    color: Color.fromARGB(147, 203, 203, 203),
-                    style: BorderStyle.solid)),
+                    color: Colors.black.withOpacity(0.5), width: 0.2),
+              ),
+            ),
             child: Stack(
               children: [
                 Center(
@@ -97,24 +100,23 @@ class PickAddressScreen extends GetView<PickAddressController> {
 
   Widget _buildProgress(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(10.0.w, 6.h, 10.0.w, 2.h),
+      padding: EdgeInsets.fromLTRB(10.0.w, 7.0.h, 10.0.w, 2.h),
       child: Column(
         children: [
           Obx(() {
-            return LinearProgressBar(
-              maxSteps: Constants.jobPostingSteps,
-              progressType: LinearProgressBar.progressTypeLinear,
-              minHeight: 6,
+            return StepProgressIndicator(
+              direction: Axis.horizontal,
+              totalSteps: Constants.jobPostingSteps,
               currentStep: Constants.currentJobPostingStep.value,
-              progressColor: const Color(MyColors.themeRedColor),
-              backgroundColor: const Color(MyColors.lightSilverColor),
-              borderRadius: BorderRadius.circular(2.r),
+              selectedColor: const Color(MyColors.themeRedColor),
+              unselectedColor:
+                  const Color(MyColors.silverColor).withOpacity(0.8),
             );
           }),
           Align(
             alignment: Alignment.topRight,
             child: Padding(
-              padding: EdgeInsets.only(top: 4.0.h, right: 5.0.w),
+              padding: EdgeInsets.only(top: 7.0.h, right: 5.0.w),
               // The bar was reactive but this label was not.
               child: Obx(() {
                 return Text(
@@ -368,7 +370,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(left: 25.0.w, right: 12.0.w),
+                      padding: EdgeInsets.only(left: 19.0.w, right: 12.0.w),
                       child: FullWidthOutlineButton(
                           text: Strings.back(context),
                           fontsize: 15,
@@ -384,7 +386,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                   ),
                   Expanded(
                       child: Padding(
-                    padding: EdgeInsets.only(left: 12.0.w, right: 25.0.w),
+                    padding: EdgeInsets.only(left: 12.0.w, right: 19.0.w),
                     child: FullWidthButtonPrimary(
                       text: Strings.postJob(context),
                       fontsize: 15,
@@ -503,7 +505,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                         maxLines: 1,
                         minFontSize: 9,
                         maxFontSize: 15,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: Colors.black,
@@ -561,7 +563,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                       maxLines: 1,
                       minFontSize: 9,
                       maxFontSize: 14,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: Colors.black,

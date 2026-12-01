@@ -7,6 +7,7 @@ import 'package:workforceclientapp/Controllers/ProfileController.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/CupertinoProgressDialog.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
+import 'package:workforceclientapp/Others/StepsProgressDialog.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
@@ -61,6 +62,24 @@ class Commons {
         barrierDismissible: false,
       );
     }
+  }
+
+  static OverlayEntry? _stepsLoader;
+
+  /// Full-screen loader that stays above every route, so screens can be
+  /// pushed underneath it. Unlike the dialog loaders, hideProgressDialog
+  /// does not close it: call hideLoadingStepsProgress.
+  static void showLoadingStepsProgress() {
+    if (_stepsLoader != null) return;
+    final overlay = Get.key.currentState?.overlay;
+    if (overlay == null) return;
+    _stepsLoader = OverlayEntry(builder: (_) => const StepsProgressDialog());
+    overlay.insert(_stepsLoader!);
+  }
+
+  static void hideLoadingStepsProgress() {
+    _stepsLoader?.remove();
+    _stepsLoader = null;
   }
 
   static void hideProgressDialog() {
@@ -154,6 +173,30 @@ class Commons {
       Constants.unreadNotificationsCount.value = 0;
       Get.closeAllSnackbars();
       Get.offAllNamed(AppLinks.select_service_screen);
+    }
+  }
+
+  static String formatDate(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return '';
+    try {
+      final d = DateTime.parse(dateStr);
+      const months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
+      ];
+      return '${d.day} ${months[d.month - 1]}, ${d.year}';
+    } catch (_) {
+      return dateStr;
     }
   }
 }

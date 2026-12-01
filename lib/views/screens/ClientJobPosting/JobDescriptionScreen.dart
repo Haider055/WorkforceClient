@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:linear_progress_bar/linear_progress_bar.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -12,7 +14,7 @@ import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
-import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
+import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class JobDescriptionScreen extends GetView<JobDescController> {
@@ -25,6 +27,7 @@ class JobDescriptionScreen extends GetView<JobDescController> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Constants.currentJobPostingStep.value--;
+          JobDraftService.save(step: Constants.currentJobPostingStep.value);
         }
       },
       child: GestureDetector(
@@ -36,14 +39,14 @@ class JobDescriptionScreen extends GetView<JobDescController> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
-            leading: Card(
-              color: const Color(MyColors.appbackgroundColor),
-              shadowColor: const Color.fromARGB(158, 219, 219, 219),
-              elevation: 2,
-              shape: const Border(
+            leading: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
                   bottom: BorderSide(
-                      color: Color.fromARGB(147, 203, 203, 203),
-                      style: BorderStyle.solid)),
+                      color: Colors.black.withValues(alpha: 0.5), width: 0.2),
+                ),
+              ),
               child: Stack(
                 children: [
                   Center(
@@ -76,29 +79,27 @@ class JobDescriptionScreen extends GetView<JobDescController> {
             child: Column(
               children: [
                 Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: Column(
                     children: [
                       Obx(() {
                         return Padding(
                           padding: EdgeInsets.symmetric(
-                              horizontal: 10.0.w, vertical: 0),
-                          child: LinearProgressBar(
-                            maxSteps: Constants.jobPostingSteps,
-                            progressType: LinearProgressBar.progressTypeLinear,
-                            minHeight: 6,
+                              horizontal: 10.0.w, vertical: 7.0.h),
+                          child: StepProgressIndicator(
+                            direction: Axis.horizontal,
+                            totalSteps: Constants.jobPostingSteps,
                             currentStep: Constants.currentJobPostingStep.value,
-                            progressColor: const Color(MyColors.themeRedColor),
-                            backgroundColor:
-                                const Color(MyColors.lightSilverColor),
-                            borderRadius: BorderRadius.circular(2),
+                            selectedColor: const Color(MyColors.themeRedColor),
+                            unselectedColor: const Color(MyColors.silverColor)
+                                .withOpacity(0.8),
                           ),
                         );
                       }),
                       Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: EdgeInsets.only(top: 5.0.h, right: 15.w),
+                          padding: EdgeInsets.only(top: 0.0.h, right: 15.w),
                           // The bar was in an Obx but this label was not, so
                           // the step number never changed.
                           child: Obx(() {
@@ -118,36 +119,38 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                   flex: 16,
                   child: Padding(
                     padding: EdgeInsets.all(12.0.r),
-                    child: Column(
-                      children: [
-                        Card(
-                          color: const Color(MyColors.cardGrayColor50),
-                          elevation: 0,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding:
-                                    EdgeInsets.only(left: 18.0.w, top: 12.0.h),
-                                child: HeadingTextW500(
-                                    text: Strings.description(context),
-                                    centerAlign: false,
-                                    size: 20,
-                                    minSize: 17),
-                              ),
-                              Padding(
-                                padding:
-                                    EdgeInsets.only(left: 18.0.w, top: 5.0.h),
-                                child: Headingdescription(
-                                  text: Strings.tellUsMoreAboutYourNeed(
-                                      Get.context!),
+                    // Scrollable so the 12-line field plus its error line
+                    // cannot overflow on short screens.
+                    child: SingleChildScrollView(
+                      child: Card(
+                        color: const Color(MyColors.cardGrayColor50),
+                        elevation: 0,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(
+                                  left: 18.0.w, top: 12.0.h, right: 18.0.w),
+                              child: HeadingTextW600(
+                                  text: Strings.description(context),
                                   centerAlign: false,
-                                  size: 16,
-                                  minSize: 12,
-                                ),
+                                  size: 20,
+                                  minSize: 17),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.only(
+                                  left: 18.0.w, top: 5.0.h, right: 18.0.w),
+                              child: Headingdescription(
+                                text: Strings.tellUsMoreAboutYourNeed(
+                                    Get.context!),
+                                centerAlign: false,
+                                size: 14,
+                                minSize: 10,
                               ),
-                              Padding(
+                            ),
+                            Obx(() {
+                              return Padding(
                                 padding: EdgeInsets.all(18.0.r),
                                 child: TextField(
                                   maxLines: 12,
@@ -163,6 +166,8 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                                   showCursor: true,
                                   onChanged: (value) {
                                     Constants.jobDescription = value;
+                                    controller.saveDraftSoon();
+                                    controller.errorText.value = '';
                                   },
                                   onSubmitted: (value) {
                                     Constants.jobDescription = value;
@@ -183,6 +188,12 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                                       fillColor:
                                           const Color(MyColors.whiteColor),
                                       filled: true,
+                                      // An empty string still counts as an
+                                      // error to Flutter (red border + blank
+                                      // error line), so pass null instead.
+                                      errorText: controller.errorText.value.isEmpty
+                                          ? null
+                                          : controller.errorText.value,
                                       enabledBorder: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(9.0.r),
@@ -193,16 +204,17 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                                           borderRadius:
                                               BorderRadius.circular(9.0.r),
                                           borderSide: const BorderSide(
-                                              color:
-                                                  Color(MyColors.themeRedColor))),
-                                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(9.0.r), borderSide: const BorderSide(color: Color(MyColors.lightGrayColor)))),
+                                              color: Color(
+                                                  MyColors.themeRedColor))),
+                                      border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(9.0.r),
+                                          borderSide: const BorderSide(color: Color(MyColors.lightGrayColor)))),
                                 ),
-                              ),
-                            ],
-                          ),
+                              );
+                            }),
+                          ],
                         ),
-                        const Spacer(),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -257,9 +269,11 @@ class JobDescriptionScreen extends GetView<JobDescController> {
   void onTextSubmit() {
     try {
       if (Constants.jobDescription.trim().isEmpty) {
+        controller.errorText.value = Strings.writeJobDescription(Get.context!);
         Fluttertoast.showToast(msg: Strings.writeJobDescription(Get.context!));
         return;
       }
+      controller.errorText.value = '';
 
       Constants.currentJobPostingStep.value++;
       JobDraftService.save(step: Constants.currentJobPostingStep.value);
@@ -280,6 +294,17 @@ class JobDescriptionScreen extends GetView<JobDescController> {
 
 class JobDescController extends GetxController {
   final descTextField = TextEditingController().obs;
+  RxString errorText = ''.obs;
+
+  /// The description is saved once typing pauses, not on every keystroke.
+  Timer? _draftTimer;
+
+  void saveDraftSoon() {
+    _draftTimer?.cancel();
+    _draftTimer = Timer(const Duration(milliseconds: 500), () {
+      JobDraftService.save(step: Constants.currentJobPostingStep.value);
+    });
+  }
 
   @override
   void onInit() {
@@ -290,6 +315,7 @@ class JobDescController extends GetxController {
 
   @override
   void onClose() {
+    _draftTimer?.cancel();
     descTextField.value.dispose();
     super.onClose();
   }

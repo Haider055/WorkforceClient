@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Models/Services.dart';
 
 class Constants {
   static const String baseUrl =
@@ -20,8 +21,14 @@ class Constants {
   static String resendAvailableAt = "";
   static String selectedLang = "";
   static bool checkProfile = false;
+  static List<Services> servicesList = [];
 
   static List<Map<String, dynamic>> questionsList = [];
+  // Which sub-questions each answer inserted into questionsList. Kept here,
+  // next to the list, so CheckBoxQuestionsScreen finds them again after
+  // Back to the title screen and Next.
+  static Map<String, List<int>> radioAddedSubQues = {};
+  static Map<String, List<int>> checkBoxAddedSubQues = {};
   static String selectedServiceName = "";
   static String jobTitle = "";
   static int selectedServiceId = 0;

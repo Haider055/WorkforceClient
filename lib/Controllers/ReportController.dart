@@ -63,6 +63,13 @@ class ReportController extends GetxController {
     return isOtherOption(options.value!.reasons[index], index);
   }
 
+  void selectReason(String value) {
+    selectedReason.value = value;
+    if (!showDetailsField) {
+      otherDetailsController.clear();
+    }
+  }
+
   Future<void> submitReport() async {
     if (selectedReason.value.isEmpty) {
       Fluttertoast.showToast(msg: Strings.pleaseselectareason(Get.context!));

@@ -1,6 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 
 class GlowingButton extends StatefulWidget {
@@ -78,8 +77,8 @@ class _GlowingButtonState extends State<GlowingButton>
             maxFontSize: 16,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-                color: const Color(MyColors.whiteColor),
+            style: const TextStyle(
+                color: Color(MyColors.whiteColor),
                 fontSize: 16,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w500),

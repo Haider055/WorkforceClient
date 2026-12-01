@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:linear_progress_bar/linear_progress_bar.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
@@ -12,6 +13,7 @@ import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart'
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
+import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class JobTitleScreen extends GetView<JobTitleController> {
@@ -31,14 +33,12 @@ class JobTitleScreen extends GetView<JobTitleController> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
-            leading: Card(
-              color: const Color(MyColors.appbackgroundColor),
-              shadowColor: const Color.fromARGB(158, 219, 219, 219),
-              elevation: 2,
-              shape: const Border(
-                bottom: BorderSide(
-                  color: Color.fromARGB(147, 203, 203, 203),
-                  style: BorderStyle.solid,
+            leading: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
+                  bottom: BorderSide(
+                      color: Colors.black.withOpacity(0.5), width: 0.2),
                 ),
               ),
               child: Center(
@@ -61,32 +61,29 @@ class JobTitleScreen extends GetView<JobTitleController> {
             child: Column(
               children: [
                 Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: Column(
                     children: [
                       Obx(() {
                         return Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: 10.0.w,
-                            vertical: 0,
+                            vertical: 7.0.h,
                           ),
-                          child: LinearProgressBar(
-                            maxSteps: Constants.jobPostingSteps,
-                            progressType: LinearProgressBar.progressTypeLinear,
-                            minHeight: 6,
+                          child: StepProgressIndicator(
+                            direction: Axis.horizontal,
+                            totalSteps: Constants.jobPostingSteps,
                             currentStep: Constants.currentJobPostingStep.value,
-                            progressColor: const Color(MyColors.themeRedColor),
-                            backgroundColor: const Color(
-                              MyColors.lightSilverColor,
-                            ),
-                            borderRadius: BorderRadius.circular(2),
+                            selectedColor: const Color(MyColors.themeRedColor),
+                            unselectedColor: const Color(MyColors.silverColor)
+                                .withOpacity(0.8),
                           ),
                         );
                       }),
                       Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: EdgeInsets.only(top: 5.0.h, right: 15.0.w),
+                          padding: EdgeInsets.only(top: 0.0.h, right: 15.0.w),
                           // The bar was in an Obx but this label was not, so
                           // "Step 1/4" never changed.
                           child: Obx(() {
@@ -104,7 +101,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                   ),
                 ),
                 Expanded(
-                  flex: 16,
+                  flex: 22,
                   child: Padding(
                     padding: EdgeInsets.all(12.0.r),
                     child: Column(
@@ -122,7 +119,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                                   top: 12.0.h,
                                   right: 18.0.w,
                                 ),
-                                child: HeadingTextW500(
+                                child: HeadingTextW600(
                                   text: Strings.jobTitle(context),
                                   centerAlign: false,
                                   size: 20,
@@ -138,23 +135,17 @@ class JobTitleScreen extends GetView<JobTitleController> {
                                 child: Headingdescription(
                                   text: Strings.jobTitleDesc(context),
                                   centerAlign: false,
-                                  size: 16,
-                                  minSize: 12,
+                                  size: 13,
+                                  minSize: 10,
                                 ),
                               ),
                               Padding(
                                 padding: EdgeInsets.all(18.0.r),
                                 child: TextField(
-                                  maxLines: 2,
+                                  maxLines: 6,
                                   keyboardType: TextInputType.text,
                                   textInputAction: TextInputAction.done,
                                   autofocus: false,
-                                  // `enabled: Constants.titleTVFocus.value`
-                                  // is gone. It was read outside any Obx so
-                                  // it never took effect, and toggling a
-                                  // field's enabled state to kill the
-                                  // keyboard causes its own flicker. A real
-                                  // unfocus does the job.
                                   maxLength: 150,
                                   showCursor: true,
                                   cursorColor: const Color(
@@ -213,7 +204,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                   ),
                 ),
                 Expanded(
-                  flex: 2,
+                  flex: 3,
                   child: Padding(
                     padding: EdgeInsets.all(8.0.r),
                     child: Row(
@@ -276,7 +267,8 @@ class JobTitleScreen extends GetView<JobTitleController> {
       // The 4-step flow skipped this length check; the other one applied it.
       // Keeping that difference, just stated plainly.
       if (Constants.jobPostingSteps != 4 && Constants.jobTitle.length <= 3) {
-        Fluttertoast.showToast(msg: Strings.nameMustBeAtLeast(Get.context!));
+        Fluttertoast.showToast(
+            msg: Strings.jobTitleMustBeAtLeast(Get.context!));
         return;
       }
 
@@ -289,16 +281,10 @@ class JobTitleScreen extends GetView<JobTitleController> {
   }
 
   Future<void> _goNext() async {
-    // Drop focus for real. FocusScope.of(Get.context!).unfocus() leaves the
-    // field's own node focused, so the keyboard was still "owned" by this
-    // screen while the next route pushed — hence the flash.
     FocusManager.instance.primaryFocus?.unfocus();
 
-    // Give the keyboard one frame plus a moment to finish closing before the
-    // push animation starts.
     await Future.delayed(const Duration(milliseconds: 120));
 
-    // Get.to takes a builder; passing the widget itself is the old form.
     Get.to(() => const CheckBoxQuestionsScreen());
   }
 }

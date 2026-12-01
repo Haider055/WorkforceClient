@@ -54,6 +54,22 @@ class BlockController extends GetxController {
     return isLastItem || labelSuggestsOther;
   }
 
+  /// "Tell us more" field is only visible when the "Something else" option is selected.
+  bool get showDetailsField {
+    if (selectedReason.value.isEmpty || options.value == null) return false;
+    final index = options.value!.reasons
+        .indexWhere((r) => r.value == selectedReason.value);
+    if (index == -1) return false;
+    return isOtherOption(options.value!.reasons[index], index);
+  }
+
+  void selectReason(String value) {
+    selectedReason.value = value;
+    if (!showDetailsField) {
+      otherDetailsController.clear();
+    }
+  }
+
   Future<void> submitBlock() async {
     if (selectedReason.value.isEmpty) {
       Fluttertoast.showToast(msg: Strings.pleaseselectareason(Get.context!));
@@ -127,9 +143,8 @@ class BlockController extends GetxController {
             body: jsonEncode(<String, dynamic>{
               'user_id': userId.value,
               'reason': selectedReason.value,
-              'details': otherDetailsController.value.text.isEmpty
-                  ? ''
-                  : otherDetailsController.value.text.trim(),
+              'details':
+                  showDetailsField ? otherDetailsController.text.trim() : '',
             }),
           )
           .timeout(const Duration(seconds: 5));

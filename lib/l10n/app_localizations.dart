@@ -201,7 +201,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelledText.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled'**
+  /// **'CANCELLED'**
   String get cancelledText;
 
   /// No description provided for @loginText.
@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageText;
 
+  /// No description provided for @inprogressText.
+  ///
+  /// In en, this message translates to:
+  /// **'IN PROGRESS'**
+  String get inprogressText;
+
   /// No description provided for @changeLanguageText.
   ///
   /// In en, this message translates to:
@@ -333,7 +339,7 @@ abstract class AppLocalizations {
   /// No description provided for @incorrectPasswordText.
   ///
   /// In en, this message translates to:
-  /// **'incorrect Password'**
+  /// **'Incorrect password'**
   String get incorrectPasswordText;
 
   /// No description provided for @fullNameAddressText.
@@ -351,7 +357,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailAddressNotFoundText.
   ///
   /// In en, this message translates to:
-  /// **'Email Address not Found'**
+  /// **'Email address not found'**
   String get emailAddressNotFoundText;
 
   /// No description provided for @chatBoxIsEmptyText.
@@ -363,13 +369,13 @@ abstract class AppLocalizations {
   /// No description provided for @notificationIsEmptyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Please Login to See You notifications'**
+  /// **'Please login to see your notifications'**
   String get notificationIsEmptyDesc;
 
   /// No description provided for @notificationListEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'Notification List is Empty'**
+  /// **'Notification list is empty'**
   String get notificationListEmptyText;
 
   /// No description provided for @chatBoxIsEmptyDesc.
@@ -399,7 +405,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPasswordErrorText.
   ///
   /// In en, this message translates to:
-  /// **'Both Passwords did not match'**
+  /// **'Both passwords did not match'**
   String get confirmPasswordErrorText;
 
   /// No description provided for @successText.
@@ -417,49 +423,49 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPasswordText.
   ///
   /// In en, this message translates to:
-  /// **'Confirm Password'**
+  /// **'Confirm password'**
   String get confirmPasswordText;
 
   /// No description provided for @createNewPasswordText.
   ///
   /// In en, this message translates to:
-  /// **'Create a New Password'**
+  /// **'Create a new password'**
   String get createNewPasswordText;
 
   /// No description provided for @passwordUpdatedText.
   ///
   /// In en, this message translates to:
-  /// **'Password Updated'**
+  /// **'Password updated'**
   String get passwordUpdatedText;
 
   /// No description provided for @manageAccountText.
   ///
   /// In en, this message translates to:
-  /// **'Manage Account'**
+  /// **'Manage account'**
   String get manageAccountText;
 
   /// No description provided for @managePaswordText.
   ///
   /// In en, this message translates to:
-  /// **'Manage Password'**
+  /// **'Manage password'**
   String get managePaswordText;
 
   /// No description provided for @deleteAccountText.
   ///
   /// In en, this message translates to:
-  /// **'Delete Account'**
+  /// **'Delete account'**
   String get deleteAccountText;
 
   /// No description provided for @deleteMyAaccountText.
   ///
   /// In en, this message translates to:
-  /// **'Delete My Account'**
+  /// **'Delete my account'**
   String get deleteMyAaccountText;
 
   /// No description provided for @updatePasswordText.
   ///
   /// In en, this message translates to:
-  /// **'Update Password'**
+  /// **'Update password'**
   String get updatePasswordText;
 
   /// No description provided for @congratulationsText.
@@ -477,7 +483,7 @@ abstract class AppLocalizations {
   /// No description provided for @completedText.
   ///
   /// In en, this message translates to:
-  /// **'Completed'**
+  /// **'COMPLETED'**
   String get completedText;
 
   /// No description provided for @servicesText.
@@ -591,7 +597,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwodisWrongText.
   ///
   /// In en, this message translates to:
-  /// **'Passwod is Wrong'**
+  /// **'Password is wrong'**
   String get passwodisWrongText;
 
   /// No description provided for @noActiveJobsText.
@@ -699,7 +705,7 @@ abstract class AppLocalizations {
   /// No description provided for @recommendedCraftsmenText.
   ///
   /// In en, this message translates to:
-  /// **'Recommended Craftmen/Agencies'**
+  /// **'Recommended Craftsmen/Agencies'**
   String get recommendedCraftsmenText;
 
   /// No description provided for @getAnswersText.
@@ -729,7 +735,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreCraftmenText.
   ///
   /// In en, this message translates to:
-  /// **'more craftmen.'**
+  /// **'more craftsmen.'**
   String get moreCraftmenText;
 
   /// No description provided for @backText.
@@ -813,7 +819,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseSelectSeviceText.
   ///
   /// In en, this message translates to:
-  /// **'Please Select Sevice!'**
+  /// **'Please select service!'**
   String get pleaseSelectSeviceText;
 
   /// No description provided for @pleaseEntercurrentPasswordText.
@@ -879,7 +885,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseVerifyYourEmailText.
   ///
   /// In en, this message translates to:
-  /// **'Please verify your Email'**
+  /// **'Please verify your email'**
   String get pleaseVerifyYourEmailText;
 
   /// No description provided for @requestUpto10TradesmenText.
@@ -903,13 +909,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendARequestText.
   ///
   /// In en, this message translates to:
-  /// **'Send a request'**
+  /// **'Send requests to more tradesman'**
   String get sendARequestText;
 
   /// No description provided for @noPhotosWereUploadText.
   ///
   /// In en, this message translates to:
-  /// **'No Photos were Uploaded!'**
+  /// **'No photos were uploaded!'**
   String get noPhotosWereUploadText;
 
   /// No description provided for @pleaseLoginToSeeJobsText.
@@ -966,11 +972,23 @@ abstract class AppLocalizations {
   /// **'Block'**
   String get blockText;
 
+  /// No description provided for @submitText.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submitText;
+
   /// No description provided for @unblockText.
   ///
   /// In en, this message translates to:
   /// **'Unblock'**
   String get unblockText;
+
+  /// No description provided for @jobPostedat.
+  ///
+  /// In en, this message translates to:
+  /// **'Job posted at'**
+  String get jobPostedat;
 
   /// No description provided for @jobDescriptionText.
   ///
@@ -987,13 +1005,13 @@ abstract class AppLocalizations {
   /// No description provided for @jobTitleHintText.
   ///
   /// In en, this message translates to:
-  /// **'e.g. I need painter for my House.'**
+  /// **'I need...'**
   String get jobTitleHintText;
 
   /// No description provided for @accountBlockedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Your Account has blocked by Admin'**
+  /// **'Your account has been blocked by admin'**
   String get accountBlockedMessage;
 
   /// No description provided for @accountBlockedDesc.
@@ -1029,7 +1047,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseLoginToSeeChatsText.
   ///
   /// In en, this message translates to:
-  /// **'Please Login to See Your Chats'**
+  /// **'Please login to see your chats'**
   String get pleaseLoginToSeeChatsText;
 
   /// No description provided for @viewPostedJobsText.
@@ -1077,7 +1095,7 @@ abstract class AppLocalizations {
   /// No description provided for @openText.
   ///
   /// In en, this message translates to:
-  /// **'Open'**
+  /// **'OPEN'**
   String get openText;
 
   /// No description provided for @notificationsText.
@@ -1137,31 +1155,31 @@ abstract class AppLocalizations {
   /// No description provided for @endingOrderPageHeadText.
   ///
   /// In en, this message translates to:
-  /// **'Why are you ending this assignment?'**
+  /// **'Why are you canceling this job?'**
   String get endingOrderPageHeadText;
 
   /// No description provided for @endingOrderPageDescText.
   ///
   /// In en, this message translates to:
-  /// **'Your feedback help us to improve AuftragNow even further'**
+  /// **'You will no longer receive applications from tradesmen on this job'**
   String get endingOrderPageDescText;
 
   /// No description provided for @jobhasRemovedText.
   ///
   /// In en, this message translates to:
-  /// **'Your Job has been removed Successfully'**
+  /// **'Your job has been removed successfully'**
   String get jobhasRemovedText;
 
   /// No description provided for @jobhasRemovedandNoActiveText.
   ///
   /// In en, this message translates to:
-  /// **'This Job has been cancelled and no longer Active.'**
+  /// **'This job has been cancelled and no longer active.'**
   String get jobhasRemovedandNoActiveText;
 
   /// No description provided for @somethingWentWrongText.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong!'**
+  /// **'Something went wrong!'**
   String get somethingWentWrongText;
 
   /// No description provided for @messageFailedToSendText.
@@ -1179,7 +1197,7 @@ abstract class AppLocalizations {
   /// No description provided for @somethingWentWrongWhileRemovingJobText.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong while removing Job!'**
+  /// **'Something went wrong while removing job!'**
   String get somethingWentWrongWhileRemovingJobText;
 
   /// No description provided for @somethingWentWrongGettingResultsText.
@@ -1191,25 +1209,25 @@ abstract class AppLocalizations {
   /// No description provided for @somethingWentWrongwhilePickImagesText.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong while picking images!'**
+  /// **'Something went wrong while picking images!'**
   String get somethingWentWrongwhilePickImagesText;
 
   /// No description provided for @somethingWentWrongwhilePickImageText.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong while picking image!'**
+  /// **'Something went wrong while picking image!'**
   String get somethingWentWrongwhilePickImageText;
 
   /// No description provided for @somethingWentWrongwhileLoadingPortfolio.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong while loading portfolio!'**
+  /// **'Something went wrong while loading portfolio!'**
   String get somethingWentWrongwhileLoadingPortfolio;
 
   /// No description provided for @somethingWentWrongwhileLoadingReviews.
   ///
   /// In en, this message translates to:
-  /// **'Something Went Wrong while loading Reviews!'**
+  /// **'Something went wrong while loading reviews!'**
   String get somethingWentWrongwhileLoadingReviews;
 
   /// No description provided for @pickTheBestAndStartWorkText.
@@ -1221,49 +1239,67 @@ abstract class AppLocalizations {
   /// No description provided for @wrongPinText.
   ///
   /// In en, this message translates to:
-  /// **'You Entered Wrong PinCode!'**
+  /// **'You entered the wrong PIN code!'**
   String get wrongPinText;
 
   /// No description provided for @endOrderReason1.
   ///
   /// In en, this message translates to:
-  /// **'I did not find a tradesman on AuftragNow'**
+  /// **'Couldn\'t find any suitable tradesman.'**
   String get endOrderReason1;
 
   /// No description provided for @endOrderReason2.
   ///
   /// In en, this message translates to:
-  /// **'I found a tradesman elsewhere'**
+  /// **'Found someone outside the platform.'**
   String get endOrderReason2;
 
   /// No description provided for @endOrderReason3.
   ///
   /// In en, this message translates to:
-  /// **'I will do the job myself'**
+  /// **'Job is no longer needed.'**
   String get endOrderReason3;
 
   /// No description provided for @endOrderReason4.
   ///
   /// In en, this message translates to:
-  /// **'The job was interrupted'**
+  /// **'Posted the job by mistake.'**
   String get endOrderReason4;
 
   /// No description provided for @endOrderReason5.
   ///
   /// In en, this message translates to:
-  /// **'Other'**
+  /// **'Changed the job requirements.'**
   String get endOrderReason5;
+
+  /// No description provided for @endOrderReason6.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get endOrderReason6;
+
+  /// No description provided for @otherReasonHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe your reason'**
+  String get otherReasonHintText;
+
+  /// No description provided for @otherReasonRequiredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write your reason'**
+  String get otherReasonRequiredText;
 
   /// No description provided for @nameMustbeAtleastText.
   ///
   /// In en, this message translates to:
-  /// **'Name Must be Atleast 4 Characters'**
+  /// **'Name must be at least 4 characters'**
   String get nameMustbeAtleastText;
 
   /// No description provided for @passwordhasbeenupdatedText.
   ///
   /// In en, this message translates to:
-  /// **'Your Password has been Updated.'**
+  /// **'Your password has been updated.'**
   String get passwordhasbeenupdatedText;
 
   /// No description provided for @selectServiceHeadingText.
@@ -1293,7 +1329,7 @@ abstract class AppLocalizations {
   /// No description provided for @findYourAddressText.
   ///
   /// In en, this message translates to:
-  /// **'Find your Address'**
+  /// **'Find your address'**
   String get findYourAddressText;
 
   /// No description provided for @reviewsText.
@@ -1317,13 +1353,13 @@ abstract class AppLocalizations {
   /// No description provided for @cannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'Cannot be Empty'**
+  /// **'Cannot be empty'**
   String get cannotBeEmptyText;
 
   /// No description provided for @recommendationScreenHeadingText.
   ///
   /// In en, this message translates to:
-  /// **'Discover the top Tradesmen near you!'**
+  /// **'Discover the top tradesmen near you!'**
   String get recommendationScreenHeadingText;
 
   /// No description provided for @recommendationScreenDescText.
@@ -1419,7 +1455,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportText.
   ///
   /// In en, this message translates to:
-  /// **'report'**
+  /// **'Report'**
   String get reportText;
 
   /// No description provided for @verifytext.
@@ -1437,19 +1473,19 @@ abstract class AppLocalizations {
   /// No description provided for @otpVerificationScreentext.
   ///
   /// In en, this message translates to:
-  /// **'Enter a Verification code we just sent \non your email address.'**
+  /// **'Enter a verification code we just sent on your email address.'**
   String get otpVerificationScreentext;
 
   /// No description provided for @createNewPasswordDescText.
   ///
   /// In en, this message translates to:
-  /// **'Your new password must be different from \nprevious used password '**
+  /// **'Your new password must be different from previous used password '**
   String get createNewPasswordDescText;
 
   /// No description provided for @forgotPasswordDescText.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t worry! it occurs, Please enter the \nemail address linked with your account.'**
+  /// **'Don\'t worry! it occurs, Please enter the email address linked with your account.'**
   String get forgotPasswordDescText;
 
   /// No description provided for @sendCodeText.
@@ -1701,73 +1737,73 @@ abstract class AppLocalizations {
   /// No description provided for @thisQuestionIsCompulsToAnsText.
   ///
   /// In en, this message translates to:
-  /// **'This Question is compulsory to Answer'**
+  /// **'This question is compulsory to answer'**
   String get thisQuestionIsCompulsToAnsText;
 
   /// No description provided for @toMore10TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 10 tradesmen to get additional asnwers'**
+  /// **'to more 10 tradesmen to get additional answers'**
   String get toMore10TradesmenText;
 
   /// No description provided for @toMore9TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 9 tradesmen to get additional asnwers'**
+  /// **'to more 9 tradesmen to get additional answers'**
   String get toMore9TradesmenText;
 
   /// No description provided for @toMore8TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 8 tradesmen to get additional asnwers'**
+  /// **'to more 8 tradesmen to get additional answers'**
   String get toMore8TradesmenText;
 
   /// No description provided for @toMore7TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 7 tradesmen to get additional asnwers'**
+  /// **'to more 7 tradesmen to get additional answers'**
   String get toMore7TradesmenText;
 
   /// No description provided for @toMore6TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 6 tradesmen to get additional asnwers'**
+  /// **'to more 6 tradesmen to get additional answers'**
   String get toMore6TradesmenText;
 
   /// No description provided for @toMore5TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 5 tradesmen to get additional asnwers'**
+  /// **'to more 5 tradesmen to get additional answers'**
   String get toMore5TradesmenText;
 
   /// No description provided for @toMore4TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 4 tradesmen to get additional asnwers'**
+  /// **'to more 4 tradesmen to get additional answers'**
   String get toMore4TradesmenText;
 
   /// No description provided for @toMore3TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 3 tradesmen to get additional asnwers'**
+  /// **'to more 3 tradesmen to get additional answers'**
   String get toMore3TradesmenText;
 
   /// No description provided for @toMore2TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 2 tradesmen to get additional asnwers'**
+  /// **'to more 2 tradesmen to get additional answers'**
   String get toMore2TradesmenText;
 
   /// No description provided for @toMore1TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 1 tradesmen to get additional asnwers'**
+  /// **'to more 1 tradesmen to get additional answers'**
   String get toMore1TradesmenText;
 
   /// No description provided for @toMore0TradesmenText.
   ///
   /// In en, this message translates to:
-  /// **'to more 0 tradesmen to get additional asnwers'**
+  /// **'to more 0 tradesmen to get additional answers'**
   String get toMore0TradesmenText;
 
   /// No description provided for @mapPermissionDeniedDesc.
@@ -1779,13 +1815,13 @@ abstract class AppLocalizations {
   /// No description provided for @messageNotSentText.
   ///
   /// In en, this message translates to:
-  /// **'Message not Sent'**
+  /// **'Message not sent'**
   String get messageNotSentText;
 
   /// No description provided for @eulaHeading.
   ///
   /// In en, this message translates to:
-  /// **'End User Lisence Agreement'**
+  /// **'End User License Agreement'**
   String get eulaHeading;
 
   /// No description provided for @loadMoreText.
@@ -1845,26 +1881,32 @@ abstract class AppLocalizations {
   /// No description provided for @jobhasbeenCompletedText.
   ///
   /// In en, this message translates to:
-  /// **'Job has been Completed!'**
+  /// **'Job has been completed!'**
   String get jobhasbeenCompletedText;
 
   /// No description provided for @yourJobstartedActiveNowActiveText.
   ///
   /// In en, this message translates to:
-  /// **'Your Job is started and Active Now'**
+  /// **'Your job is started and active now'**
   String get yourJobstartedActiveNowActiveText;
 
   /// No description provided for @chatIsClosedText.
   ///
   /// In en, this message translates to:
-  /// **'Chat is Closed'**
+  /// **'Chat is closed'**
   String get chatIsClosedText;
 
   /// No description provided for @taptoStartConversationText.
   ///
   /// In en, this message translates to:
-  /// **'Tap to Start Conversation'**
+  /// **'Tap to start conversation'**
   String get taptoStartConversationText;
+
+  /// No description provided for @jobTitleMustBeAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title must be atleast 4 characters'**
+  String get jobTitleMustBeAtLeast;
 
   /// No description provided for @goBackText.
   ///
@@ -1977,7 +2019,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerInPickImageText.
   ///
   /// In en, this message translates to:
-  /// **'Disclaimer: Any Legal action can be taken against the user if the photos uploaded are against our terms of service.'**
+  /// **'Disclaimer: any legal action can be taken against the user if the photos uploaded are against our terms of service.'**
   String get disclaimerInPickImageText;
 
   /// No description provided for @updateAppDesc1.
@@ -1995,19 +2037,19 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseagreeToOurTermsAndConditionsText.
   ///
   /// In en, this message translates to:
-  /// **'Please agree To Our Terms And Conditions'**
+  /// **'Please agree to our terms and conditions'**
   String get pleaseagreeToOurTermsAndConditionsText;
 
   /// No description provided for @atLeast8CharactersText.
   ///
   /// In en, this message translates to:
-  /// **'at least 8 characters'**
+  /// **'At least 8 characters'**
   String get atLeast8CharactersText;
 
   /// No description provided for @whyareyoublockinghim.
   ///
   /// In en, this message translates to:
-  /// **'Why are you Blocking him?'**
+  /// **'Why are you blocking him?'**
   String get whyareyoublockinghim;
 
   /// No description provided for @whyareyoureportinghim.
@@ -2043,7 +2085,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseEnterYourEmailText.
   ///
   /// In en, this message translates to:
-  /// **'please Enter Your Email'**
+  /// **'Please enter your email'**
   String get pleaseEnterYourEmailText;
 
   /// No description provided for @reachOutToUsText.
@@ -2061,13 +2103,13 @@ abstract class AppLocalizations {
   /// No description provided for @emailCannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'email Cannot Be Empty'**
+  /// **'Email cannot be empty'**
   String get emailCannotBeEmptyText;
 
   /// No description provided for @newUserText.
   ///
   /// In en, this message translates to:
-  /// **'new user'**
+  /// **'New user'**
   String get newUserText;
 
   /// No description provided for @userText.
@@ -2103,7 +2145,7 @@ abstract class AppLocalizations {
   /// No description provided for @youCanNowLoginText.
   ///
   /// In en, this message translates to:
-  /// **'you can now Login!'**
+  /// **'You can now login!'**
   String get youCanNowLoginText;
 
   /// No description provided for @bycreatingaccountyouAgreetoourText.
@@ -2115,7 +2157,7 @@ abstract class AppLocalizations {
   /// No description provided for @youhavebeenblockedbyUser.
   ///
   /// In en, this message translates to:
-  /// **'You have been blocked by User'**
+  /// **'You have been blocked by user'**
   String get youhavebeenblockedbyUser;
 
   /// No description provided for @youhaveBlockedTheUser.
@@ -2145,19 +2187,19 @@ abstract class AppLocalizations {
   /// No description provided for @nameCannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'name Cannot Be Empty'**
+  /// **'Name cannot be empty'**
   String get nameCannotBeEmptyText;
 
   /// No description provided for @phoneCannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'phone Cannot Be Empty'**
+  /// **'Phone cannot be empty'**
   String get phoneCannotBeEmptyText;
 
   /// No description provided for @passwordCannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'password Cannot Be Empty'**
+  /// **'Password cannot be empty'**
   String get passwordCannotBeEmptyText;
 
   /// No description provided for @youhavenotblockeduser.
@@ -2169,31 +2211,31 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPasswordCannotBeEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'confirm Password Cannot Be Empty'**
+  /// **'Confirm password cannot be empty'**
   String get confirmPasswordCannotBeEmptyText;
 
   /// No description provided for @pleaseEnterValidPhoneText.
   ///
   /// In en, this message translates to:
-  /// **'please enter a valid phone'**
+  /// **'Please enter a valid phone'**
   String get pleaseEnterValidPhoneText;
 
   /// No description provided for @pleaseFollowPasswordRulesText.
   ///
   /// In en, this message translates to:
-  /// **'please Follow Password Rules'**
+  /// **'Please follow password rules'**
   String get pleaseFollowPasswordRulesText;
 
   /// No description provided for @passwordDoNotMatchText.
   ///
   /// In en, this message translates to:
-  /// **'password Do Not Match'**
+  /// **'Passwords do not match'**
   String get passwordDoNotMatchText;
 
   /// No description provided for @typeaMessageText.
   ///
   /// In en, this message translates to:
-  /// **'Type a Message...'**
+  /// **'Type a message...'**
   String get typeaMessageText;
 
   /// No description provided for @howyourExperiencewithtradesman.
@@ -2211,19 +2253,19 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseExplaininyourownWordsText.
   ///
   /// In en, this message translates to:
-  /// **'Please Explain in your own words'**
+  /// **'Please explain in your own words'**
   String get pleaseExplaininyourownWordsText;
 
   /// No description provided for @reviewCannotbeemptyText.
   ///
   /// In en, this message translates to:
-  /// **'review cannot be empty'**
+  /// **'Review cannot be empty'**
   String get reviewCannotbeemptyText;
 
   /// No description provided for @pleaseGiveSomeRatingText.
   ///
   /// In en, this message translates to:
-  /// **'please Give Some Rating'**
+  /// **'Please give some rating'**
   String get pleaseGiveSomeRatingText;
 
   /// No description provided for @discardChangesText.
@@ -2235,7 +2277,7 @@ abstract class AppLocalizations {
   /// No description provided for @areYouSureToEndJobPostingProcessText.
   ///
   /// In en, this message translates to:
-  /// **'are you sure to End Job Posting Process?'**
+  /// **'Are you sure to end job posting process?'**
   String get areYouSureToEndJobPostingProcessText;
 
   /// No description provided for @stepText.
@@ -2313,7 +2355,7 @@ abstract class AppLocalizations {
   /// No description provided for @postingyourJobText.
   ///
   /// In en, this message translates to:
-  /// **'Posting your Job...'**
+  /// **'Posting your job...'**
   String get postingyourJobText;
 
   /// No description provided for @dragtomovePinText.
@@ -2337,13 +2379,13 @@ abstract class AppLocalizations {
   /// No description provided for @uploadFilesFromGalleryText.
   ///
   /// In en, this message translates to:
-  /// **'upload files from Gallery'**
+  /// **'Upload files from gallery'**
   String get uploadFilesFromGalleryText;
 
   /// No description provided for @pleaseLoginToSeeprofileText.
   ///
   /// In en, this message translates to:
-  /// **'Please Login to See Your Profile'**
+  /// **'Please login to see your profile'**
   String get pleaseLoginToSeeprofileText;
 
   /// No description provided for @selectText.
@@ -2355,7 +2397,7 @@ abstract class AppLocalizations {
   /// No description provided for @onlyUsersAllowedToLoginText.
   ///
   /// In en, this message translates to:
-  /// **'Only Users allowed to login'**
+  /// **'Only users allowed to login'**
   String get onlyUsersAllowedToLoginText;
 
   /// No description provided for @requestHasSentText.
@@ -2385,7 +2427,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveReviewText.
   ///
   /// In en, this message translates to:
-  /// **'Give Review'**
+  /// **'Give a review'**
   String get giveReviewText;
 
   /// No description provided for @hiredTradesmanText.
@@ -2415,7 +2457,7 @@ abstract class AppLocalizations {
   /// No description provided for @markAllAsReadText.
   ///
   /// In en, this message translates to:
-  /// **'mark all as read'**
+  /// **'Mark all as read'**
   String get markAllAsReadText;
 
   /// No description provided for @nointerestedTradesmanDescriptionText.
@@ -2433,7 +2475,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRecommendedText.
   ///
   /// In en, this message translates to:
-  /// **'No Recommended'**
+  /// **'No recommended'**
   String get noRecommendedText;
 
   /// No description provided for @youSentRequesttothisTradesmanText.
@@ -2457,7 +2499,7 @@ abstract class AppLocalizations {
   /// No description provided for @postcodeText.
   ///
   /// In en, this message translates to:
-  /// **'postcode'**
+  /// **'Postcode'**
   String get postcodeText;
 
   /// No description provided for @cityText.
@@ -2465,6 +2507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'City'**
   String get cityText;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
 
   /// No description provided for @countryText.
   ///
@@ -2481,13 +2529,13 @@ abstract class AppLocalizations {
   /// No description provided for @therequesthasbeenapproved.
   ///
   /// In en, this message translates to:
-  /// **'The Request has been Accepted, now you an start Chat'**
+  /// **'The request has been accepted, now you can start chat'**
   String get therequesthasbeenapproved;
 
   /// No description provided for @therequesthasbeendeclined.
   ///
   /// In en, this message translates to:
-  /// **'The Request has been Declined'**
+  /// **'The request has been declined'**
   String get therequesthasbeendeclined;
 
   /// No description provided for @weakText.
@@ -2541,7 +2589,7 @@ abstract class AppLocalizations {
   /// No description provided for @filesLargerThan2MBSkippedText.
   ///
   /// In en, this message translates to:
-  /// **'Files more than 2MB are Skipped'**
+  /// **'Files more than 2MB are skipped'**
   String get filesLargerThan2MBSkippedText;
 
   /// No description provided for @youCanOnlyUploadUpTo.
@@ -2571,7 +2619,7 @@ abstract class AppLocalizations {
   /// No description provided for @otpFailedToSentText.
   ///
   /// In en, this message translates to:
-  /// **'OTP failed to Sent'**
+  /// **'OTP failed to send'**
   String get otpFailedToSentText;
 
   /// No description provided for @onlineSnackbarDescText.
@@ -2589,7 +2637,7 @@ abstract class AppLocalizations {
   /// No description provided for @imagesCanBeAddMoreText.
   ///
   /// In en, this message translates to:
-  /// **'images can be add more'**
+  /// **'More images can be added'**
   String get imagesCanBeAddMoreText;
 
   /// No description provided for @searchForServicesText.
@@ -2607,7 +2655,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneNumberCannotbemorethan13digitText.
   ///
   /// In en, this message translates to:
-  /// **'Phone Number Cannot be more than 13 digits'**
+  /// **'Phone number cannot be more than 13 digits'**
   String get phoneNumberCannotbemorethan13digitText;
 
   /// No description provided for @newUpdateAvailableText.

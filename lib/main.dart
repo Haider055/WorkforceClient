@@ -35,9 +35,9 @@ void main() async {
 
   // iOS foreground options
   await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-    alert: false,
-    badge: false,
-    sound: false,
+    alert: true,
+    badge: true,
+    sound: true,
   );
 
   FlutterError.onError = (FlutterErrorDetails details) {

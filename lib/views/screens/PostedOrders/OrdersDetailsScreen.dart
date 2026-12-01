@@ -1,4 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:expandable_text/expandable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -12,7 +13,6 @@ import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:workforceclientapp/Controllers/PostedOrderDetailsController.dart';
 import 'package:workforceclientapp/Models/PostedJobAnswers.dart';
-import 'package:workforceclientapp/Models/RequestedTradesmen.dart';
 import 'package:workforceclientapp/Models/TradesmenRequest.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -46,14 +46,14 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
           backgroundColor: Colors.white,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width.w,
-            leading: Card(
-              color: const Color(MyColors.appbackgroundColor),
-              shadowColor: const Color.fromARGB(158, 219, 219, 219),
-              elevation: 2,
-              shape: const Border(
+            leading: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(
                   bottom: BorderSide(
-                      color: Color.fromARGB(147, 203, 203, 203),
-                      style: BorderStyle.solid)),
+                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                ),
+              ),
               child: Center(
                 child: Stack(
                   children: [
@@ -75,60 +75,63 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                             child: Icon(Icons.arrow_back_ios)),
                       ),
                     ),
-                    controller.isLoading.value
-                        ? const SizedBox()
-                        : controller.postedJobDetail.status!.value ==
-                                    "cancelled" ||
-                                controller.postedJobDetail.status!.value ==
-                                    "completed" ||
-                                controller.postedJobDetail.status!.value ==
-                                    'in_progress'
-                            ? const SizedBox()
-                            : Positioned(
-                                right: 0,
-                                child: PopupMenuButton<int>(
-                                  color: const Color(MyColors.cardBlueColor50),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12.r),
-                                  ),
-                                  onSelected: (value) {
-                                    if (value == 0) {
-                                      try {
-                                        Get.toNamed(
-                                          AppLinks.end_the_order_screen,
-                                          arguments: {
-                                            'jobId':
-                                                controller.postedJobDetail.id,
-                                          },
-                                        );
-                                      } catch (e) {
-                                        throw Exception(e);
-                                      }
-                                    }
-                                  },
-                                  itemBuilder: (context) => [
-                                    PopupMenuItem(
-                                      value: 0,
-                                      child: Row(
-                                        children: [
-                                          SvgPicture.asset(
-                                            "lib/assets/icons/cancelRedIcon.svg",
-                                            fit: BoxFit.contain,
-                                            height: 18.h,
-                                            width: 18.w,
-                                          ),
-                                          SizedBox(width: 10.w),
-                                          Text(Strings.removeJob(context),
-                                              style: const TextStyle(
-                                                  color: Color(
-                                                      MyColors.themeRedColor))),
-                                        ],
-                                      ),
+                    Obx(() {
+                      return controller.isLoading.value
+                          ? const SizedBox()
+                          : controller.postedJobDetail.status!.value ==
+                                      "cancelled" ||
+                                  controller.postedJobDetail.status!.value ==
+                                      "completed" ||
+                                  controller.postedJobDetail.status!.value ==
+                                      'in_progress'
+                              ? const SizedBox()
+                              : Positioned(
+                                  right: 0,
+                                  child: PopupMenuButton<int>(
+                                    color:
+                                        const Color(MyColors.cardBlueColor50),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12.r),
                                     ),
-                                  ],
-                                  icon: const Icon(Icons.more_vert),
-                                ),
-                              ),
+                                    onSelected: (value) {
+                                      if (value == 0) {
+                                        try {
+                                          Get.toNamed(
+                                            AppLinks.end_the_order_screen,
+                                            arguments: {
+                                              'jobId':
+                                                  controller.postedJobDetail.id,
+                                            },
+                                          );
+                                        } catch (e) {
+                                          throw Exception(e);
+                                        }
+                                      }
+                                    },
+                                    itemBuilder: (context) => [
+                                      PopupMenuItem(
+                                        value: 0,
+                                        child: Row(
+                                          children: [
+                                            SvgPicture.asset(
+                                              "lib/assets/icons/cancelRedIcon.svg",
+                                              fit: BoxFit.contain,
+                                              height: 18.h,
+                                              width: 18.w,
+                                            ),
+                                            SizedBox(width: 10.w),
+                                            Text(Strings.cancelJobText(context),
+                                                style: const TextStyle(
+                                                    color: Color(MyColors
+                                                        .themeRedColor))),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                    icon: const Icon(Icons.more_vert),
+                                  ),
+                                );
+                    }),
                   ],
                 ),
               ),
@@ -297,12 +300,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                     orderDetailsView(),
 
                                     // Tab 2: Tradesman
-                                    TradesmenSection(
-                                      jobId: controller.jobId.value,
-                                      jobStatus: controller
-                                              .postedJobDetail.status!.value ??
-                                          "",
-                                    ),
+                                    tradesmanSection(),
                                   ],
                                 ),
                               ),
@@ -391,7 +389,18 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.r),
                   child: SizedBox(
-                      height: 90.r, width: 90.w, child: Image.network(url))),
+                      height: 90.h,
+                      width: 90.w,
+                      child: CachedNetworkImage(
+                        imageUrl: url,
+                        fit: BoxFit.cover,
+                        errorWidget: (context, url, error) => SvgPicture.asset(
+                          "lib/assets/images/tradesmenplaceholdericon.svg",
+                          fit: BoxFit.cover,
+                          height: 90.h,
+                          width: 90.w,
+                        ),
+                      ))),
             ),
           ],
         ),
@@ -469,19 +478,19 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         children: [
                           Row(
                             children: [
-                              GestureDetector(
-                                onTap: () {
-                                  try {
-                                    Get.toNamed(
-                                        AppLinks.tradesmen_detail_screen,
-                                        arguments: {
-                                          'tradesmenId': tradesman.id ?? "-1"
-                                        });
-                                  } catch (e) {
-                                    throw Exception(e);
-                                  }
-                                },
-                                child: Flexible(
+                              Flexible(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    try {
+                                      Get.toNamed(
+                                          AppLinks.tradesmen_detail_screen,
+                                          arguments: {
+                                            'tradesmenId': tradesman.id ?? "-1"
+                                          });
+                                    } catch (e) {
+                                      throw Exception(e);
+                                    }
+                                  },
                                   child: Text(
                                     tradesman.companyName != null &&
                                             tradesman.companyName!.isNotEmpty
@@ -607,14 +616,10 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                             textColor: MyColors.whiteColor,
                             onPressed: () async {
                               if (review == null) {
-                                await Get.toNamed(AppLinks.review_screen,
-                                    arguments: {
-                                      'jobPostingId': controller.jobId.value,
-                                      'tradesmenId': tradesman.id,
-                                    });
-                                // Refresh in case a review was submitted.
-                                controller
-                                    .getJobContact(controller.jobId.value);
+                                Get.toNamed(AppLinks.review_screen, arguments: {
+                                  'jobPostingId': controller.jobId.value,
+                                  'tradesmenId': tradesman.id,
+                                });
                               }
                             },
                           ),
@@ -629,148 +634,148 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
     });
   }
 
-  Future<bool> updateReviewDialog({
-    required int jobPostingId,
-    required int revieweeId,
-    required int id,
-    required int rating,
-    required String comment,
-  }) async {
-    int updatedRating = rating;
-    String updatedComment = comment;
+  // Future<bool> updateReviewDialog({
+  //   required int jobPostingId,
+  //   required int revieweeId,
+  //   required int id,
+  //   required int rating,
+  //   required String comment,
+  // }) async {
+  //   int updatedRating = rating;
+  //   String updatedComment = comment;
 
-    final bool? confirmed = await showDialog<bool>(
-      context: Get.context!,
-      barrierDismissible: true,
-      builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
-        insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                Strings.howwouldYourateTradesmenText(dialogContext),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 17.sp,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Poppins',
-                  color: const Color(MyColors.blackColor),
-                ),
-              ),
-              SizedBox(height: 10.h),
-              Text(
-                Strings.howyourExperiencewithtradesman(dialogContext),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontFamily: 'Poppins',
-                  color: const Color(MyColors.darkGrayColor),
-                  height: 1.4,
-                ),
-              ),
-              SizedBox(height: 16.h),
-              RatingBar.builder(
-                initialRating: updatedRating.toDouble(),
-                minRating: 1,
-                direction: Axis.horizontal,
-                allowHalfRating: false,
-                itemCount: 5,
-                glowColor: Colors.amber,
-                itemSize: 40.r,
-                itemPadding: EdgeInsets.symmetric(horizontal: 2.0.r),
-                itemBuilder: (context, _) => const Icon(
-                  Icons.star,
-                  color: Color(MyColors.infoYellowColor),
-                ),
-                onRatingUpdate: (value) => updatedRating = value.toInt(),
-              ),
-              SizedBox(height: 16.h),
-              TextField(
-                maxLines: 4,
-                onChanged: (value) => updatedComment = value,
-                cursorColor: const Color(MyColors.themeRedColor),
-                decoration: InputDecoration(
-                  hintText: Strings.pleaseExplaininyourownWords(dialogContext),
-                  hintStyle: TextStyle(
-                    fontSize: 14.sp,
-                    color: const Color(MyColors.midGrayColor),
-                    fontWeight: FontWeight.w400,
-                  ),
-                  fillColor: const Color(MyColors.whiteColor),
-                  filled: true,
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9.0.r),
-                    borderSide:
-                        const BorderSide(color: Color(MyColors.lightGrayColor)),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9.0.r),
-                    borderSide:
-                        const BorderSide(color: Color(MyColors.lightGrayColor)),
-                  ),
-                ),
-              ),
-              SizedBox(height: 24.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: FullWidthOutlineButton(
-                      text: Strings.cancelText(dialogContext),
-                      fontsize: 14,
-                      color: MyColors.colorNeutral700,
-                      onPressed: () => Navigator.of(dialogContext).pop(false),
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: FullWidthButtonPrimary(
-                      text: Strings.giveReview(dialogContext),
-                      fontsize: 14,
-                      color: MyColors.themeRedColor,
-                      onPressed: () {
-                        if (updatedRating == 0) {
-                          Fluttertoast.showToast(
-                              msg: Strings.pleaseGiveSomeRatingText(
-                                  dialogContext));
-                          return;
-                        }
-                        if (updatedComment.isEmpty) {
-                          Fluttertoast.showToast(
-                              msg: Strings.reviewCannotbeemptyText(
-                                  dialogContext));
-                          return;
-                        }
-                        Navigator.of(dialogContext).pop(true);
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  //   final bool? confirmed = await showDialog<bool>(
+  //     context: Get.context!,
+  //     barrierDismissible: true,
+  //     builder: (dialogContext) => Dialog(
+  //       backgroundColor: Colors.white,
+  //       insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+  //       shape:
+  //           RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+  //       child: SingleChildScrollView(
+  //         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+  //         child: Column(
+  //           mainAxisSize: MainAxisSize.min,
+  //           children: [
+  //             Text(
+  //               Strings.howwouldYourateTradesmenText(dialogContext),
+  //               textAlign: TextAlign.center,
+  //               style: TextStyle(
+  //                 fontSize: 17.sp,
+  //                 fontWeight: FontWeight.w600,
+  //                 fontFamily: 'Poppins',
+  //                 color: const Color(MyColors.blackColor),
+  //               ),
+  //             ),
+  //             SizedBox(height: 10.h),
+  //             Text(
+  //               Strings.howyourExperiencewithtradesman(dialogContext),
+  //               textAlign: TextAlign.center,
+  //               style: TextStyle(
+  //                 fontSize: 14.sp,
+  //                 fontFamily: 'Poppins',
+  //                 color: const Color(MyColors.darkGrayColor),
+  //                 height: 1.4,
+  //               ),
+  //             ),
+  //             SizedBox(height: 16.h),
+  //             RatingBar.builder(
+  //               initialRating: updatedRating.toDouble(),
+  //               minRating: 1,
+  //               direction: Axis.horizontal,
+  //               allowHalfRating: false,
+  //               itemCount: 5,
+  //               glowColor: Colors.amber,
+  //               itemSize: 40.r,
+  //               itemPadding: EdgeInsets.symmetric(horizontal: 2.0.r),
+  //               itemBuilder: (context, _) => const Icon(
+  //                 Icons.star,
+  //                 color: Color(MyColors.infoYellowColor),
+  //               ),
+  //               onRatingUpdate: (value) => updatedRating = value.toInt(),
+  //             ),
+  //             SizedBox(height: 16.h),
+  //             TextField(
+  //               maxLines: 4,
+  //               onChanged: (value) => updatedComment = value,
+  //               cursorColor: const Color(MyColors.themeRedColor),
+  //               decoration: InputDecoration(
+  //                 hintText: Strings.pleaseExplaininyourownWords(dialogContext),
+  //                 hintStyle: TextStyle(
+  //                   fontSize: 14.sp,
+  //                   color: const Color(MyColors.midGrayColor),
+  //                   fontWeight: FontWeight.w400,
+  //                 ),
+  //                 fillColor: const Color(MyColors.whiteColor),
+  //                 filled: true,
+  //                 focusedBorder: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(9.0.r),
+  //                   borderSide:
+  //                       const BorderSide(color: Color(MyColors.lightGrayColor)),
+  //                 ),
+  //                 border: OutlineInputBorder(
+  //                   borderRadius: BorderRadius.circular(9.0.r),
+  //                   borderSide:
+  //                       const BorderSide(color: Color(MyColors.lightGrayColor)),
+  //                 ),
+  //               ),
+  //             ),
+  //             SizedBox(height: 24.h),
+  //             Row(
+  //               children: [
+  //                 Expanded(
+  //                   child: FullWidthOutlineButton(
+  //                     text: Strings.cancelText(dialogContext),
+  //                     fontsize: 14,
+  //                     color: MyColors.colorNeutral700,
+  //                     onPressed: () => Navigator.of(dialogContext).pop(false),
+  //                   ),
+  //                 ),
+  //                 SizedBox(width: 12.w),
+  //                 Expanded(
+  //                   child: FullWidthButtonPrimary(
+  //                     text: Strings.giveReview(dialogContext),
+  //                     fontsize: 14,
+  //                     color: MyColors.themeRedColor,
+  //                     onPressed: () {
+  //                       if (updatedRating == 0) {
+  //                         Fluttertoast.showToast(
+  //                             msg: Strings.pleaseGiveSomeRatingText(
+  //                                 dialogContext));
+  //                         return;
+  //                       }
+  //                       if (updatedComment.isEmpty) {
+  //                         Fluttertoast.showToast(
+  //                             msg: Strings.reviewCannotbeemptyText(
+  //                                 dialogContext));
+  //                         return;
+  //                       }
+  //                       Navigator.of(dialogContext).pop(true);
+  //                     },
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
 
-    if (confirmed != true) return false;
+  //   if (confirmed != true) return false;
 
-    Commons.showProgressDialog(Get.context!);
-    var res = await controller.pleaseUpdateReview(
-        id, updatedComment, jobPostingId, revieweeId, updatedRating);
-    Commons.hideProgressDialog();
-    if (res) {
-      controller.jobContact.value!.tradesmanReview!.comment.value =
-          updatedComment;
-      controller.jobContact.value!.tradesmanReview!.rating.value =
-          updatedRating;
-    }
-    return true;
-  }
+  //   Commons.showProgressDialog(Get.context!);
+  //   var res = await controller.pleaseUpdateReview(
+  //       id, updatedComment, jobPostingId, revieweeId, updatedRating);
+  //   Commons.hideProgressDialog();
+  //   if (res) {
+  //     controller.jobContact.value!.tradesmanReview!.comment.value =
+  //         updatedComment;
+  //     controller.jobContact.value!.tradesmanReview!.rating.value =
+  //         updatedRating;
+  //   }
+  //   return true;
+  // }
 
   Widget orderDetailsView() {
     return SingleChildScrollView(
@@ -778,7 +783,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
         children: [
           Padding(
             padding: EdgeInsets.only(
-                top: 20.0.h, bottom: 7.0.h, left: 18.r, right: 18.r),
+                top: 20.0.h, bottom: 7.0.h, left: 18.w, right: 18.w),
             child: HeadingTextW600(
                 text: controller.postedJobDetail.serviceName ?? "N/A",
                 centerAlign: false,
@@ -838,7 +843,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                   width: 6.0.w,
                                 ),
                                 Headingdescription(
-                                    text: Strings.active(Get.context!),
+                                    text: Strings.inprogressText(Get.context!),
                                     centerAlign: false,
                                     size: 12,
                                     minSize: 9)
@@ -883,6 +888,23 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 ),
                 ),
               ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.topLeft,
+            child: Padding(
+              padding: EdgeInsets.only(left: 18.0.w),
+              child: AutoSizeText(
+                  "${Strings.jobPostedat(Get.context!)}: ${Commons.formatDate(controller.postedJobDetail.createdAt ?? "")}",
+                  textAlign: TextAlign.start,
+                  maxFontSize: 12,
+                  minFontSize: 10,
+                  style: TextStyle(
+                    color: const Color(MyColors.blackColor80),
+                    fontSize: 12.sp, // responsive font size
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Poppins',
+                  )),
             ),
           ),
           controller.postedJobDetail.status!.value == 'completed'
@@ -1105,8 +1127,87 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         ),
                       );
           }),
+          Obx(() {
+            return controller.postedJobDetail.status!.value == "cancelled" ||
+                    controller.postedJobDetail.status!.value == "completed" ||
+                    controller.postedJobDetail.status!.value == 'in_progress'
+                ? const SizedBox()
+                : Padding(
+                    padding: EdgeInsets.only(
+                        left: 14.0.w, right: 14.0.w, top: 10.0.h),
+                    child: GestureDetector(
+                      onTap: () async {
+                        try {
+                          if (controller
+                                  .postedJobDetail.tradespersonRequestsCount ==
+                              null) {
+                            Fluttertoast.showToast(
+                                msg: Strings.somethingWentWrong(Get.context!));
+                            return;
+                          }
+                          int remainingReqCount = controller
+                              .getRemainingTrademenRequests(int.parse(controller
+                                  .postedJobDetail
+                                  .tradespersonRequestsCount!
+                                  .value));
+                          await Get.toNamed(
+                            AppLinks.job_recommendations,
+                            arguments: {
+                              'jobId': controller.postedJobDetail.id,
+                              'remainingRequeststoSend': remainingReqCount,
+                              'fromWhere': 'orderDetail',
+                              'index': controller.jobIndex
+                            },
+                          );
+                          // controller.postedJobDetail
+                          //         .tradespersonRequestsCount!.value =
+                          //     Constants.remainingRequestsCount.toString();
+                          // Constants.remainingRequestsCount = 0;
+                        } catch (e) {
+                          throw Exception(e);
+                        }
+                      },
+                      child: Card(
+                        elevation: 0,
+                        color: const Color(MyColors.themeRedColor)
+                            .withValues(alpha: 0.09),
+                        child: Padding(
+                          padding: EdgeInsets.all(11.0.r),
+                          child: Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.send_to_mobile_outlined,
+                                  color: Color(MyColors.themeRedColor),
+                                ),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Expanded(
+                                  child: AutoSizeText(
+                                      Strings.sendARequestText(Get.context!),
+                                      minFontSize: 10,
+                                      maxFontSize: 13,
+                                      maxLines: 2,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: const Color(
+                                              MyColors.themeRedColor),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: 'Poppins')),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+          }),
           Padding(
-            padding: EdgeInsets.only(left: 14.0.w, right: 14.0.w, top: 12.0.h),
+            padding: EdgeInsets.only(left: 14.0.w, right: 14.0.w, top: 10.0.h),
             child: Card(
               elevation: 0,
               color: const Color(MyColors.cardGrayColor50),
@@ -1133,8 +1234,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         child: HeadingTextW500(
                             text: Strings.jobTitle(Get.context!),
                             centerAlign: false,
-                            size: 15,
-                            minSize: 12),
+                            size: 16,
+                            minSize: 13),
                       ),
                     ),
                     Align(
@@ -1155,8 +1256,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         child: HeadingTextW500(
                             text: Strings.jobDescription(Get.context!),
                             centerAlign: false,
-                            size: 15,
-                            minSize: 12),
+                            size: 16,
+                            minSize: 13),
                       ),
                     ),
                     Align(
@@ -1513,132 +1614,6 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               ),
             ),
           ),
-          Obx(() {
-            return controller.postedJobDetail.status!.value == "cancelled" ||
-                    controller.postedJobDetail.status!.value == "completed" ||
-                    controller.postedJobDetail.status!.value == 'in_progress'
-                ? const SizedBox()
-                : Padding(
-                    padding: EdgeInsets.all(14.0.r),
-                    child: Card(
-                      elevation: 0,
-                      color: const Color(MyColors.cardGrayColor200),
-                      child: Padding(
-                        padding: EdgeInsets.all(16.0.r),
-                        child: Center(
-                          child: Row(
-                            children: [
-                              Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 4.0.w, right: 12.0.w),
-                                  child: SvgPicture.asset(
-                                      "lib/assets/icons/informationLogo.svg",
-                                      height: 24.0.h,
-                                      width: 24.0.w)),
-                              Expanded(
-                                child: GestureDetector(
-                                    onTap: () async {
-                                      try {
-                                        if (controller.postedJobDetail
-                                                .tradespersonRequestsCount ==
-                                            null) {
-                                          Fluttertoast.showToast(
-                                              msg: Strings.somethingWentWrong(
-                                                  Get.context!));
-                                          return;
-                                        }
-                                        int remainingReqCount = controller
-                                            .getRemainingTrademenRequests(
-                                                int.parse(controller
-                                                    .postedJobDetail
-                                                    .tradespersonRequestsCount!
-                                                    .value));
-                                        await Get.toNamed(
-                                          AppLinks.job_recommendations,
-                                          arguments: {
-                                            'jobId':
-                                                controller.postedJobDetail.id,
-                                            'remainingRequeststoSend':
-                                                remainingReqCount,
-                                            'fromWhere': 'orderDetail',
-                                            'index': controller.jobIndex
-                                          },
-                                        );
-                                        // controller.postedJobDetail
-                                        //         .tradespersonRequestsCount!.value =
-                                        //     Constants.remainingRequestsCount.toString();
-                                        // Constants.remainingRequestsCount = 0;
-                                      } catch (e) {
-                                        throw Exception(e);
-                                      }
-                                    },
-                                    child: RichText(
-                                      text: TextSpan(
-                                        text: '',
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 13.sp),
-                                        children: <TextSpan>[
-                                          TextSpan(
-                                            text:
-                                                '${Strings.sendARequestText(Get.context!)} ',
-                                            style: TextStyle(
-                                                fontFamily: 'Poppins',
-                                                fontSize: 13.sp,
-                                                fontWeight: FontWeight.bold,
-                                                color: const Color(
-                                                    MyColors.themeRedColor)),
-                                          ),
-                                          TextSpan(
-                                            text: controller.getRemainingTrademenRequests(
-                                                        int.parse(controller
-                                                            .postedJobDetail
-                                                            .tradespersonRequestsCount!
-                                                            .value)) ==
-                                                    0
-                                                ? Strings.toMore0TradesmenText(
-                                                    Get.context!)
-                                                : controller.getRemainingTrademenRequests(
-                                                            int.parse(controller
-                                                                .postedJobDetail
-                                                                .tradespersonRequestsCount!
-                                                                .value)) ==
-                                                        1
-                                                    ? Strings.toMore1TradesmenText(Get.context!)
-                                                    : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 2
-                                                        ? Strings.toMore2TradesmenText(Get.context!)
-                                                        : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 3
-                                                            ? Strings.toMore3TradesmenText(Get.context!)
-                                                            : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 4
-                                                                ? Strings.toMore4TradesmenText(Get.context!)
-                                                                : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 5
-                                                                    ? Strings.toMore5TradesmenText(Get.context!)
-                                                                    : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 6
-                                                                        ? Strings.toMore6TradesmenText(Get.context!)
-                                                                        : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 7
-                                                                            ? Strings.toMore7TradesmenText(Get.context!)
-                                                                            : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 8
-                                                                                ? Strings.toMore8TradesmenText(Get.context!)
-                                                                                : controller.getRemainingTrademenRequests(int.parse(controller.postedJobDetail.tradespersonRequestsCount!.value)) == 9
-                                                                                    ? Strings.toMore9TradesmenText(Get.context!)
-                                                                                    : Strings.toMore10TradesmenText(Get.context!),
-                                            style: TextStyle(
-                                                color: Colors.black,
-                                                fontSize: 13.sp,
-                                                fontWeight: FontWeight.w400,
-                                                fontFamily: 'Poppins'),
-                                          ),
-                                        ],
-                                      ),
-                                    )),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-          }),
         ],
       ),
     );
@@ -1724,7 +1699,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   Expanded(
                     child: FullWidthOutlineButton(
                       text: Strings.noText(dialogContext),
-                      fontsize: 14,
+                      fontsize: 16,
                       color: MyColors.colorNeutral700,
                       onPressed: () => Navigator.of(dialogContext).pop(false),
                     ),
@@ -1733,7 +1708,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   Expanded(
                     child: FullWidthButtonPrimary(
                       text: Strings.yesText(dialogContext),
-                      fontsize: 14,
+                      fontsize: 16,
                       color: MyColors.themeRedColor,
                       onPressed: () {
                         completeTheJob();
@@ -1785,52 +1760,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
       throw Exception(e);
     }
   }
-}
 
-class TradesmenSection extends StatefulWidget {
-  final int jobId;
-  final String jobStatus;
-  const TradesmenSection(
-      {super.key, required this.jobId, required this.jobStatus});
-
-  @override
-  State<TradesmenSection> createState() => _TradesmenSectionState();
-}
-
-class _TradesmenSectionState extends State<TradesmenSection> {
-  bool isLoading = true.obs();
-  String applicationStatus = "All";
-  int allOptionColor = MyColors.cardSkyColor100;
-  int acceptedOptionColor = MyColors.colorNeutral100;
-  int allOptionTextColor = MyColors.cardSkyColor700;
-  int acceptedOptionTextColor = MyColors.colorNeutral700;
-  RequestedTradesmen? requestedTradesmen;
-  final PostedOrderDetailsController controller =
-      Get.put(PostedOrderDetailsController());
-
-  void getTradesmenList() async {
-    if (widget.jobId != -1) {
-      isLoading = true.obs();
-      requestedTradesmen = await controller.pleaseGetTradesmenRequestsList(
-          widget.jobId, applicationStatus, context);
-      if (requestedTradesmen != null) {
-        setState(() {
-          isLoading = false.obs();
-        });
-      }
-    } else {
-      // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    getTradesmenList();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget tradesmanSection() {
     return SingleChildScrollView(
       child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -1839,97 +1770,40 @@ class _TradesmenSectionState extends State<TradesmenSection> {
   }
 
   Widget _buildInterstedTradesmenView() {
-    return Column(
-      children: [
-        Align(
-          alignment: Alignment.topLeft,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 12.0),
-            child: HeadingTextW600(
-                text: Strings.reviewApplicants(context),
-                centerAlign: false,
-                size: 16,
-                minSize: 13),
+    return Obx(() {
+      final applicationStatus = controller.applicationStatus.value;
+      final requestedTradesmen = controller.requestedTradesmen.value;
+      final allSelected = applicationStatus == "All";
+      final allOptionColor =
+          allSelected ? MyColors.cardSkyColor100 : MyColors.colorNeutral100;
+      final allOptionTextColor =
+          allSelected ? MyColors.cardSkyColor700 : MyColors.colorNeutral700;
+      final acceptedOptionColor =
+          allSelected ? MyColors.colorNeutral100 : MyColors.cardSkyColor100;
+      final acceptedOptionTextColor =
+          allSelected ? MyColors.colorNeutral700 : MyColors.cardSkyColor700;
+      return Column(
+        children: [
+          Align(
+            alignment: Alignment.topLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 12.0),
+              child: HeadingTextW600(
+                  text: Strings.reviewApplicants(Get.context!),
+                  centerAlign: false,
+                  size: 16,
+                  minSize: 13),
+            ),
           ),
-        ),
-        Padding(
-          padding: EdgeInsets.only(top: 12.0.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              GestureDetector(
-                onTap: () {
-                  try {
-                    if (applicationStatus == "All") {
-                      return;
-                    }
-                    setState(() {
-                      allOptionColor = MyColors.cardSkyColor100;
-                      allOptionTextColor = MyColors.cardSkyColor700;
-                      acceptedOptionColor = MyColors.colorNeutral100;
-                      acceptedOptionTextColor = MyColors.colorNeutral700;
-                      applicationStatus = "All";
-                    });
-                    getTradesmenList();
-                  } catch (e) {
-                    throw Exception(e);
-                  }
-                },
-                child: Card(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.r)),
-                  color: Color(allOptionColor),
-                  child: Padding(
-                    padding: EdgeInsets.all(4.0.r),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          applicationStatus == "All"
-                              ? "lib/assets/icons/ticklogoblue.svg"
-                              : "lib/assets/icons/ticklogoblack.svg",
-                          height: 14.h,
-                          width: 14.w,
-                          fit: BoxFit.contain,
-                        ),
-                        SizedBox(
-                          width: 4.0.w,
-                        ),
-                        Text(Strings.allText(context),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: Color(allOptionTextColor),
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: 'Poppins')),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(left: 6.0.w),
-                child: GestureDetector(
-                  onTap: () async {
+          Padding(
+            padding: EdgeInsets.only(top: 12.0.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {
                     try {
-                      if (applicationStatus == "chat") {
-                        return;
-                      }
-                      acceptedOptionColor = MyColors.cardSkyColor100;
-                      acceptedOptionTextColor = MyColors.cardSkyColor700;
-                      allOptionColor = MyColors.colorNeutral100;
-                      allOptionTextColor = MyColors.colorNeutral700;
-                      setState(() {
-                        isLoading = true.obs();
-                      });
-                      await Future.delayed(
-                        const Duration(milliseconds: 400),
-                        () {},
-                      );
-                      isLoading = false.obs();
-                      applicationStatus = "chat";
-                      setState(() {});
-                      // getTradesmenList();
+                      controller.selectAllApplications();
                     } catch (e) {
                       throw Exception(e);
                     }
@@ -1938,13 +1812,13 @@ class _TradesmenSectionState extends State<TradesmenSection> {
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(5.r)),
-                    color: Color(acceptedOptionColor),
+                    color: Color(allOptionColor),
                     child: Padding(
                       padding: EdgeInsets.all(4.0.r),
                       child: Row(
                         children: [
                           SvgPicture.asset(
-                            applicationStatus == "chat"
+                            applicationStatus == "All"
                                 ? "lib/assets/icons/ticklogoblue.svg"
                                 : "lib/assets/icons/ticklogoblack.svg",
                             height: 14.h,
@@ -1954,10 +1828,10 @@ class _TradesmenSectionState extends State<TradesmenSection> {
                           SizedBox(
                             width: 4.0.w,
                           ),
-                          Text(Strings.chatText(context),
+                          Text(Strings.allText(Get.context!),
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                  color: Color(acceptedOptionTextColor),
+                                  color: Color(allOptionTextColor),
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w400,
                                   fontFamily: 'Poppins')),
@@ -1966,43 +1840,89 @@ class _TradesmenSectionState extends State<TradesmenSection> {
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        isLoading
-            ? Center(
-                child: Padding(
-                  padding: EdgeInsets.only(top: 32.0.h),
-                  child: const CircularProgressIndicator(
-                      color: Color(MyColors.themeRedColor)),
-                ),
-              )
-            : requestedTradesmen!.tradesmenRequestList != null
-                ? requestedTradesmen!.tradesmenRequestList!.isNotEmpty
-                    ? ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount:
-                            requestedTradesmen!.tradesmenRequestList!.length,
-                        itemBuilder: (context, index) {
-                          return _buildTradesmenView(
-                              requestedTradesmen!.tradesmenRequestList![index]);
-                        },
-                      )
-                    : SizedBox(
-                        height: MediaQuery.of(context).size.height.h / 1.5,
-                        child: Center(
-                          child: Headingdescription(
-                              text: Strings.noTradesmen(context),
-                              centerAlign: false,
-                              size: 16,
-                              minSize: 12),
+                Padding(
+                  padding: EdgeInsets.only(left: 6.0.w),
+                  child: GestureDetector(
+                    onTap: () {
+                      try {
+                        controller.selectChatApplications();
+                      } catch (e) {
+                        throw Exception(e);
+                      }
+                    },
+                    child: Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5.r)),
+                      color: Color(acceptedOptionColor),
+                      child: Padding(
+                        padding: EdgeInsets.all(4.0.r),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              applicationStatus == "chat"
+                                  ? "lib/assets/icons/ticklogoblue.svg"
+                                  : "lib/assets/icons/ticklogoblack.svg",
+                              height: 14.h,
+                              width: 14.w,
+                              fit: BoxFit.contain,
+                            ),
+                            SizedBox(
+                              width: 4.0.w,
+                            ),
+                            Text(Strings.chatText(Get.context!),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Color(acceptedOptionTextColor),
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                    fontFamily: 'Poppins')),
+                          ],
                         ),
-                      )
-                : const SizedBox(),
-      ],
-    );
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          controller.loadingTradesmen.value || requestedTradesmen == null
+              ? Center(
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 32.0.h),
+                    child: const CircularProgressIndicator(
+                        color: Color(MyColors.themeRedColor)),
+                  ),
+                )
+              : requestedTradesmen.tradesmenRequestList != null
+                  ? requestedTradesmen.tradesmenRequestList!.isNotEmpty
+                      ? ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount:
+                              requestedTradesmen.tradesmenRequestList!.length,
+                          itemBuilder: (context, index) {
+                            return Obx(() {
+                              return _buildTradesmenView(requestedTradesmen
+                                  .tradesmenRequestList![index]);
+                            });
+                          },
+                        )
+                      : SizedBox(
+                          height:
+                              MediaQuery.of(Get.context!).size.height.h / 1.5,
+                          child: Center(
+                            child: Headingdescription(
+                                text: Strings.noTradesmen(Get.context!),
+                                centerAlign: false,
+                                size: 16,
+                                minSize: 12),
+                          ),
+                        )
+                  : const SizedBox(),
+        ],
+      );
+    });
   }
 
   Widget _buildTradesmenView(TradesmenRequest tradesmen) {
@@ -2015,492 +1935,509 @@ class _TradesmenSectionState extends State<TradesmenSection> {
         }
       }
     }
-    return applicationStatus == 'chat' &&
-            (tradesmen.status == "declined" ||
-                tradesmen.status == "expired" ||
-                tradesmen.status == "rejected" ||
-                tradesmen.status == 'pending' ||
-                tradesmen.status == 'cancelled')
-        ? const SizedBox()
-        : Padding(
-            padding: EdgeInsets.only(left: 8.0.w, right: 8.0.w, top: 3.0.h),
-            child: Card(
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
-              color: const Color(MyColors.colorNeutral100),
-              child: Column(children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    tradesmen.tradesmenProfile != null
-                        ? tradesmen.tradesmenProfile!.companyType != null
-                            ? tradesmen.tradesmenProfile!.companyType
-                                        ?.toLowerCase() ==
-                                    "company"
-                                ? Row(
-                                    children: [
-                                      Align(
-                                        alignment: Alignment.topLeft,
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsets.only(left: 12.0.w),
-                                          child: Card(
-                                            color: const Color(
-                                                MyColors.infoYellowColor),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(9.r),
-                                                  bottomRight:
-                                                      Radius.circular(9.r)),
+    return Obx(() {
+      return controller.applicationStatus.value == 'chat' &&
+              (tradesmen.status == "declined" ||
+                  tradesmen.status == "expired" ||
+                  tradesmen.status == "rejected" ||
+                  tradesmen.status == 'pending' ||
+                  tradesmen.status == 'cancelled')
+          ? const SizedBox()
+          : Padding(
+              padding: EdgeInsets.only(left: 8.0.w, right: 8.0.w, top: 3.0.h),
+              child: Card(
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                color: const Color(MyColors.colorNeutral100),
+                child: Column(children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      tradesmen.tradesmenProfile != null
+                          ? tradesmen.tradesmenProfile!.companyType != null
+                              ? tradesmen.tradesmenProfile!.companyType
+                                          ?.toLowerCase() ==
+                                      "company"
+                                  ? Row(
+                                      children: [
+                                        Align(
+                                          alignment: Alignment.topLeft,
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsets.only(left: 12.0.w),
+                                            child: Card(
+                                              color: const Color(
+                                                  MyColors.infoYellowColor),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.only(
+                                                    bottomLeft:
+                                                        Radius.circular(9.r),
+                                                    bottomRight:
+                                                        Radius.circular(9.r)),
+                                              ),
+                                              elevation: 0,
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 7.0.w,
+                                                    vertical: 2.5.h),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    SvgPicture.asset(
+                                                      "lib/assets/icons/AgencyIconsvg.svg",
+                                                      fit: BoxFit.contain,
+                                                      height: 13.h,
+                                                      width: 13.w,
+                                                    ),
+                                                    SizedBox(width: 4.w),
+                                                    Headingdescription(
+                                                      text: Strings.agency(
+                                                          Get.context!),
+                                                      centerAlign: false,
+                                                      size: 10,
+                                                      minSize: 7,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
                                             ),
-                                            elevation: 0,
-                                            child: Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: 7.0.w,
-                                                  vertical: 2.5.h),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : const SizedBox()
+                              : const SizedBox()
+                          : const SizedBox(),
+                      hiredTradesman
+                          ? Align(
+                              alignment: Alignment.topRight,
+                              child: Padding(
+                                padding: EdgeInsets.only(left: 12.0.w),
+                                child: Card(
+                                  color:
+                                      const Color(MyColors.cardColorGreen200),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(9.r),
+                                        bottomRight: Radius.circular(9.r)),
+                                  ),
+                                  elevation: 0,
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 7.0.w, vertical: 2.5.h),
+                                    child: Headingdescription(
+                                      text: Strings.hiredTradesmanText(
+                                          Get.context!),
+                                      centerAlign: false,
+                                      size: 10,
+                                      minSize: 7,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          : const SizedBox(),
+                    ],
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 12.0.h),
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            try {
+                              Get.toNamed(AppLinks.tradesmen_detail_screen,
+                                  arguments: {
+                                    'tradesmenId': tradesmen.userId ?? "-1"
+                                  });
+                            } catch (e) {
+                              throw Exception(e);
+                            }
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.only(left: 10.0.w),
+                            child: tradesmen.userProfileImg != null
+                                ? CircleAvatar(
+                                    radius: 24.r,
+                                    backgroundImage: NetworkImage(tradesmen
+                                        .userProfileImg
+                                        .toString()), // Replace with actual image
+                                  )
+                                : SvgPicture.asset(
+                                    "lib/assets/images/tradesmenplaceholdericon.svg"),
+                          ),
+                        ),
+                        SizedBox(width: 8.0.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    flex: 6,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Flexible(
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              try {
+                                                Get.toNamed(
+                                                    AppLinks
+                                                        .tradesmen_detail_screen,
+                                                    arguments: {
+                                                      'tradesmenId':
+                                                          tradesmen.userId ??
+                                                              "-1"
+                                                    });
+                                              } catch (e) {
+                                                throw Exception(e);
+                                              }
+                                            },
+                                            child: Text(
+                                              tradesmen.tradesmenProfile!
+                                                          .companyType! ==
+                                                      'company'
+                                                  ? tradesmen.tradesmenProfile!
+                                                      .companyName!
+                                                  : (tradesmen.userName ??
+                                                      "N/A"),
+                                              softWrap: false,
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Colors.black,
+                                                  fontSize: 14.0.sp),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 4,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Flexible(
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsets.only(right: 10.0.w),
+                                            child: RichText(
+                                              maxLines: 1,
+                                              softWrap: false,
+                                              overflow: TextOverflow.ellipsis,
+                                              text: TextSpan(
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: 13.sp,
+                                                ),
                                                 children: [
-                                                  SvgPicture.asset(
-                                                    "lib/assets/icons/AgencyIconsvg.svg",
-                                                    fit: BoxFit.contain,
-                                                    height: 13.h,
-                                                    width: 13.w,
-                                                  ),
-                                                  SizedBox(width: 4.w),
-                                                  Headingdescription(
-                                                    text: Strings.agency(
-                                                        Get.context!),
-                                                    centerAlign: false,
-                                                    size: 10,
-                                                    minSize: 7,
-                                                  ),
+                                                  tradesmen.serviceArea != null
+                                                      ? TextSpan(
+                                                          text:
+                                                              "${tradesmen.serviceArea!.radius ?? "N/A"} KM",
+                                                          style:
+                                                              const TextStyle(
+                                                            color: Colors.red,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        )
+                                                      : const TextSpan(
+                                                          text: "N/A KM",
+                                                          style: TextStyle(
+                                                            color: Colors.red,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        ),
                                                 ],
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  )
-                                : const SizedBox()
-                            : const SizedBox()
-                        : const SizedBox(),
-                    hiredTradesman
-                        ? Align(
-                            alignment: Alignment.topRight,
-                            child: Padding(
-                              padding: EdgeInsets.only(left: 12.0.w),
-                              child: Card(
-                                color: const Color(MyColors.cardColorGreen200),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.only(
-                                      bottomLeft: Radius.circular(9.r),
-                                      bottomRight: Radius.circular(9.r)),
-                                ),
-                                elevation: 0,
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 7.0.w, vertical: 2.5.h),
-                                  child: Headingdescription(
-                                    text: Strings.hiredTradesmanText(
-                                        Get.context!),
-                                    centerAlign: false,
-                                    size: 10,
-                                    minSize: 7,
+                                      ],
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ),
-                          )
-                        : const SizedBox(),
-                  ],
-                ),
-                Padding(
-                  padding: EdgeInsets.only(top: 12.0.h),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          try {
-                            Get.toNamed(AppLinks.tradesmen_detail_screen,
-                                arguments: {
-                                  'tradesmenId': tradesmen.userId ?? "-1"
-                                });
-                          } catch (e) {
-                            throw Exception(e);
-                          }
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.only(left: 10.0.w),
-                          child: tradesmen.userProfileImg != null
-                              ? CircleAvatar(
-                                  radius: 24.r,
-                                  backgroundImage: NetworkImage(tradesmen
-                                      .userProfileImg
-                                      .toString()), // Replace with actual image
-                                )
-                              : SvgPicture.asset(
-                                  "lib/assets/images/tradesmenplaceholdericon.svg"),
-                        ),
-                      ),
-                      SizedBox(width: 8.0.w),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 6,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          try {
-                                            Get.toNamed(
-                                                AppLinks
-                                                    .tradesmen_detail_screen,
-                                                arguments: {
-                                                  'tradesmenId':
-                                                      tradesmen.userId ?? "-1"
-                                                });
-                                          } catch (e) {
-                                            throw Exception(e);
-                                          }
-                                        },
-                                        child: Flexible(
+                              Row(
+                                children: [
+                                  Expanded(
+                                    flex: 5,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Flexible(
                                           child: Text(
-                                            tradesmen.tradesmenProfile!
-                                                        .companyType! ==
-                                                    'company'
-                                                ? tradesmen.tradesmenProfile!
-                                                    .companyName!
-                                                : (tradesmen.userName ?? "N/A"),
-                                            softWrap: false,
-                                            overflow: TextOverflow.ellipsis,
-                                            maxLines: 1,
+                                            "${tradesmen.reviewsCount ?? 0} ${Strings.reviews(Get.context!)}",
                                             style: TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                color: Colors.black,
-                                                fontSize: 14.0.sp),
+                                                color: const Color(
+                                                    MyColors.midGrayColor),
+                                                fontSize: 12.8.sp),
                                           ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  flex: 4,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Flexible(
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsets.only(right: 10.0.w),
-                                          child: RichText(
-                                            maxLines: 1,
-                                            softWrap: false,
-                                            overflow: TextOverflow.ellipsis,
-                                            text: TextSpan(
+                                  Expanded(
+                                    flex: 5,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Icon(
+                                          Icons.star,
+                                          size: 16.sp,
+                                          color: const Color(
+                                              MyColors.themeRedColor),
+                                        ),
+                                        SizedBox(
+                                          width: 2.0.w,
+                                        ),
+                                        Flexible(
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsets.only(right: 10.0.w),
+                                            child: Text(
+                                              "${tradesmen.rating!.length > 3 ? tradesmen.rating!.substring(0, 3) : tradesmen.rating! ?? "0"}/5",
                                               style: TextStyle(
-                                                color: Colors.black,
-                                                fontSize: 13.sp,
-                                              ),
-                                              children: [
-                                                tradesmen.serviceArea != null
-                                                    ? TextSpan(
-                                                        text:
-                                                            "${tradesmen.serviceArea!.radius ?? "N/A"} KM",
-                                                        style: const TextStyle(
-                                                          color: Colors.red,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      )
-                                                    : const TextSpan(
-                                                        text: "N/A KM",
-                                                        style: TextStyle(
-                                                          color: Colors.red,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                              ],
+                                                  fontSize: 13.sp,
+                                                  fontWeight: FontWeight.bold),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 5,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          "${tradesmen.reviewsCount ?? 0} ${Strings.reviews(Get.context!)}",
-                                          style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.midGrayColor),
-                                              fontSize: 12.8.sp),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 5,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Icon(
-                                        Icons.star,
-                                        size: 16.sp,
-                                        color:
-                                            const Color(MyColors.themeRedColor),
-                                      ),
-                                      SizedBox(
-                                        width: 2.0.w,
-                                      ),
-                                      Flexible(
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsets.only(right: 10.0.w),
-                                          child: Text(
-                                            "${tradesmen.rating!.length > 3 ? tradesmen.rating!.substring(0, 3) : tradesmen.rating! ?? "0"}/5",
-                                            style: TextStyle(
-                                                fontSize: 13.sp,
-                                                fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (!tradesmen.fromRequest)
-                  Padding(
-                    padding:
-                        EdgeInsets.only(left: 8.0.w, right: 8.0.w, top: 4.0.h),
-                    child: Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                          padding: EdgeInsets.all(4.0.r),
-                          child: ExpandableText(tradesmen.coverLetter ?? "N/A",
-                              expandText: Strings.showMore(context),
-                              collapseText: Strings.showLess(context),
-                              maxLines: 2,
-                              linkStyle: TextStyle(
-                                  color: Colors.grey,
-                                  fontFamily: 'Poppins',
-                                  fontSize: 12.0.sp),
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontFamily: 'Poppins',
-                                  fontSize: 14.0.sp))),
-                    ),
-                  ),
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 12.0, top: 8.0),
-                    child: Headingdescription(
-                        text: "${tradesmen.humanReadableCreatedAt ?? "N/A"}",
-                        centerAlign: false,
-                        size: 11,
-                        minSize: 8),
-                  ),
-                ),
-                // Send Request Button
-                Obx(() {
-                  return tradesmen.loadingValue.value.isEmpty
-                      ? tradesmen.status == "pending"
-                          ? Padding(
-                              padding: EdgeInsets.all(8.0.r),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 5.0.w, right: 5.0.w),
-                                      child: FullWidthElevatedButton(
-                                          onPressed: () async {
-                                            tradesmen.loadingValue.value = "0";
-                                            int chatId = await controller
-                                                .pleaseUpdateRequestsStatus(
-                                                    widget.jobId,
-                                                    tradesmen.id!,
-                                                    "approved",
-                                                    context);
-                                            if (!mounted) return;
-                                            if (chatId != -1) {
-                                              Fluttertoast.showToast(
-                                                  msg: Strings
-                                                      .therequesthasbeenapproved(
-                                                          context));
-                                              tradesmen.status = "approved";
-                                              tradesmen.loadingValue.value = "";
-                                              print(chatId);
-                                              tradesmen.chatId = chatId;
-                                            } else {
-                                              Fluttertoast.showToast(
-                                                  msg: Strings
-                                                      .somethingWentWrong(
-                                                          context));
-                                              tradesmen.loadingValue.value = "";
-                                            }
-                                          },
-                                          text: Strings.accept(context),
-                                          color: MyColors.themeRedColor,
-                                          textColor: MyColors.whiteColor),
+                                      ],
                                     ),
                                   ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 5.0.w, right: 5.0.w),
-                                      child: FullWidthElevatedButton(
-                                          onPressed: () async {
-                                            tradesmen.loadingValue.value = "0";
-                                            int chatId = await controller
-                                                .pleaseUpdateRequestsStatus(
-                                                    widget.jobId,
-                                                    tradesmen.id!,
-                                                    "declined",
-                                                    context);
-                                            if (!mounted) return;
-                                            if (chatId != -1) {
-                                              Fluttertoast.showToast(
-                                                  msg: Strings
-                                                      .therequesthasbeendeclined(
-                                                          Get.context!));
-                                              tradesmen.status = "declined";
-                                              tradesmen.loadingValue.value = "";
-                                            } else {
-                                              Fluttertoast.showToast(
-                                                  msg: Strings
-                                                      .somethingWentWrong(
-                                                          context));
-                                              tradesmen.loadingValue.value = "";
-                                            }
-                                          },
-                                          text: Strings.reject(context),
-                                          color: MyColors.colorNeutral200,
-                                          textColor: MyColors.blackColor),
-                                    ),
-                                  )
                                 ],
                               ),
-                            )
-                          : tradesmen.status == "declined" ||
-                                  tradesmen.status == "expired" ||
-                                  tradesmen.status == "rejected"
-                              ? Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 13.0.w,
-                                      right: 13.0.w,
-                                      bottom: 0.0.h,
-                                      top: 5.0.h),
-                                  child: FullWidthElevatedButton(
-                                      onPressed: () {
-                                        // Fluttertoast.showToast(msg: "Chat");
-                                      },
-                                      text: Strings.requestRejected(context),
-                                      color: MyColors.lightGrayColor,
-                                      textColor: MyColors.whiteColor),
-                                )
-                              : tradesmen.status == "cancelled"
-                                  ? Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text(
-                                        Strings.jobHasRemovedAndNoActive(
-                                            context),
-                                        style: TextStyle(
-                                            color: const Color(
-                                                MyColors.themeRedColor),
-                                            fontFamily: 'Poppins',
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 11.0.sp),
-                                      ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 13.0.w,
-                                          right: 13.0.w,
-                                          bottom: 0.0.h,
-                                          top: 5.0.h),
-                                      child: FullWidthElevatedButton(
-                                          onPressed: () async {
-                                            var result = await Get.to(
-                                              const ConversationScreen(),
-                                              arguments: {
-                                                'hiredTradesman':
-                                                    hiredTradesman,
-                                                'chat': null,
-                                                'chatId': tradesmen.chatId,
-                                                'fromWhere': 'OrderDetail'
-                                              },
-                                            );
-                                            if (result != null) {
-                                              // Update your UI
-                                              if (result == "update") {}
-                                            }
-                                          },
-                                          text: Strings.chatText(context),
-                                          color: MyColors.themeRedColor,
-                                          textColor: MyColors.whiteColor),
-                                    )
-                      : Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(4.0.r),
-                            child: const CircularProgressIndicator(
-                              color: Color(MyColors.themeRedColor),
-                            ),
+                            ],
                           ),
-                        );
-                }),
-                Padding(
-                  padding: EdgeInsets.only(
-                      top: 4.0.h, left: 12.0.w, right: 12.0.w, bottom: 12.0.h),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (tradesmen.fromRequest) ...[
-                        Text(
-                          Strings.youSentRequesttothisTradesmanText(context),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: const Color(MyColors.themeRedColor),
-                              fontFamily: 'Poppins',
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11.0.sp),
                         ),
                       ],
-                    ],
+                    ),
                   ),
-                ),
-              ]),
-            ));
+                  if (!tradesmen.fromRequest)
+                    Padding(
+                      padding: EdgeInsets.only(
+                          left: 8.0.w, right: 8.0.w, top: 4.0.h),
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                            padding: EdgeInsets.all(4.0.r),
+                            child: ExpandableText(
+                                tradesmen.coverLetter ?? "N/A",
+                                expandText: Strings.showMore(Get.context!),
+                                collapseText: Strings.showLess(Get.context!),
+                                maxLines: 2,
+                                linkStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontFamily: 'Poppins',
+                                    fontSize: 12.0.sp),
+                                style: TextStyle(
+                                    color: Colors.black,
+                                    fontFamily: 'Poppins',
+                                    fontSize: 14.0.sp))),
+                      ),
+                    ),
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 12.0, top: 8.0),
+                      child: Headingdescription(
+                          text: tradesmen.humanReadableCreatedAt ?? "N/A",
+                          centerAlign: false,
+                          size: 11,
+                          minSize: 8),
+                    ),
+                  ),
+                  // Send Request Button
+                  Obx(() {
+                    return tradesmen.loadingValue.value.isEmpty
+                        ? tradesmen.status == "pending"
+                            ? Padding(
+                                padding: EdgeInsets.all(8.0.r),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 5.0.w, right: 5.0.w),
+                                        child: FullWidthElevatedButton(
+                                            onPressed: () async {
+                                              tradesmen.loadingValue.value =
+                                                  "0";
+                                              int chatId = await controller
+                                                  .pleaseUpdateRequestsStatus(
+                                                      controller.jobId.value,
+                                                      tradesmen.id!,
+                                                      "approved",
+                                                      Get.context!);
+                                              if (chatId != -1) {
+                                                Fluttertoast.showToast(
+                                                    msg: Strings
+                                                        .therequesthasbeenapproved(
+                                                            Get.context!));
+                                                tradesmen.status = "approved";
+                                                tradesmen.loadingValue.value =
+                                                    "";
+                                                print(chatId);
+                                                tradesmen.chatId = chatId;
+                                              } else {
+                                                Fluttertoast.showToast(
+                                                    msg: Strings
+                                                        .somethingWentWrong(
+                                                            Get.context!));
+                                                tradesmen.loadingValue.value =
+                                                    "";
+                                              }
+                                            },
+                                            text: Strings.accept(Get.context!),
+                                            color: MyColors.themeRedColor,
+                                            textColor: MyColors.whiteColor),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 5.0.w, right: 5.0.w),
+                                        child: FullWidthElevatedButton(
+                                            onPressed: () async {
+                                              tradesmen.loadingValue.value =
+                                                  "0";
+                                              int chatId = await controller
+                                                  .pleaseUpdateRequestsStatus(
+                                                      controller.jobId.value,
+                                                      tradesmen.id!,
+                                                      "declined",
+                                                      Get.context!);
+                                              if (chatId != -1) {
+                                                Fluttertoast.showToast(
+                                                    msg: Strings
+                                                        .therequesthasbeendeclined(
+                                                            Get.context!));
+                                                tradesmen.status = "declined";
+                                                tradesmen.loadingValue.value =
+                                                    "";
+                                              } else {
+                                                Fluttertoast.showToast(
+                                                    msg: Strings
+                                                        .somethingWentWrong(
+                                                            Get.context!));
+                                                tradesmen.loadingValue.value =
+                                                    "";
+                                              }
+                                            },
+                                            text: Strings.reject(Get.context!),
+                                            color: MyColors.colorNeutral200,
+                                            textColor: MyColors.blackColor),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              )
+                            : tradesmen.status == "declined" ||
+                                    tradesmen.status == "expired" ||
+                                    tradesmen.status == "rejected"
+                                ? Padding(
+                                    padding: EdgeInsets.only(
+                                        left: 13.0.w,
+                                        right: 13.0.w,
+                                        bottom: 0.0.h,
+                                        top: 5.0.h),
+                                    child: FullWidthElevatedButton(
+                                        onPressed: () {},
+                                        text: Strings.requestRejected(
+                                            Get.context!),
+                                        color: MyColors.lightGrayColor,
+                                        textColor: MyColors.whiteColor),
+                                  )
+                                : tradesmen.status == "cancelled"
+                                    ? Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Text(
+                                          Strings.jobHasRemovedAndNoActive(
+                                              Get.context!),
+                                          style: TextStyle(
+                                              color: const Color(
+                                                  MyColors.themeRedColor),
+                                              fontFamily: 'Poppins',
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 11.0.sp),
+                                        ),
+                                      )
+                                    : Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 13.0.w,
+                                            right: 13.0.w,
+                                            bottom: 0.0.h,
+                                            top: 5.0.h),
+                                        child: FullWidthElevatedButton(
+                                            onPressed: () async {
+                                              var result = await Get.to(
+                                                const ConversationScreen(),
+                                                arguments: {
+                                                  'hiredTradesman':
+                                                      hiredTradesman,
+                                                  'chat': null,
+                                                  'chatId': tradesmen.chatId,
+                                                  'fromWhere': 'OrderDetail'
+                                                },
+                                              );
+                                              if (result != null) {
+                                                if (result == "update") {}
+                                              }
+                                            },
+                                            text:
+                                                Strings.chatText(Get.context!),
+                                            color: MyColors.themeRedColor,
+                                            textColor: MyColors.whiteColor),
+                                      )
+                        : Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(4.0.r),
+                              child: const CircularProgressIndicator(
+                                color: Color(MyColors.themeRedColor),
+                              ),
+                            ),
+                          );
+                  }),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        top: 4.0.h,
+                        left: 12.0.w,
+                        right: 12.0.w,
+                        bottom: 12.0.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (tradesmen.fromRequest) ...[
+                          Text(
+                            Strings.youSentRequesttothisTradesmanText(
+                                Get.context!),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: const Color(MyColors.themeRedColor),
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                fontSize: 11.0.sp),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ]),
+              ));
+    });
   }
 }
 

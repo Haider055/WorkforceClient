@@ -31,14 +31,14 @@ class SupportCentre extends GetView<SupportCentreController> {
         backgroundColor: const Color(MyColors.cardGrayColor100),
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
-          leading: Card(
-            color: const Color(MyColors.cardGrayColor100),
-            shadowColor: const Color.fromARGB(158, 219, 219, 219),
-            elevation: 0.5,
-            shape: const Border(
+          leading: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
                 bottom: BorderSide(
-                    color: Color.fromARGB(147, 203, 203, 203),
-                    style: BorderStyle.solid)),
+                    color: Colors.black.withOpacity(0.5), width: 0.2),
+              ),
+            ),
             child: Center(
               child: Stack(
                 children: [

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:linear_progress_bar/linear_progress_bar.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Controllers/UploadJobImagesController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
@@ -14,6 +15,7 @@ import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart'
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
+import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class UploadJobImageScreen extends GetView<UploadJobImagesController> {
@@ -29,20 +31,19 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Constants.currentJobPostingStep.value--;
+          JobDraftService.save(step: Constants.currentJobPostingStep.value);
         }
       },
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width,
-          leading: Card(
-            color: const Color(MyColors.appbackgroundColor),
-            shadowColor: const Color.fromARGB(158, 219, 219, 219),
-            elevation: 2,
-            shape: const Border(
-              bottom: BorderSide(
-                color: Color.fromARGB(147, 203, 203, 203),
-                style: BorderStyle.solid,
+          leading: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
+                bottom: BorderSide(
+                    color: Colors.black.withOpacity(0.5), width: 0.2),
               ),
             ),
             child: Stack(
@@ -83,24 +84,23 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
               // Progress Bar Section
               Padding(
                 padding:
-                    EdgeInsets.symmetric(horizontal: 10.0.w, vertical: 8.h),
+                    EdgeInsets.symmetric(horizontal: 10.0.w, vertical: 7.0.h),
                 child: Column(
                   children: [
                     Obx(() {
-                      return LinearProgressBar(
-                        maxSteps: Constants.jobPostingSteps,
-                        progressType: LinearProgressBar.progressTypeLinear,
-                        minHeight: 6,
+                      return StepProgressIndicator(
+                        direction: Axis.horizontal,
+                        totalSteps: Constants.jobPostingSteps,
                         currentStep: Constants.currentJobPostingStep.value,
-                        progressColor: const Color(MyColors.themeRedColor),
-                        backgroundColor: const Color(MyColors.lightSilverColor),
-                        borderRadius: BorderRadius.circular(2.r),
+                        selectedColor: const Color(MyColors.themeRedColor),
+                        unselectedColor:
+                            const Color(MyColors.silverColor).withOpacity(0.8),
                       );
                     }),
                     Align(
                       alignment: Alignment.topRight,
                       child: Padding(
-                        padding: EdgeInsets.only(top: 5.0.h, right: 5.0.w),
+                        padding: EdgeInsets.only(top: 7.0.h, right: 5.0.w),
                         child: Obx(
                           () => Text(
                             "${Strings.step(context)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
@@ -129,7 +129,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                         Padding(
                           padding:
                               EdgeInsets.fromLTRB(16.0.w, 16.0.h, 16.0.w, 0),
-                          child: HeadingTextW500(
+                          child: HeadingTextW600(
                             text: Strings.uploadPhotosText(context),
                             centerAlign: false,
                             size: 18,
@@ -143,8 +143,8 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                             text: Strings.addingPicturesHelpsBetterQuotes(
                                 context),
                             centerAlign: false,
-                            size: 14,
-                            minSize: 11,
+                            size: 13,
+                            minSize: 10,
                           ),
                         ),
 
@@ -285,14 +285,14 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
               ),
 
               Container(
-                padding: EdgeInsets.all(12.0.r),
+                padding: EdgeInsets.all(10.5.r),
                 color: Colors.white,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 14.0.w),
                         child: FullWidthOutlineButton(
                           text: Strings.back(context),
                           fontsize: 15.0,
@@ -308,7 +308,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                     ),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 14.0.w),
                         child: FullWidthButtonPrimary(
                           text: Strings.next(context),
                           fontsize: 15.0,

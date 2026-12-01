@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:workforceclientapp/Controllers/SelectServiceController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
@@ -88,6 +89,10 @@ class ChangeLanguageController extends GetxController {
         Constants.selectedLang = lang;
         Commons.hideProgressDialog();
         onInit();
+      }
+      if (Get.isRegistered<SelectServiceController>()) {
+        Constants.servicesList.clear();
+        Get.find<SelectServiceController>().getAllOptionsOfServices();
       }
     } catch (e) {
       throw Exception(e);

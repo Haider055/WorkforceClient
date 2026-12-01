@@ -38,8 +38,8 @@ class DialogButton extends StatelessWidget {
             maxFontSize: 13,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-                color: const Color(MyColors.whiteColor),
+            style: const TextStyle(
+                color: Color(MyColors.whiteColor),
                 fontSize: 13,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w500),

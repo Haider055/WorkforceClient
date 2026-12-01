@@ -14,8 +14,6 @@ import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
-import 'package:workforceclientapp/views/widgets/HeadingText.dart';
-import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class LoginContoller extends GetxController {
   final emailTextField = TextEditingController().obs;
@@ -116,7 +114,7 @@ class LoginContoller extends GetxController {
           }
         }
         String msg = jsonData['message'];
-        Fluttertoast.showToast(msg: msg);
+        // Fluttertoast.showToast(msg: msg);
         return msg;
       }
     } on TimeoutException {
@@ -227,27 +225,29 @@ class LoginContoller extends GetxController {
 
   Future<void> pleaseValidateData() async {
     if (emailTextField.value.text.isEmpty) {
-      Fluttertoast.showToast(
-          msg: Strings.emailCannotBeEmptyText(
-        Get.context!,
-      ));
+      // Fluttertoast.showToast(
+      //     msg: Strings.emailCannotBeEmptyText(
+      //   Get.context!,
+      // ));
       emailAddressErrorText.value = Strings.emailCannotBeEmptyText(
         Get.context!,
       );
-      return;
     }
     if (passwordTextField.value.text.isEmpty) {
-      Fluttertoast.showToast(
-          msg: Strings.passwordCannotBeEmptyText(
-        Get.context!,
-      ));
+      // Fluttertoast.showToast(
+      //     msg: Strings.passwordCannotBeEmptyText(
+      //   Get.context!,
+      // ));
       passwordErrorText.value = Strings.passwordCannotBeEmptyText(Get.context!);
+    }
+    if (emailTextField.value.text.isEmpty ||
+        passwordTextField.value.text.isEmpty) {
       return;
     }
     if (Commons.isValidEmail(emailTextField.value.text)) {
       if (passwordTextField.value.length < 8) {
-        Fluttertoast.showToast(
-            msg: Strings.passwordCannotBeLessthan8charactersText(Get.context!));
+        // Fluttertoast.showToast(
+        //     msg: Strings.passwordCannotBeLessthan8charactersText(Get.context!));
         passwordErrorText.value =
             Strings.passwordCannotBeLessthan8charactersText(Get.context!);
         return;
@@ -299,81 +299,88 @@ class LoginContoller extends GetxController {
       } else {
         try {
           // Plain Dialog, not Get.defaultDialog: AlertDialog's IntrinsicWidth
-          // can't measure Headingdescription (AutoSizeText -> LayoutBuilder),
-          // which broke the dialog and made the screen look frozen.
+          // can't measure AutoSizeText (LayoutBuilder), which broke the
+          // dialog and made the screen look frozen.
           Get.dialog(
             Dialog(
               backgroundColor: Colors.white,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              insetPadding:
+                  const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 0.0),
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: Image.asset(
-                          "lib/assets/images/signuperrorimage.png",
-                          fit: BoxFit.contain,
-                          height: 136.92,
-                          width: 123.72,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 380),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      // Illustration on a soft red halo
+                      Image.asset(
+                        "lib/assets/images/signuperrorimage.png",
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        Strings.failedText(Get.context!),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(MyColors.blackColor),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: 'Poppins',
+                          height: 1.3,
                         ),
                       ),
-                    ),
-                    HeadingText(
-                      text: Strings.failedText(Get.context!),
-                      centerAlign: true,
-                    ),
-                    Headingdescription(
-                      text: Strings.somethingWentWrong(Get.context!),
-                      centerAlign: true,
-                      size: 15,
-                      minSize: 12,
-                    ),
-                    Headingdescription(
-                        text: res, centerAlign: true, size: 15, minSize: 12),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 18.0,
-                        left: 12.0,
-                        right: 12.0,
+                      const SizedBox(height: 8),
+                      Text(
+                        res,
+                        textAlign: TextAlign.center,
+                        maxLines: 6,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Color(MyColors.blackColor).withOpacity(0.7),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: 'Poppins',
+                          height: 1.5,
+                        ),
                       ),
-                      child: ElevatedButton(
-                        style: ButtonStyle(
-                          backgroundColor: const WidgetStatePropertyAll(
-                            Color(MyColors.themeRedColor),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                const Color(MyColors.themeRedColor),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
-                          shape: WidgetStatePropertyAll(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                          onPressed: () => Get.back(),
+                          child: Text(
+                            Strings.okText(Get.context!),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'Poppins',
                             ),
                           ),
                         ),
-                        onPressed: () {
-                          Get.back();
-                        },
-                        child: Padding(
-                          padding:
-                              const EdgeInsets.only(left: 50.0, right: 50.0),
-                          child: Container(
-                            child: Center(
-                              child: Text(
-                                Strings.cancelText(Get.context!),
-                                style: const TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16.0),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
+            barrierDismissible: true,
+            barrierColor: Colors.black.withValues(alpha: 0.45),
           );
         } catch (e) {
           e.printError();
@@ -381,7 +388,7 @@ class LoginContoller extends GetxController {
       }
     } else {
       Commons.hideProgressDialog();
-      Fluttertoast.showToast(msg: Strings.pleaseEnterValidEmail(Get.context!));
+      // Fluttertoast.showToast(msg: Strings.pleaseEnterValidEmail(Get.context!));
       emailAddressErrorText.value = Strings.pleaseEnterValidEmail(Get.context!);
     }
   }

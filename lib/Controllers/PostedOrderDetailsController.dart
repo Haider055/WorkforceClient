@@ -39,6 +39,11 @@ class PostedOrderDetailsController extends GetxController {
   Rxn<JobContact> jobContact = Rxn<JobContact>();
   RxBool loadingJobContact = false.obs;
 
+  // Tradesmen tab
+  RxBool loadingTradesmen = true.obs;
+  RxString applicationStatus = "All".obs;
+  Rxn<RequestedTradesmen> requestedTradesmen = Rxn<RequestedTradesmen>();
+
   @override
   void onInit() {
     super.onInit();
@@ -59,6 +64,7 @@ class PostedOrderDetailsController extends GetxController {
         return;
       }
       getJobDetails(jobId.value);
+      getTradesmenList();
     } else {}
   }
 
@@ -408,14 +414,41 @@ class PostedOrderDetailsController extends GetxController {
       currentPosition.value = LatLng(double.parse(postedJobDetail.lat!),
           double.parse(postedJobDetail.lng!));
       isLoading.value = false;
+      // postedJobDetail is not observable and isLoading may already be false
+      // (re-fetch), so force the Obx widgets to rebuild with the new data.
+      isLoading.refresh();
       getJobContact(jobId);
       tradesmenImages.value =
           await pleaseGetTradesmenRequestsImagesList(jobId, Get.context!);
       loadingInterestedTradesmen.value = false;
-      // setState(() {});
     } catch (e) {
       e.printError();
     }
+  }
+
+  void getTradesmenList() async {
+    if (jobId.value == -1) return;
+    loadingTradesmen.value = true;
+    final result = await pleaseGetTradesmenRequestsList(
+        jobId.value, applicationStatus.value, Get.context!);
+    if (result != null) {
+      requestedTradesmen.value = result;
+      loadingTradesmen.value = false;
+    }
+  }
+
+  void selectAllApplications() {
+    if (applicationStatus.value == "All") return;
+    applicationStatus.value = "All";
+    getTradesmenList();
+  }
+
+  void selectChatApplications() async {
+    if (applicationStatus.value == "chat") return;
+    loadingTradesmen.value = true;
+    await Future.delayed(const Duration(milliseconds: 400));
+    applicationStatus.value = "chat";
+    loadingTradesmen.value = false;
   }
 
   void updateJobStatus(

@@ -18,14 +18,14 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
     return Scaffold(
       appBar: AppBar(
         leadingWidth: MediaQuery.of(context).size.width.w,
-        leading: Card(
-          color: const Color(MyColors.whiteColor),
-          shadowColor: const Color.fromARGB(158, 219, 219, 219),
-          elevation: 2,
-          shape: const Border(
-              bottom: BorderSide(
-                  color: Color.fromARGB(147, 203, 203, 203),
-                  style: BorderStyle.solid)),
+        leading: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              bottom:
+                  BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+            ),
+          ),
           child: Center(
             child: Stack(
               children: [

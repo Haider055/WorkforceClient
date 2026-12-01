@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Controllers/PostedOrderDetailsController.dart';
 import 'package:workforceclientapp/Controllers/ReviewScreenController.dart';
 import 'package:workforceclientapp/Controllers/SelectServiceController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
@@ -14,7 +15,6 @@ import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
-import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 
 class ReviewJobScreen extends GetView<ReviewScreenController> {
   const ReviewJobScreen({super.key});
@@ -42,144 +42,140 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Column(
-                        children: [
-                          SizedBox(
-                            height: 32.h,
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(16.0.r),
-                            child: SvgPicture.asset(
-                              "lib/assets/icons/orderdoneIcon.svg",
-                              fit: BoxFit.contain,
-                              height: 60.h,
-                              width: 60.w,
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Column(
+                          children: [
+                            SizedBox(
+                              height: 32.h,
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(8.0.r),
-                            child: Text(Strings.jobCompletedText(context),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: const Color(MyColors.themeRedColor),
-                                    fontSize: 20.sp,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'Poppins')),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(12.0.r),
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width.w,
-                          child: Card(
-                            color: const Color(MyColors.whiteColor),
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6.0.r),
-                                side: BorderSide(
-                                    width: 1.w,
-                                    color:
-                                        const Color(MyColors.lightGrayColor))),
-                            child: Padding(
+                            Padding(
+                              padding: EdgeInsets.all(16.0.r),
+                              child: SvgPicture.asset(
+                                "lib/assets/icons/orderdoneIcon.svg",
+                                fit: BoxFit.contain,
+                                height: 60.h,
+                                width: 60.w,
+                              ),
+                            ),
+                            Padding(
                               padding: EdgeInsets.all(8.0.r),
-                              child: Column(
-                                children: [
-                                  HeadingTextW600(
-                                      text:
-                                          Strings.howwouldYourateTradesmenText(
-                                              context),
-                                      centerAlign: true,
-                                      size: 16,
-                                      minSize: 13),
-                                  Padding(
-                                    padding: EdgeInsets.all(8.0.r),
-                                    child: Headingdescription(
+                              child: Text(Strings.jobCompletedText(context),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color:
+                                          const Color(MyColors.themeRedColor),
+                                      fontSize: 20.sp,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: 'Poppins')),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(12.0.r),
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width.w,
+                            child: Card(
+                              color: const Color(MyColors.whiteColor),
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6.0.r),
+                                  side: BorderSide(
+                                      width: 1.w,
+                                      color: const Color(
+                                          MyColors.lightGrayColor))),
+                              child: Padding(
+                                padding: EdgeInsets.all(8.0.r),
+                                child: Column(
+                                  children: [
+                                    HeadingTextW600(
                                         text: Strings
-                                            .howyourExperiencewithtradesman(
+                                            .howwouldYourateTradesmenText(
                                                 context),
                                         centerAlign: true,
-                                        size: 14,
-                                        minSize: 11),
-                                  ),
-                                  RatingBar.builder(
-                                    initialRating: 0.0,
-                                    minRating: 1,
-                                    direction: Axis.horizontal,
-                                    allowHalfRating: false,
-                                    itemCount: 5,
-                                    glowColor: Colors.amber,
-                                    itemSize:
-                                        MediaQuery.of(context).size.width / 8,
-                                    itemPadding:
-                                        EdgeInsets.symmetric(horizontal: 2.0.r),
-                                    itemBuilder: (context, _) => const Icon(
-                                      Icons.star,
-                                      color: Color(MyColors.infoYellowColor),
+                                        size: 16,
+                                        minSize: 13),
+                                    SizedBox(
+                                      height: 14.h,
                                     ),
-                                    onRatingUpdate: (rating) {
-                                      controller.ratingValue.value =
-                                          rating.toInt();
-                                    },
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.all(8.0.r),
-                                    child: Align(
-                                      alignment: Alignment.topLeft,
-                                      child: HeadingTextW600(
-                                          text: Strings.canYoutellusMore(
-                                              Get.context!),
-                                          centerAlign: false,
-                                          size: 14,
-                                          minSize: 11),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.all(12.0.r),
-                                    child: TextField(
-                                      maxLines: 6,
-                                      onChanged: (value) {
-                                        controller.review.value = value;
-                                        // Constants.jobDescription = value;
+                                    RatingBar.builder(
+                                      initialRating: 0.0,
+                                      minRating: 1,
+                                      direction: Axis.horizontal,
+                                      allowHalfRating: false,
+                                      itemCount: 5,
+                                      glowColor: Colors.amber,
+                                      itemSize:
+                                          MediaQuery.of(context).size.width / 8,
+                                      itemPadding: EdgeInsets.symmetric(
+                                          horizontal: 2.0.r),
+                                      itemBuilder: (context, _) => const Icon(
+                                        Icons.star,
+                                        color: Color(MyColors.infoYellowColor),
+                                      ),
+                                      onRatingUpdate: (rating) {
+                                        controller.ratingValue.value =
+                                            rating.toInt();
                                       },
-                                      cursorColor:
-                                          const Color(MyColors.themeRedColor),
-                                      decoration: InputDecoration(
-                                          hintText:
-                                              Strings.pleaseExplaininyourownWords(
-                                                  context),
-                                          hintStyle: TextStyle(
-                                              fontSize: 15.sp,
-                                              color: const Color(
-                                                  MyColors.midGrayColor),
-                                              fontWeight: FontWeight.w400),
-                                          fillColor:
-                                              const Color(MyColors.whiteColor),
-                                          filled: true,
-                                          focusedBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(9.0.r),
-                                              borderSide: const BorderSide(
-                                                  color: Color(MyColors
-                                                      .lightGrayColor))),
-                                          border: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(9.0.r),
-                                              borderSide: const BorderSide(
-                                                  color:
-                                                      Color(MyColors.lightGrayColor)))),
                                     ),
-                                  )
-                                ],
+                                    Padding(
+                                      padding: EdgeInsets.all(8.0.r),
+                                      child: Align(
+                                        alignment: Alignment.topLeft,
+                                        child: HeadingTextW600(
+                                            text: Strings.canYoutellusMore(
+                                                Get.context!),
+                                            centerAlign: false,
+                                            size: 14,
+                                            minSize: 11),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.all(12.0.r),
+                                      child: TextField(
+                                        maxLines: 6,
+                                        onChanged: (value) {
+                                          controller.review.value = value;
+                                          // Constants.jobDescription = value;
+                                        },
+                                        cursorColor:
+                                            const Color(MyColors.themeRedColor),
+                                        decoration: InputDecoration(
+                                            hintText:
+                                                Strings.giveReview(context),
+                                            hintStyle: TextStyle(
+                                                fontSize: 15.sp,
+                                                color: const Color(
+                                                    MyColors.midGrayColor),
+                                                fontWeight: FontWeight.w400),
+                                            fillColor: const Color(
+                                                MyColors.whiteColor),
+                                            filled: true,
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        9.0.r),
+                                                borderSide: const BorderSide(
+                                                    color: Color(MyColors
+                                                        .lightGrayColor))),
+                                            border: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        9.0.r),
+                                                borderSide: const BorderSide(
+                                                    color: Color(MyColors.lightGrayColor)))),
+                                      ),
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -201,7 +197,8 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                               fontsize: 15.0,
                               color: MyColors.themeRedColor,
                               onPressed: () {
-                                _goToSelectServiceScreen();
+                                Get.back();
+                                // _goToSelectServiceScreen();
                               }),
                         ),
                       ),
@@ -209,7 +206,7 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                         child: Padding(
                           padding: EdgeInsets.only(left: 12.0.w, right: 25.0.w),
                           child: FullWidthButtonPrimary(
-                              text: Strings.next(context),
+                              text: Strings.submitText(context),
                               fontsize: 15.0,
                               color: MyColors.themeRedColor,
                               onPressed: () async {
@@ -233,7 +230,14 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                                           controller.tradesmenId.value);
                                   Commons.hideProgressDialog();
                                   if (res) {
-                                    _goToSelectServiceScreen();
+                                    if (Get.isRegistered<
+                                        PostedOrderDetailsController>()) {
+                                      Get.find<PostedOrderDetailsController>()
+                                          .getJobContact(
+                                              controller.jobPostingId.value);
+                                    }
+                                    Get.back();
+                                    // _goToSelectServiceScreen();
                                   }
                                 } catch (e) {
                                   throw Exception(e);

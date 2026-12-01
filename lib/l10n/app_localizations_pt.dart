@@ -57,7 +57,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancelText => 'Cancelar';
 
   @override
-  String get cancelledText => 'Cancelado';
+  String get cancelledText => 'CANCELADO';
 
   @override
   String get loginText => 'Iniciar sessão';
@@ -91,6 +91,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get languageText => 'Idioma';
+
+  @override
+  String get inprogressText => 'EM CURSO';
 
   @override
   String get changeLanguageText => 'Alterar idioma';
@@ -197,7 +200,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get painterText => 'Pintor';
 
   @override
-  String get completedText => 'Concluído';
+  String get completedText => 'CONCLUÍDO';
 
   @override
   String get servicesText => 'Serviços';
@@ -412,7 +415,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get photosNotFoundText => 'Fotos não encontradas';
 
   @override
-  String get sendARequestText => 'Envie uma solicitação';
+  String get sendARequestText => 'Enviar pedidos para mais profissionais';
 
   @override
   String get noPhotosWereUploadText => 'Não foram carregadas fotos!';
@@ -447,7 +450,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get blockText => 'Bloquear';
 
   @override
+  String get submitText => 'Submeter';
+
+  @override
   String get unblockText => 'Desbloquear';
+
+  @override
+  String get jobPostedat => 'Vaga publicada em';
 
   @override
   String get jobDescriptionText => 'Descrição do trabalho';
@@ -456,11 +465,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accountSuspendedMessage => 'Conta suspensa';
 
   @override
-  String get jobTitleHintText => 'ex.: Preciso de um pintor para a minha casa.';
+  String get jobTitleHintText => 'Preciso de...';
 
   @override
   String get accountBlockedMessage =>
-      'A sua conta foi bloqueada pelo administrador';
+      'A nossa conta foi bloqueada pelo administrador';
 
   @override
   String get accountBlockedDesc =>
@@ -507,7 +516,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get inProcessText => 'Em curso';
 
   @override
-  String get openText => 'Aberto';
+  String get openText => 'ABERTO';
 
   @override
   String get notificationsText => 'Notificações';
@@ -537,11 +546,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get memberSinceText => 'Membro desde';
 
   @override
-  String get endingOrderPageHeadText => 'Porque está a terminar esta tarefa?';
+  String get endingOrderPageHeadText => 'Porque está a cancelar este trabalho?';
 
   @override
   String get endingOrderPageDescText =>
-      'O seu feedback ajuda-nos a melhorar ainda mais o AuftragNow';
+      'Deixará de receber candidaturas de profissionais para este trabalho';
 
   @override
   String get jobhasRemovedText => 'O seu trabalho foi removido com sucesso';
@@ -591,19 +600,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wrongPinText => 'Introduziu um código PIN errado!';
 
   @override
-  String get endOrderReason1 => 'Não encontrei um profissional no AuftragNow';
+  String get endOrderReason1 => 'Não encontrei nenhum profissional adequado.';
 
   @override
-  String get endOrderReason2 => 'Encontrei um profissional noutro lugar';
+  String get endOrderReason2 => 'Encontrei alguém fora da plataforma.';
 
   @override
-  String get endOrderReason3 => 'Vou fazer o trabalho eu mesmo';
+  String get endOrderReason3 => 'O trabalho já não é necessário.';
 
   @override
-  String get endOrderReason4 => 'O trabalho foi interrompido';
+  String get endOrderReason4 => 'Publiquei o trabalho por engano.';
 
   @override
-  String get endOrderReason5 => 'Outro';
+  String get endOrderReason5 => 'Alterei os requisitos do trabalho.';
+
+  @override
+  String get endOrderReason6 => 'Outro';
+
+  @override
+  String get otherReasonHintText => 'Descreva o seu motivo';
+
+  @override
+  String get otherReasonRequiredText => 'Por favor, escreva o seu motivo';
 
   @override
   String get nameMustbeAtleastText => 'O nome deve ter pelo menos 4 caracteres';
@@ -698,7 +716,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get resendText => 'Reenviar';
 
   @override
-  String get reportText => 'denunciar';
+  String get reportText => 'Denunciar';
 
   @override
   String get verifytext => 'Verificar';
@@ -708,15 +726,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get otpVerificationScreentext =>
-      'Introduza o código de verificação que acabámos de enviar \npara o seu endereço de e-mail.';
+      'Introduza o código de verificação que acabámos de enviar para o seu endereço de e-mail.';
 
   @override
   String get createNewPasswordDescText =>
-      'A sua nova palavra-passe tem de ser diferente da \npalavra-passe utilizada anteriormente';
+      'A sua nova palavra-passe tem de ser diferente da palavra-passe utilizada anteriormente';
 
   @override
   String get forgotPasswordDescText =>
-      'Não se preocupe! Acontece. Introduza o \nendereço de e-mail associado à sua conta.';
+      'Não se preocupe! Acontece. Introduza o endereço de e-mail associado à sua conta.';
 
   @override
   String get sendCodeText => 'Enviar código';
@@ -963,6 +981,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get taptoStartConversationText => 'Toque para iniciar uma conversa';
 
   @override
+  String get jobTitleMustBeAtLeast =>
+      'O título do trabalho… tem de ter, pelo menos, 4 caracteres';
+
+  @override
   String get goBackText => 'Voltar';
 
   @override
@@ -1030,10 +1052,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pleaseagreeToOurTermsAndConditionsText =>
-      'Por favor, concorde com os nossos Termos e Condições.';
+      'Por favor, concorde com os nossos termos e condições.';
 
   @override
-  String get atLeast8CharactersText => 'pelo menos 8 caracteres';
+  String get atLeast8CharactersText => 'Pelo menos 8 caracteres';
 
   @override
   String get whyareyoublockinghim => 'Porque está a bloquear este utilizador?';
@@ -1055,7 +1077,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get numbersText => 'Números';
 
   @override
-  String get pleaseEnterYourEmailText => 'Introduza o seu e-mail';
+  String get pleaseEnterYourEmailText => 'Por favor, introduza o seu e-mail';
 
   @override
   String get reachOutToUsText => 'Entre em contacto connosco';
@@ -1068,7 +1090,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emailCannotBeEmptyText => 'O e-mail não pode estar vazio';
 
   @override
-  String get newUserText => 'novo utilizador';
+  String get newUserText => 'Novo utilizador';
 
   @override
   String get userText => 'utilizador';
@@ -1088,7 +1110,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get blockedbyUser => 'Foi bloqueado pelo profissional.';
 
   @override
-  String get youCanNowLoginText => 'já pode iniciar sessão!';
+  String get youCanNowLoginText => 'Já pode iniciar sessão!';
 
   @override
   String get bycreatingaccountyouAgreetoourText =>
@@ -1242,7 +1264,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reviewedOnText => 'Avaliado em';
 
   @override
-  String get giveReviewText => 'Deixar avaliação';
+  String get giveReviewText => 'Deixe uma avaliação';
 
   @override
   String get hiredTradesmanText => 'Profissional contratado';
@@ -1259,7 +1281,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get updatesOnJobsText => 'Atualizações sobre trabalhos';
 
   @override
-  String get markAllAsReadText => 'marcar tudo como lido';
+  String get markAllAsReadText => 'Marcar tudo como lido';
 
   @override
   String get nointerestedTradesmanDescriptionText =>
@@ -1270,7 +1292,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ainda não iniciou nenhuma conversa com um profissional. Inicie uma conversa para ter o seu trabalho feito em breve.';
 
   @override
-  String get noRecommendedText => 'Sem recomendações';
+  String get noRecommendedText => 'Não recomendado';
 
   @override
   String get youSentRequesttothisTradesmanText =>
@@ -1283,10 +1305,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get addressText => 'Morada';
 
   @override
-  String get postcodeText => 'código postal';
+  String get postcodeText => 'Código postal';
 
   @override
   String get cityText => 'Cidade';
+
+  @override
+  String get okText => 'ok';
 
   @override
   String get countryText => 'País';
@@ -1296,7 +1321,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get therequesthasbeenapproved =>
-      'A solicitação foi aceite, já pode iniciar a conversa';
+      'O pedido foi aceite; agora pode iniciar uma conversa.';
 
   @override
   String get therequesthasbeendeclined => 'A solicitação foi recusada';
@@ -1345,7 +1370,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get otpSentText => 'OTP enviado';
 
   @override
-  String get otpFailedToSentText => 'Falha ao enviar o OTP';
+  String get otpFailedToSentText => 'Falha no envio do OTP';
 
   @override
   String get onlineSnackbarDescText => 'A Internet está de volta';
@@ -1354,7 +1379,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get offlineSnackbarDescText => 'Parece que está sem ligação de rede.';
 
   @override
-  String get imagesCanBeAddMoreText => 'imagens ainda podem ser adicionadas';
+  String get imagesCanBeAddMoreText => 'Podem ser adicionadas mais imagens';
 
   @override
   String get searchForServicesText => 'procura de serviços';

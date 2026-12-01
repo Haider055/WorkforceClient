@@ -39,7 +39,7 @@ class FullWidthButton extends StatelessWidget {
             maxFontSize: 18,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
                 color: Colors.white,
                 fontSize: 18,
                 fontFamily: 'Poppins',

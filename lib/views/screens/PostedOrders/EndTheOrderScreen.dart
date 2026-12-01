@@ -21,15 +21,14 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width..w,
-          leading: Card(
-            color: const Color(MyColors.appbackgroundColor),
-            shadowColor: const Color.fromARGB(158, 219, 219, 219),
-            elevation: 2,
-            shape: const Border(
+          leading: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border(
                 bottom: BorderSide(
-                    color: Color.fromARGB(147, 203, 203, 203),
-                    strokeAlign: 2,
-                    style: BorderStyle.solid)),
+                    color: Colors.black.withOpacity(0.5), width: 0.2),
+              ),
+            ),
             child: Center(
               child: Stack(
                 children: [
@@ -65,7 +64,8 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
             Align(
               alignment: Alignment.topLeft,
               child: Padding(
-                padding: EdgeInsets.only(top: 12.0.h, left: 25.0.w),
+                padding:
+                    EdgeInsets.only(top: 12.0.h, left: 25.0.w, right: 25.0.w),
                 child: HeadingTextW600(
                     text: Strings.endingOrderPageHead(context),
                     centerAlign: false,
@@ -77,20 +77,25 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
               alignment: Alignment.topLeft,
               child: Padding(
                 padding:
-                    EdgeInsets.only(left: 25.0.w, top: 15.0.h, right: 15.0.w),
+                    EdgeInsets.only(left: 25.0.w, top: 6.0.h, right: 25.0.w),
                 child: HeadingTextW500(
                     text: Strings.endingOrderPageDesc(context),
                     centerAlign: false,
-                    size: 14,
-                    minSize: 11),
+                    size: 12,
+                    minSize: 10),
               ),
             ),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.all(8.0.r),
                 child: ListView.builder(
-                  itemCount: controller.reasons.length,
+                  // One extra slot after the options for the "Other" text
+                  // field, shown only while "Other" is selected.
+                  itemCount: controller.reasons.length + 1,
                   itemBuilder: (context, index) {
+                    if (index == controller.reasons.length) {
+                      return _otherReasonField(context);
+                    }
                     return Padding(
                       padding: EdgeInsets.only(
                           left: 12.0.w, right: 12.0.w, top: 5.0.h),
@@ -114,7 +119,7 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
                             title: Headingdescription(
                                 text: controller.reasons[index],
                                 centerAlign: false,
-                                size: 14,
+                                size: 13,
                                 minSize: 11),
                             value: controller.reasons[index],
                             groupValue: controller.selectedReason.value,
@@ -122,6 +127,7 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
                             onChanged: (value) {
                               if (value != null) {
                                 controller.selectedReason.value = value;
+                                controller.otherReasonError.value = '';
                               }
                             },
                           ),
@@ -140,11 +146,10 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
                   fontsize: 15.0,
                   color: MyColors.themeRedColor,
                   onPressed: () async {
-                    if (controller.selectedReason.value.isNotEmpty) {
+                    final reason = controller.reasonToSubmit(context);
+                    if (reason != null) {
                       var res = await controller.pleaseCancelTheOrder(
-                          controller.jobId.value,
-                          controller.selectedReason.value,
-                          context);
+                          controller.jobId.value, reason, context);
                       if (res) {
                         Get.back();
                         Get.back();
@@ -156,5 +161,45 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
         ),
       ),
     );
+  }
+
+  Widget _otherReasonField(BuildContext context) {
+    OutlineInputBorder border(int color) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(9.0.r),
+        borderSide: BorderSide(color: Color(color)));
+
+    return Obx(() {
+      if (!controller.isOtherSelected) return const SizedBox.shrink();
+      return Padding(
+        padding: EdgeInsets.only(left: 15.0.w, right: 15.0.w, top: 12.0.h),
+        child: TextField(
+          controller: controller.otherReasonController,
+          maxLength: EndtheOrderController.otherReasonMaxLength,
+          minLines: 4,
+          maxLines: 8,
+          keyboardType: TextInputType.multiline,
+          textInputAction: TextInputAction.newline,
+          textCapitalization: TextCapitalization.sentences,
+          cursorColor: const Color(MyColors.themeRedColor),
+          onChanged: (_) => controller.otherReasonError.value = '',
+          decoration: InputDecoration(
+            hintText: Strings.otherReasonHint(context),
+            hintStyle: TextStyle(
+                fontSize: 14.sp,
+                color: const Color(MyColors.darkGrayColor),
+                fontWeight: FontWeight.w400),
+            filled: true,
+            fillColor: const Color(MyColors.whiteColor),
+            // Null rather than '' so Flutter doesn't show an error state.
+            errorText: controller.otherReasonError.value.isEmpty
+                ? null
+                : controller.otherReasonError.value,
+            enabledBorder: border(MyColors.lightGrayColor),
+            focusedBorder: border(MyColors.themeRedColor),
+            border: border(MyColors.lightGrayColor),
+          ),
+        ),
+      );
+    });
   }
 }

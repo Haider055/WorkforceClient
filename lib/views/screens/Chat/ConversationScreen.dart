@@ -127,7 +127,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
         } else if (jobStatus == "in_progress" && status == "in_progress") {
           option = Strings.markAsCompleteText(Get.context!);
         } else if (status == "rejected") {
-          option = Strings.chatIsClosedText(Get.context!);
+          option = Strings.completed(Get.context!);
         } else {
           option = Strings.startContractNowText(Get.context!);
         }
@@ -533,6 +533,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
           }
         });
       }
+      if (fromWhere == 'OrderDetail') {
+        if (Get.isRegistered<PostedOrderDetailsController>()) {
+          Get.find<PostedOrderDetailsController>().getJobDetails(jobId);
+        }
+        if (Get.isRegistered<PostedOrderDetailsController>()) {
+          Get.find<PostedOrderDetailsController>().applicationStatus.value =
+              'chat';
+          Get.find<PostedOrderDetailsController>().selectAllApplications();
+        }
+      }
     } catch (e) {
       throw Exception(e);
     }
@@ -690,6 +700,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
   void _showUnblockDialog(BuildContext context, Chat? chat) {
     Get.dialog(
       Dialog(
+        backgroundColor: Colors.white,
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
@@ -876,7 +887,13 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       leadingWidth: MediaQuery.of(context).size.width.w,
       toolbarHeight: 170.h,
       leading: Container(
-        color: const Color(MyColors.whiteColor),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            bottom:
+                BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+          ),
+        ),
         child: Column(
           children: [
             Row(
@@ -946,8 +963,10 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   ),
                                 ),
                               )
-                            : Image.asset(
-                                "lib/assets/icons/placeholder_tradesmen.png",
+                            : SvgPicture.asset(
+                                "lib/assets/images/tradesmenplaceholdericon.svg",
+                                width: 32.r,
+                                height: 40.r,
                               ),
                         Padding(
                           padding: EdgeInsets.only(
@@ -1033,18 +1052,40 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                               },
                               itemBuilder: (context) => [
                                 PopupMenuItem(
+                                  value: "job",
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.remove_red_eye_outlined,
+                                          size: 18, color: Colors.black87),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        Strings.jobText(Get.context!),
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 13.sp,
+                                          fontWeight: FontWeight.w400,
+                                          fontFamily: 'Poppins',
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                PopupMenuItem(
                                   value: "report",
                                   child: Row(
                                     children: [
                                       const Icon(Icons.flag_outlined,
                                           size: 18, color: Colors.black87),
                                       const SizedBox(width: 8),
-                                      Headingdescription(
-                                          text:
-                                              Strings.reportText(Get.context!),
-                                          centerAlign: false,
-                                          size: 13,
-                                          minSize: 10),
+                                      Text(
+                                        Strings.reportText(Get.context!),
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 13.sp,
+                                          fontWeight: FontWeight.w400,
+                                          fontFamily: 'Poppins',
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -1057,12 +1098,15 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                 size: 18,
                                                 color: Colors.black87),
                                             const SizedBox(width: 8),
-                                            Headingdescription(
-                                                text: Strings.blockText(
-                                                    Get.context!),
-                                                centerAlign: false,
-                                                size: 13,
-                                                minSize: 10),
+                                            Text(
+                                              Strings.blockText(Get.context!),
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 13.sp,
+                                                fontWeight: FontWeight.w400,
+                                                fontFamily: 'Poppins',
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       )
@@ -1074,31 +1118,18 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                 size: 18,
                                                 color: Colors.black87),
                                             const SizedBox(width: 8),
-                                            Headingdescription(
-                                                text: Strings.unblockText(
-                                                    Get.context!),
-                                                centerAlign: false,
-                                                size: 13,
-                                                minSize: 10),
+                                            Text(
+                                              Strings.unblockText(Get.context!),
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 13.sp,
+                                                fontWeight: FontWeight.w400,
+                                                fontFamily: 'Poppins',
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       ),
-                                PopupMenuItem(
-                                  value: "job",
-                                  child: Row(
-                                    children: [
-                                      const Icon(Icons.remove_red_eye_outlined,
-                                          size: 18, color: Colors.black87),
-                                      const SizedBox(width: 8),
-                                      Headingdescription(
-                                          text:
-                                              Strings.jobPostText(Get.context!),
-                                          centerAlign: false,
-                                          size: 13,
-                                          minSize: 10),
-                                    ],
-                                  ),
-                                ),
                               ],
                             ),
                           ),
@@ -1172,7 +1203,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                           width: 2.0.w,
                                         ),
                                         Headingdescription(
-                                            text: Strings.active(context),
+                                            text:
+                                                Strings.inprogressText(context),
                                             centerAlign: false,
                                             size: 12,
                                             minSize: 9)
@@ -1338,7 +1370,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                   Expanded(
                     child: FullWidthOutlineButton(
                       text: Strings.noText(dialogContext),
-                      fontsize: 14,
+                      fontsize: 16,
                       color: MyColors.colorNeutral700,
                       onPressed: () => Navigator.of(dialogContext).pop(false),
                     ),
@@ -1347,7 +1379,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                   Expanded(
                     child: FullWidthButtonPrimary(
                       text: Strings.yesText(dialogContext),
-                      fontsize: 14,
+                      fontsize: 16,
                       color: MyColors.themeRedColor,
                       onPressed: () => Navigator.of(dialogContext).pop(true),
                     ),

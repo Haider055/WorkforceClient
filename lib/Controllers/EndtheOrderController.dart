@@ -15,6 +15,27 @@ class EndtheOrderController extends GetxController {
   RxInt jobId = 0.obs;
   final data = Get.arguments;
 
+  static const int otherReasonMaxLength = 500;
+  final otherReasonController = TextEditingController();
+  RxString otherReasonError = "".obs;
+
+  /// "Other" is always the last option in [reasons].
+  bool get isOtherSelected =>
+      reasons.isNotEmpty && selectedReason.value == reasons.last;
+
+  /// The reason to send: the typed text for "Other", the option otherwise.
+  /// Returns null (and shows an error) when "Other" is picked but empty.
+  String? reasonToSubmit(BuildContext context) {
+    if (selectedReason.value.isEmpty) return null;
+    if (!isOtherSelected) return selectedReason.value;
+    final text = otherReasonController.text.trim();
+    if (text.isEmpty) {
+      otherReasonError.value = Strings.otherReasonRequired(context);
+      return null;
+    }
+    return text;
+  }
+
   @override
   void onInit() {
     super.onInit();
@@ -24,6 +45,13 @@ class EndtheOrderController extends GetxController {
     reasons.add(Strings.endOrderReason3(Get.context!));
     reasons.add(Strings.endOrderReason4(Get.context!));
     reasons.add(Strings.endOrderReason5(Get.context!));
+    reasons.add(Strings.endOrderReason6(Get.context!));
+  }
+
+  @override
+  void onClose() {
+    otherReasonController.dispose();
+    super.onClose();
   }
 
   Future<bool> pleaseCancelTheOrder(

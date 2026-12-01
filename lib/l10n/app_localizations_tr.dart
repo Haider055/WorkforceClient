@@ -57,7 +57,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancelText => 'İptal';
 
   @override
-  String get cancelledText => 'İptal Edildi';
+  String get cancelledText => 'İPTAL EDİLDİ';
 
   @override
   String get loginText => 'Giriş Yap';
@@ -91,6 +91,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageText => 'Dil';
+
+  @override
+  String get inprogressText => 'DEVAM ETMEKTE';
 
   @override
   String get changeLanguageText => 'Dili Değiştir';
@@ -167,28 +170,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updateText => 'Güncelle';
 
   @override
-  String get confirmPasswordText => 'Şifreyi Onayla';
+  String get confirmPasswordText => 'Şifreyi onayla';
 
   @override
-  String get createNewPasswordText => 'Yeni Şifre Oluştur';
+  String get createNewPasswordText => 'Yeni şifre oluştur';
 
   @override
-  String get passwordUpdatedText => 'Şifre Güncellendi';
+  String get passwordUpdatedText => 'Şifre güncellendi';
 
   @override
-  String get manageAccountText => 'Hesabı Yönet';
+  String get manageAccountText => 'Hesabı yönet';
 
   @override
-  String get managePaswordText => 'Şifreyi Yönet';
+  String get managePaswordText => 'Şifreyi yönet';
 
   @override
-  String get deleteAccountText => 'Hesabı Sil';
+  String get deleteAccountText => 'Hesabı sil';
 
   @override
-  String get deleteMyAaccountText => 'Hesabımı Sil';
+  String get deleteMyAaccountText => 'Hesabımı sil';
 
   @override
-  String get updatePasswordText => 'Şifreyi Güncelle';
+  String get updatePasswordText => 'Şifreyi güncelle';
 
   @override
   String get congratulationsText => 'Tebrikler';
@@ -197,7 +200,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get painterText => 'Boyacı';
 
   @override
-  String get completedText => 'Tamamlandı';
+  String get completedText => 'TAMAMLANMIŞ';
 
   @override
   String get servicesText => 'Hizmetler';
@@ -410,7 +413,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get photosNotFoundText => 'Fotoğraf Bulunamadı';
 
   @override
-  String get sendARequestText => 'Talep gönderin';
+  String get sendARequestText => 'Daha fazla ustaya talep gönderin';
 
   @override
   String get noPhotosWereUploadText => 'Hiç fotoğraf yüklenmedi!';
@@ -445,7 +448,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get blockText => 'Engelle';
 
   @override
+  String get submitText => 'Gönder';
+
+  @override
   String get unblockText => 'Engeli Kaldır';
+
+  @override
+  String get jobPostedat => 'İş ilanı yayınlanma yeri';
 
   @override
   String get jobDescriptionText => 'İş Açıklaması';
@@ -454,11 +463,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get accountSuspendedMessage => 'Hesap Askıya Alındı';
 
   @override
-  String get jobTitleHintText => 'ör. Evim için bir boyacıya ihtiyacım var.';
+  String get jobTitleHintText => 'İhtiyacım var...';
 
   @override
   String get accountBlockedMessage =>
-      'Hesabınız yönetici tarafından engellendi';
+      'Hesabımız yönetici tarafından engellendi';
 
   @override
   String get accountBlockedDesc =>
@@ -504,7 +513,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get inProcessText => 'Devam Ediyor';
 
   @override
-  String get openText => 'Açık';
+  String get openText => 'AÇIK';
 
   @override
   String get notificationsText => 'Bildirimler';
@@ -534,11 +543,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get memberSinceText => 'Üyelik tarihi:';
 
   @override
-  String get endingOrderPageHeadText => 'Bu görevi neden sonlandırıyorsunuz?';
+  String get endingOrderPageHeadText => 'Bu işi neden iptal ediyorsunuz?';
 
   @override
   String get endingOrderPageDescText =>
-      'Geri bildiriminiz AuftragNow\'ı daha da geliştirmemize yardımcı olur';
+      'Bu iş için artık ustalardan başvuru almayacaksınız';
 
   @override
   String get jobhasRemovedText => 'İşiniz başarıyla kaldırıldı';
@@ -588,19 +597,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wrongPinText => 'Yanlış PIN kodu girdiniz!';
 
   @override
-  String get endOrderReason1 => 'AuftragNow\'da usta bulamadım';
+  String get endOrderReason1 => 'Uygun bir usta bulamadım.';
 
   @override
-  String get endOrderReason2 => 'Başka bir yerde usta buldum';
+  String get endOrderReason2 => 'Platform dışında birini buldum.';
 
   @override
-  String get endOrderReason3 => 'İşi kendim yapacağım';
+  String get endOrderReason3 => 'İşe artık ihtiyaç yok.';
 
   @override
-  String get endOrderReason4 => 'İş yarıda kesildi';
+  String get endOrderReason4 => 'İşi yanlışlıkla yayınladım.';
 
   @override
-  String get endOrderReason5 => 'Diğer';
+  String get endOrderReason5 => 'İş gereksinimlerini değiştirdim.';
+
+  @override
+  String get endOrderReason6 => 'Diğer';
+
+  @override
+  String get otherReasonHintText => 'Lütfen nedeninizi açıklayın';
+
+  @override
+  String get otherReasonRequiredText => 'Lütfen nedeninizi yazın';
 
   @override
   String get nameMustbeAtleastText => 'Ad en az 4 karakter olmalıdır';
@@ -622,7 +640,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get independentReviewsText => 'bağımsız değerlendirme.';
 
   @override
-  String get findYourAddressText => 'Adresinizi Bulun';
+  String get findYourAddressText => 'Adresinizi bulun';
 
   @override
   String get reviewsText => 'Değerlendirmeler';
@@ -704,7 +722,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get otpVerificationScreentext =>
-      'E-posta adresinize az önce gönderdiğimiz \ndoğrulama kodunu girin.';
+      'E-posta adresinize az önce gönderdiğimiz doğrulama kodunu girin.';
 
   @override
   String get createNewPasswordDescText =>
@@ -712,7 +730,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get forgotPasswordDescText =>
-      'Endişelenmeyin! Böyle şeyler olur. Lütfen \nhesabınıza bağlı e-posta adresini girin.';
+      'Endişelenmeyin! Böyle şeyler olur. Lütfen hesabınıza bağlı e-posta adresini girin.';
 
   @override
   String get sendCodeText => 'Kod Gönder';
@@ -900,7 +918,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Lütfen telefon ayarlarınızdan AuftragNow uygulaması için konum hizmetini etkinleştirin.';
 
   @override
-  String get messageNotSentText => 'Mesaj Gönderilmedi';
+  String get messageNotSentText => 'Mesaj gönderilmedi';
 
   @override
   String get eulaHeading => 'son kullanıcı lisans sözleşmesi';
@@ -941,10 +959,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'İşiniz başladı ve şu anda aktif';
 
   @override
-  String get chatIsClosedText => 'Sohbet Kapatıldı';
+  String get chatIsClosedText => 'Sohbet kapatıldı';
 
   @override
   String get taptoStartConversationText => 'Sohbet başlatmak için dokunun';
+
+  @override
+  String get jobTitleMustBeAtLeast => 'İş başlığı en az 4 karakter olmalıdır';
 
   @override
   String get goBackText => 'Yardıma ihtiyacım var';
@@ -1014,10 +1035,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pleaseagreeToOurTermsAndConditionsText =>
-      'Lütfen Şartlar ve Koşullarımızı kabul edin.';
+      'Lütfen şartlar ve koşullarımızı kabul edin.';
 
   @override
-  String get atLeast8CharactersText => 'en az 8 karakter';
+  String get atLeast8CharactersText => 'En az 8 karakter';
 
   @override
   String get whyareyoublockinghim => 'Bu kullanıcıyı neden engelliyorsunuz?';
@@ -1039,7 +1060,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get numbersText => 'Rakamlar';
 
   @override
-  String get pleaseEnterYourEmailText => 'Bizimle iletişime geçin';
+  String get pleaseEnterYourEmailText => 'Lütfen e-postanızı girin';
 
   @override
   String get reachOutToUsText => 'Kontaktieren Sie uns';
@@ -1052,7 +1073,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emailCannotBeEmptyText => 'E-posta boş bırakılamaz';
 
   @override
-  String get newUserText => 'yeni kullanıcı';
+  String get newUserText => 'Yeni kullanıcı';
 
   @override
   String get userText => 'kullanıcı';
@@ -1072,7 +1093,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get blockedbyUser => 'Usta tarafından engellendiniz.';
 
   @override
-  String get youCanNowLoginText => 'artık giriş yapabilirsiniz!';
+  String get youCanNowLoginText => 'Artık giriş yapabilirsiniz!';
 
   @override
   String get bycreatingaccountyouAgreetoourText =>
@@ -1118,7 +1139,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pleaseFollowPasswordRulesText => 'Lütfen şifre kurallarına uyun';
 
   @override
-  String get passwordDoNotMatchText => 'Şifreler eşleşmiyor';
+  String get passwordDoNotMatchText => 'Parolalar eşleşmiyor';
 
   @override
   String get typeaMessageText => 'Bir mesaj yazın...';
@@ -1153,7 +1174,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emailText => 'E-posta';
 
   @override
-  String get legalText => 'yeniden dene';
+  String get legalText => 'Yasal';
 
   @override
   String get retryText => 'Tentar novamente';
@@ -1224,7 +1245,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reviewedOnText => 'Değerlendirme tarihi:';
 
   @override
-  String get giveReviewText => 'Tutulan Zanaatkâr';
+  String get giveReviewText => 'Değerlendirme yapın';
 
   @override
   String get hiredTradesmanText => 'Profissional contratado';
@@ -1251,7 +1272,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Henüz bir ustayla sohbet başlatmadınız. İşinizi bir an önce halletmek için bir sohbet başlatın.';
 
   @override
-  String get noRecommendedText => 'Öneri Yok';
+  String get noRecommendedText => 'Önerilmez';
 
   @override
   String get youSentRequesttothisTradesmanText =>
@@ -1270,6 +1291,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cityText => 'Şehir';
 
   @override
+  String get okText => 'Tamam';
+
+  @override
   String get countryText => 'Ülke';
 
   @override
@@ -1277,7 +1301,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get therequesthasbeenapproved =>
-      'Talep kabul edildi, artık sohbet başlatabilirsiniz';
+      'İstek kabul edildi, artık sohbete başlayabilirsiniz';
 
   @override
   String get therequesthasbeendeclined => 'Talep reddedildi';
@@ -1335,7 +1359,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get offlineSnackbarDescText => 'Görünüşe göre ağ bağlantınız yok';
 
   @override
-  String get imagesCanBeAddMoreText => 'görsel daha eklenebilir';
+  String get imagesCanBeAddMoreText => 'Daha fazla görsel eklenebilir';
 
   @override
   String get searchForServicesText => 'Hizmet Ara';

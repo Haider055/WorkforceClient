@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
+import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 import 'package:path/path.dart' as p;
 
@@ -34,6 +35,30 @@ class UploadJobImagesController extends GetxController {
     });
 
     _restoreImages();
+
+    // Registered after the restore so putting saved photos back does not
+    // count as a change. Fires on every add and remove after that, and when
+    // the consent box is ticked or unticked.
+    _imagesWorker = everAll([selectedImages, isChecked], (_) => _saveDraft());
+  }
+
+  Worker? _imagesWorker;
+
+  @override
+  void onClose() {
+    _imagesWorker?.dispose();
+    super.onClose();
+  }
+
+  /// Saves the draft with only the photos the user agreed to share — the
+  /// same rule as stashImages — without touching Constants.selectedImages.
+  void _saveDraft() {
+    final sharing = selectedValue?.value == yesValue;
+    final keep = (sharing && selectedImages.isNotEmpty && isChecked.value)
+        ? List<File>.from(selectedImages)
+        : <File>[];
+    JobDraftService.save(
+        step: Constants.currentJobPostingStep.value, images: keep);
   }
 
   /// The binding runs Get.put() every time this route is pushed, so stepping

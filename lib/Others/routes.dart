@@ -5,7 +5,6 @@ import 'package:workforceclientapp/views/screens/Authentications/CreateNewPasswo
 import 'package:workforceclientapp/views/screens/Authentications/ForgotPasswordScreen.dart';
 import 'package:workforceclientapp/views/screens/Authentications/LoginScreen.dart';
 import 'package:workforceclientapp/views/screens/Authentications/OTPVerificationScreen.dart';
-import 'package:workforceclientapp/views/screens/Authentications/PasswordUpdatedScreen.dart';
 import 'package:workforceclientapp/views/screens/Authentications/SignupScreen.dart';
 import 'package:workforceclientapp/views/screens/Chat/ReviewJobScreen.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDescriptionScreen.dart';
@@ -15,7 +14,7 @@ import 'package:workforceclientapp/views/screens/ClientJobPosting/PickAddressScr
 import 'package:workforceclientapp/views/screens/DashBoard/SelectServiceScreen.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/UploadJobImageScreen.dart';
 import 'package:workforceclientapp/views/screens/Chat/AllChats.dart';
-import 'package:workforceclientapp/views/screens/JobRecommendations/EndTheOrderScreen.dart';
+import 'package:workforceclientapp/views/screens/PostedOrders/EndTheOrderScreen.dart';
 import 'package:workforceclientapp/views/screens/JobRecommendations/JobRecommendations.dart';
 import 'package:workforceclientapp/views/screens/JobRecommendations/TradesmenDetailScreen.dart';
 import 'package:workforceclientapp/views/screens/LegalInformation/AccountSuspendedScreen.dart';
@@ -86,11 +85,6 @@ class AppRoutes {
       name: AppLinks.signup_screen,
       page: () => const SignupScreen(),
       binding: SignupScreenBinding(),
-    ),
-    GetPage(
-      name: AppLinks.password_updated_screen,
-      page: () => const PasswordUpdatedScreen(),
-      binding: PasswordUpdatedBinding(),
     ),
     GetPage(
       name: AppLinks.job_description_screen,
@@ -225,7 +219,6 @@ class AppLinks {
   static const create_new_password_screen = '/create_new_password';
   static const otp_verification_screen = '/otp_verification_screen';
   static const signup_screen = '/signup_screen';
-  static const password_updated_screen = '/password_updated_screen';
   static const job_description_screen = '/job_description_screen';
   static const job_title_screen = '/job_title_screen';
   static const job_post_completed_screen = '/jobpost_completed_screen';

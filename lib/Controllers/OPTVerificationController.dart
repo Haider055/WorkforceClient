@@ -15,9 +15,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workforceclientapp/Controllers/LoginContoller.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
+import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 
-class OTPVerificationController extends GetxController {
+class OTPVerificationController extends GetxController
+    with WidgetsBindingObserver {
   late SharedPreferences _prefs;
 
   RxString email = "".obs;
@@ -38,6 +40,11 @@ class OTPVerificationController extends GetxController {
   Timer? _countdownTimer;
   RxBool canResend = false.obs;
   String? resendAvailableAt;
+  DateTime? _resendAt;
+
+  // Countdown shown in the "please wait" dialog when resend is rate limited.
+  Timer? _waitTimer;
+  final RxInt _waitSecondsLeft = 0.obs;
 
   late final SmsRetriever smsRetriever;
   final TextEditingController pinController = TextEditingController();
@@ -47,6 +54,7 @@ class OTPVerificationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    WidgetsBinding.instance.addObserver(this);
     email.value = data['email'].toString();
     fromWhere.value = data['fromWhere'].toString();
     if (data['pre_auth_token'] != null) {
@@ -76,26 +84,36 @@ class OTPVerificationController extends GetxController {
   }
 
   void startTimer() {
-    canResend.value = false;
-    remainingSeconds.value = _secondsUntilResendAvailable();
+    // Store the absolute moment the resend becomes available, so the countdown
+    // stays correct even if the timer is paused while the app is in background.
+    _resendAt = DateTime.tryParse(resendAvailableAt ?? '')?.toLocal() ??
+        DateTime.now().add(const Duration(seconds: 300));
     _countdownTimer?.cancel();
-    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (remainingSeconds.value > 0) {
-        remainingSeconds.value--;
-      } else {
-        canResend.value = true;
-        timer.cancel();
-      }
-    });
+    _tick();
+    if (!canResend.value) {
+      _countdownTimer = Timer.periodic(
+        const Duration(seconds: 1),
+        (_) => _tick(),
+      );
+    }
   }
 
-  int _secondsUntilResendAvailable() {
-    final resendAt = DateTime.tryParse(resendAvailableAt ?? '');
-    if (resendAt == null) {
-      return 300;
+  void _tick() {
+    if (_resendAt == null) return;
+    final seconds = _resendAt!.difference(DateTime.now()).inSeconds;
+    remainingSeconds.value = seconds > 0 ? seconds : 0;
+    canResend.value = seconds <= 0;
+    if (seconds <= 0) {
+      _countdownTimer?.cancel();
     }
-    final seconds = resendAt.difference(DateTime.now()).inSeconds;
-    return seconds > 0 ? seconds : 0;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Re-sync immediately with the real clock when returning to foreground.
+      _tick();
+    }
   }
 
   String get formattedTime {
@@ -106,22 +124,15 @@ class OTPVerificationController extends GetxController {
 
   @override
   void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
     _countdownTimer?.cancel();
-    super.onClose();
-  }
-
-  @override
-  void dispose() {
+    _waitTimer?.cancel();
     if (kIsWeb) {
       BrowserContextMenu.enableContextMenu();
     }
     pinController.dispose();
-    if (_countdownTimer != null) {
-      _countdownTimer?.cancel();
-    }
-    pinController.clear();
     focusNode.dispose();
-    super.dispose();
+    super.onClose();
   }
 
   Future<String> pleaseRegisterUser(
@@ -176,6 +187,7 @@ class OTPVerificationController extends GetxController {
             body: jsonEncode(<String, String>{"email": email}),
           )
           .timeout(const Duration(seconds: 5));
+      print(response.body);
 
       Map<String, dynamic> jsonData = json.decode(response.body);
 
@@ -192,6 +204,7 @@ class OTPVerificationController extends GetxController {
           return true;
           // return directLoginUser(context);
         } else {
+          if (_showResendWaitIfNeeded(jsonData)) return false;
           Fluttertoast.showToast(
             msg: Strings.otpFailedToSentText(Get.context!),
           );
@@ -205,6 +218,7 @@ class OTPVerificationController extends GetxController {
         Commons.logoutUser(true);
         return false;
       } else {
+        if (_showResendWaitIfNeeded(jsonData)) return false;
         Fluttertoast.showToast(msg: Strings.otpFailedToSentText(Get.context!));
         print("object2");
         return false;
@@ -217,6 +231,144 @@ class OTPVerificationController extends GetxController {
       Commons.hideProgressDialog();
       throw Exception(e);
     }
+  }
+
+  /// Shows the wait dialog with a countdown when the response carries
+  /// errors.resend_available_at. Returns true if the dialog was shown.
+  bool _showResendWaitIfNeeded(Map<String, dynamic> jsonData) {
+    final errors = jsonData['errors'];
+    final target = errors is Map
+        ? DateTime.tryParse('${errors['resend_available_at'] ?? ''}')?.toLocal()
+        : null;
+    if (target == null) return false;
+    final msg = jsonData['message']?.toString() ?? '';
+    _showResendWaitDialog(msg, target);
+    return true;
+  }
+
+  String _formatWait(int totalSeconds) {
+    final h = totalSeconds ~/ 3600;
+    final m = (totalSeconds % 3600) ~/ 60;
+    final s = totalSeconds % 60;
+    final mm = m.toString().padLeft(2, '0');
+    final ss = s.toString().padLeft(2, '0');
+    return h > 0 ? '${h.toString().padLeft(2, '0')}:$mm:$ss' : '$mm:$ss';
+  }
+
+  void _showResendWaitDialog(String msg, DateTime target) {
+    int remaining() {
+      final diff = target.difference(DateTime.now()).inSeconds;
+      return diff > 0 ? diff : 0;
+    }
+
+    _waitTimer?.cancel();
+    _waitSecondsLeft.value = remaining();
+    if (_waitSecondsLeft.value > 0) {
+      _waitTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        _waitSecondsLeft.value = remaining();
+        if (_waitSecondsLeft.value == 0) timer.cancel();
+      });
+    }
+
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Image.asset(
+                  "lib/assets/images/signuperrorimage.png",
+                  fit: BoxFit.contain,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  Strings.failedText(Get.context!),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(MyColors.blackColor),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Poppins',
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  msg,
+                  textAlign: TextAlign.center,
+                  maxLines: 6,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color:
+                        const Color(MyColors.blackColor).withValues(alpha: 0.7),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Poppins',
+                    height: 1.5,
+                  ),
+                ),
+                Obx(() => _waitSecondsLeft.value > 0
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          _formatWait(_waitSecondsLeft.value),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(MyColors.themeRedColor),
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'Poppins',
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink()),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(MyColors.themeRedColor),
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: () => Get.back(),
+                    child: Text(
+                      Strings.okText(Get.context!),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'Poppins',
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      barrierDismissible: true,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+    ).then((_) {
+      _waitTimer?.cancel();
+      _waitTimer = null;
+      _waitSecondsLeft.value = 0;
+    });
   }
 
   Future<String> pleaseVerifyOTP(

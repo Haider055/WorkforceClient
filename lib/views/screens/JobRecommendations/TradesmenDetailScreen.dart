@@ -1,10 +1,14 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:photo_view/photo_view.dart';
+import 'package:photo_view/photo_view_gallery.dart';
 import 'package:photo_viewer/photo_viewer.dart';
 import 'package:workforceclientapp/Controllers/TradesmenDetailController.dart';
 import 'package:workforceclientapp/Models/Portfolio.dart';
@@ -78,18 +82,25 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
               }
             },
             itemBuilder: (context) => [
-              PopupMenuItem(
+              PopupMenuItem<String>(
                 value: "report",
                 child: Row(
                   children: [
                     Icon(Icons.flag_outlined,
                         size: 17.r, color: Colors.black87),
                     SizedBox(width: 8.w),
-                    Headingdescription(
-                        text: Strings.reportText(Get.context!),
-                        centerAlign: false,
-                        size: 13,
-                        minSize: 10),
+                    // Plain Text, not Headingdescription: the popup menu sizes
+                    // itself with IntrinsicWidth, which AutoSizeText's
+                    // LayoutBuilder can't answer, so the menu failed to open.
+                    Text(
+                      Strings.reportText(context),
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Poppins',
+                        color: Colors.black,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -326,7 +337,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             maxLines: 1,
             minFontSize: 11,
             maxFontSize: 17,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,
               fontFamily: 'Poppins',
@@ -340,7 +351,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             maxLines: 1,
             minFontSize: 8,
             maxFontSize: 11,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 11,
               fontFamily: 'Poppins',
               color: _muted,
@@ -672,20 +683,23 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
       );
     }
 
-    return Column(
-      children: [
-        _listHeader(
-          "${Strings.portfolios(context)} (${controller.totalPortfolio.value})",
-        ),
-        ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.zero,
-          itemCount: portfolios.length,
-          itemBuilder: (context, index) =>
-              _buildPortfolioView(portfolios.elementAt(index)),
-        ),
-      ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12.0.h),
+      child: Column(
+        children: [
+          _listHeader(
+            "${Strings.portfolios(context)} (${controller.totalPortfolio.value})",
+          ),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            itemCount: portfolios.length,
+            itemBuilder: (context, index) =>
+                _buildPortfolioView(portfolios.elementAt(index)),
+          ),
+        ],
+      ),
     );
   }
 
@@ -726,31 +740,31 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             if (images.isNotEmpty) ...[
               SizedBox(height: 12.h),
               SizedBox(
-                // Bigger thumbnails: the old 80x70 cards were too small to
-                // judge a job from.
-                height: 92.r,
+                height: 72.h,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: EdgeInsets.zero,
                   itemCount: images.length,
                   separatorBuilder: (_, __) => SizedBox(width: 8.w),
                   itemBuilder: (context, index) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(12.r),
-                      child: SizedBox(
-                        height: 92.r,
-                        width: 92.r,
-                        child: PhotoViewerImage(
-                          imageUrl: images.elementAt(index),
-                          errorWidget: (p0, p1, p2) => Container(
-                            color: _canvas,
-                            child: Center(
-                              child: SvgPicture.asset(
-                                "lib/assets/images/tradesmenplaceholdericon.svg",
-                                fit: BoxFit.contain,
-                                height: 26.r,
-                                width: 26.r,
-                              ),
+                    return GestureDetector(
+                      onTap: () {
+                        openImageGallery(context, images, index);
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12.r),
+                        child: SizedBox(
+                          height: 70.h,
+                          width: 78.w,
+                          child: CachedNetworkImage(
+                            imageUrl: images[index] ?? '',
+                            fit: BoxFit.cover,
+                            errorWidget: (context, url, error) =>
+                                SvgPicture.asset(
+                              "lib/assets/images/tradesmenplaceholdericon.svg",
+                              fit: BoxFit.cover,
+                              height: 70.h,
+                              width: 78.w,
                             ),
                           ),
                         ),
@@ -761,6 +775,19 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+
+  void openImageGallery(
+      BuildContext context, List<String> images, int startIndex) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _ImageGalleryScreen(
+          images: images,
+          initialIndex: startIndex,
         ),
       ),
     );
@@ -1033,5 +1060,41 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
       debugPrint('load more failed: $e');
       controller.loadMore.value = false;
     }
+  }
+}
+
+class _ImageGalleryScreen extends StatelessWidget {
+  final List<String> images;
+  final int initialIndex;
+
+  const _ImageGalleryScreen({
+    required this.images,
+    required this.initialIndex,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        iconTheme: const IconThemeData(color: Colors.white),
+      ),
+      body: PhotoViewGallery.builder(
+        scrollPhysics: const BouncingScrollPhysics(),
+        pageController: PageController(initialPage: initialIndex),
+        itemCount: images.length,
+        builder: (context, index) {
+          return PhotoViewGalleryPageOptions(
+            imageProvider: NetworkImage(images[index]),
+            minScale: PhotoViewComputedScale.contained,
+            maxScale: PhotoViewComputedScale.covered * 2,
+          );
+        },
+        loadingBuilder: (context, event) => const Center(
+          child: CircularProgressIndicator(color: Colors.white),
+        ),
+      ),
+    );
   }
 }
