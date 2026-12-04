@@ -210,6 +210,12 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get loginText;
 
+  /// No description provided for @leftText.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get leftText;
+
   /// No description provided for @logoutText.
   ///
   /// In en, this message translates to:
@@ -599,6 +605,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password is wrong'**
   String get passwodisWrongText;
+
+  /// No description provided for @generateStrongPasswordText.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate strong password'**
+  String get generateStrongPasswordText;
 
   /// No description provided for @noActiveJobsText.
   ///
@@ -1365,7 +1377,7 @@ abstract class AppLocalizations {
   /// No description provided for @recommendationScreenDescText.
   ///
   /// In en, this message translates to:
-  /// **'Send your request to 10 tradespeople and interested ones will get in touch with you directly.'**
+  /// **'Send requests to more tradesman and interested ones will get in touch with you directly.'**
   String get recommendationScreenDescText;
 
   /// No description provided for @interestedTradesmanText.
@@ -1877,6 +1889,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure to complete this contract?'**
   String get areYouSureToCompleteThisContractText;
+
+  /// No description provided for @areYouSureToStartThisContractText.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure to Start this contract?'**
+  String get areYouSureToStartThisContractText;
 
   /// No description provided for @jobhasbeenCompletedText.
   ///
@@ -2681,6 +2699,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This tradesman accepted your request'**
   String get tradesmanAcceptedYourRequestText;
+
+  /// No description provided for @tooManyAttemptsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts'**
+  String get tooManyAttemptsText;
+
+  /// No description provided for @tooManyAttemptsDescriptionText.
+  ///
+  /// In en, this message translates to:
+  /// **'You have made too many attempts, Please wait before try again.'**
+  String get tooManyAttemptsDescriptionText;
+
+  /// No description provided for @youCanTryAgainNowText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try again now.'**
+  String get youCanTryAgainNowText;
 }
 
 class _AppLocalizationsDelegate

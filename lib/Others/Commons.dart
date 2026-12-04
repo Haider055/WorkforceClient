@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -176,6 +178,31 @@ class Commons {
     }
   }
 
+  /// Seconds to wait after a 429 response. Uses the `retry-after` header,
+  /// falling back to `x-ratelimit-reset` (a unix timestamp in seconds).
+  static int retryAfterSeconds(Map<String, String> headers) {
+    final retryAfter = int.tryParse(headers['retry-after'] ?? '');
+    if (retryAfter != null && retryAfter > 0) return retryAfter;
+
+    final reset = int.tryParse(headers['x-ratelimit-reset'] ?? '');
+    if (reset != null) {
+      final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+      final diff = reset - now;
+      if (diff > 0) return diff;
+    }
+    return 60;
+  }
+
+  /// Shown when the API answers 429 (too many requests), with a countdown
+  /// of [seconds] until the user can try again.
+  static void showTooManyAttemptsDialog(int seconds) {
+    Get.dialog(
+      _TooManyAttemptsDialog(seconds: seconds),
+      barrierDismissible: false,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+    );
+  }
+
   static String formatDate(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return '';
     try {
@@ -198,5 +225,154 @@ class Commons {
     } catch (_) {
       return dateStr;
     }
+  }
+}
+
+class _TooManyAttemptsDialog extends StatefulWidget {
+  final int seconds;
+
+  const _TooManyAttemptsDialog({required this.seconds});
+
+  @override
+  State<_TooManyAttemptsDialog> createState() => _TooManyAttemptsDialogState();
+}
+
+class _TooManyAttemptsDialogState extends State<_TooManyAttemptsDialog> {
+  late final DateTime _endsAt;
+  late int _remaining;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _endsAt = DateTime.now().add(Duration(seconds: widget.seconds));
+    _remaining = widget.seconds;
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  // Counts against a fixed end time, so the countdown stays right even if
+  // timer ticks are delayed (e.g. app in background).
+  void _tick() {
+    final left = _endsAt.difference(DateTime.now()).inSeconds;
+    setState(() => _remaining = left > 0 ? left : 0);
+    if (_remaining == 0) _timer?.cancel();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String get _formatted {
+    final m = (_remaining ~/ 60).toString().padLeft(2, '0');
+    final s = (_remaining % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = _remaining == 0;
+    return PopScope(
+      canPop: false,
+      child: Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: const Color(MyColors.themeRedColor)
+                        .withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    done ? Icons.lock_open_rounded : Icons.timer_outlined,
+                    color: const Color(MyColors.themeRedColor),
+                    size: 36,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  Strings.tooManyAttemptsText(context),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(MyColors.blackColor),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Poppins',
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  done
+                      ? Strings.youCanTryAgainNowText(context)
+                      : Strings.tooManyAttemptsDescriptionText(context),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color:
+                        const Color(MyColors.blackColor).withValues(alpha: 0.7),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Poppins',
+                    height: 1.5,
+                  ),
+                ),
+                if (!done) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    _formatted,
+                    style: const TextStyle(
+                      color: Color(MyColors.themeRedColor),
+                      fontSize: 32,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Poppins',
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 24),
+                if (done) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(MyColors.themeRedColor),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      onPressed: () => Get.back(),
+                      child: Text(
+                        Strings.okText(context),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: 'Poppins',
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

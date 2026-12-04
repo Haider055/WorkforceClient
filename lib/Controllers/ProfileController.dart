@@ -48,6 +48,10 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
       } else {
         String msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);
@@ -85,6 +89,11 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         String msg = jsonData['message'];
@@ -128,6 +137,7 @@ class ProfileController extends GetxController {
 
       var responseData = await response.stream.bytesToString();
       Map<String, dynamic> jsonData = jsonDecode(responseData);
+      print(responseData);
 
       if (response.statusCode == 200) {
         _prefs = await SharedPreferences.getInstance();
@@ -155,6 +165,11 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         String msg = jsonData['message'];
@@ -197,6 +212,11 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         return false;

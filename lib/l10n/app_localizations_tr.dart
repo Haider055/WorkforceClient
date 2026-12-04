@@ -63,6 +63,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loginText => 'Giriş Yap';
 
   @override
+  String get leftText => 'Kaldı';
+
+  @override
   String get logoutText => 'Çıkış Yap';
 
   @override
@@ -258,6 +261,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get passwodisWrongText => 'Şifre yanlış';
+
+  @override
+  String get generateStrongPasswordText => 'Güçlü parola oluştur';
 
   @override
   String get noActiveJobsText => 'Henüz aktif iş yok';
@@ -660,7 +666,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recommendationScreenDescText =>
-      'Talebinizi 10 ustaya gönderin, ilgilenenler sizinle doğrudan iletişime geçecektir.';
+      'Taleplerinizi daha fazla ustaya iletin; ilgilenenler doğrudan sizinle iletişime geçecektir.';
 
   @override
   String get interestedTradesmanText => 'İlgilenen Usta';
@@ -950,6 +956,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get areYouSureToCompleteThisContractText =>
       'Bu sözleşmeyi tamamlamak istediğinizden emin misiniz?';
+
+  @override
+  String get areYouSureToStartThisContractText =>
+      'Bu sözleşmeyi başlatmak istediğinizden emin misiniz?';
 
   @override
   String get jobhasbeenCompletedText => 'İş tamamlandı!';
@@ -1384,4 +1394,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tradesmanAcceptedYourRequestText =>
       'Bu usta talebinizi kabul etti';
+
+  @override
+  String get tooManyAttemptsText => 'Çok fazla deneme';
+
+  @override
+  String get tooManyAttemptsDescriptionText =>
+      'Çok fazla deneme yaptınız. Lütfen tekrar denemeden önce bekleyin.';
+
+  @override
+  String get youCanTryAgainNowText => 'Şimdi tekrar deneyebilirsiniz.';
 }

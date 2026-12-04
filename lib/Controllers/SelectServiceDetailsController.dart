@@ -48,6 +48,11 @@ class SelectServiceDetailsController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return list;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return list;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         return list;

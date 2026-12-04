@@ -18,6 +18,7 @@
   "cancelText": "Cancelar",
   "cancelledText": "CANCELADO",
   "loginText": "Iniciar sessão",
+  "leftText": "Restam",
   "logoutText": "Terminar sessão",
   "registerText": "Registar",
   "agreeText": "concordar",
@@ -83,6 +84,7 @@
   "yesterdayText": "Ontem",
   "postedAtText": "Publicado em",
   "passwodisWrongText": "A palavra-passe está errada",
+  "generateStrongPasswordText": "Gerar palavra-passe forte",
   "noActiveJobsText": "Ainda não existem tarefas ativas",
   "noMaybeLaterText": "Não, talvez mais tarde",
   "noInProcessJobsText": "Ainda não há trabalho em curso",
@@ -210,7 +212,7 @@
   "viewOnMapText": "Ver no mapa",
   "cannotBeEmptyText": "Não pode estar vazio",
   "recommendationScreenHeadingText": "Descubra os melhores profissionais perto de si!",
-  "recommendationScreenDescText": "Envie a sua solicitação a 10 profissionais e os interessados entrarão em contacto consigo diretamente.",
+  "recommendationScreenDescText": "Envie pedidos a mais profissionais e os interessados ​​entrarão diretamente em contacto consigo.",
   "interestedTradesmanText": "Profissional interessado",
   "nointerestedTradesmanText": "Nenhum profissional interessado",
   "interestedText": "Interessado",
@@ -296,6 +298,7 @@
   "jobHasBeenDoneText": "O trabalho foi realizado",
   "jobText": "Trabalho",
   "areYouSureToCompleteThisContractText": "Tem a certeza de que pretende concluir este contrato?",
+  "areYouSureToStartThisContractText": "Tem a certeza de que pretende iniciar este contrato?",
   "jobhasbeenCompletedText": "O trabalho foi concluído!",
   "yourJobstartedActiveNowActiveText": "O seu trabalho foi iniciado e está agora ativo",
   "chatIsClosedText": "A conversa está encerrada",
@@ -429,5 +432,8 @@
   "newUpdateAvailableText": "Nova atualização disponível",
   "newUpdateAvailableDescriptionText": "Uma nova versão do aplicativo está disponível. Atualize agora para obter os recursos e melhorias mais recentes.",
   "laterText": "Mais tarde",
-  "tradesmanAcceptedYourRequestText": "Este profissional aceitou o seu pedido"
+  "tradesmanAcceptedYourRequestText": "Este profissional aceitou o seu pedido",
+  "tooManyAttemptsText": "Muitas tentativas",
+  "tooManyAttemptsDescriptionText": "Você fez muitas tentativas. Aguarde antes de tentar novamente.",
+  "youCanTryAgainNowText": "Agora você pode tentar novamente."
 }

@@ -177,6 +177,11 @@ class AllChatsContoller extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return null;
       } else {
         // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
         return chatsList;
@@ -229,6 +234,11 @@ class AllChatsContoller extends GetxController {
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
+        return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return null;
       } else {
         // // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))

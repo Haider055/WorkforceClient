@@ -14,7 +14,6 @@ class PostedJobDetail {
   String? postcode;
   RxString? status = "".obs;
   int? serviceId;
-  RxString? tradespersonRequestsCount = "".obs;
   RxInt? tradespersonApplicationsCount = 0.obs;
   RxInt? inContactTradesmenCount = 0.obs;
   String? serviceName;
@@ -23,6 +22,8 @@ class PostedJobDetail {
   List<String>? imageList = [];
   String? createdAt;
   String? humanReadableCreatedAt;
+  String? startedAt;
+  String? completedAt;
   RxBool isSelected = false.obs;
 
   PostedJobDetail({
@@ -37,7 +38,6 @@ class PostedJobDetail {
     this.country,
     this.postcode,
     this.status,
-    this.tradespersonRequestsCount,
     this.tradespersonApplicationsCount,
     this.inContactTradesmenCount,
     this.serviceId,
@@ -45,6 +45,8 @@ class PostedJobDetail {
     this.requiredConnects,
     this.createdAt,
     this.humanReadableCreatedAt,
+    this.startedAt,
+    this.completedAt,
     this.jobAnswers,
     this.imageList,
   });
@@ -82,8 +84,8 @@ class PostedJobDetail {
       requiredConnects: json['required_connects'],
       createdAt: json['created_at'],
       humanReadableCreatedAt: json['human_readable_created_at'],
-      tradespersonRequestsCount:
-          (json['tradesperson_requests_count']?.toString() ?? "").obs,
+      startedAt: json['started_at'],
+      completedAt: json['completed_at'],
       inContactTradesmenCount: ((json['in_contacts_count'] ?? 0) as int).obs,
       tradespersonApplicationsCount:
           ((json['applications_count'] ?? 0) as int).obs,

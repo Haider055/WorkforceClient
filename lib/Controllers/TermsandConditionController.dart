@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 
 class TermsandconditionController extends GetxController {
@@ -32,6 +33,12 @@ class TermsandconditionController extends GetxController {
         throw Exception(
           'Failed to load terms (${response.statusCode}).',
         );
+      }
+      if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return;
       }
 
       final body = utf8.decode(response.bodyBytes);

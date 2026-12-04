@@ -14,7 +14,6 @@ import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
-import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/screens/DashBoard/SelectServiceScreen.dart';
 
 class PostedOrderDetailsController extends GetxController {
@@ -110,6 +109,11 @@ class PostedOrderDetailsController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return postedJobDetail;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return postedJobDetail;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         return postedJobDetail;
@@ -171,6 +175,11 @@ class PostedOrderDetailsController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return requestedTradesmen;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return requestedTradesmen;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         return requestedTradesmen;
@@ -220,6 +229,11 @@ class PostedOrderDetailsController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return list;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return list;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
@@ -301,6 +315,11 @@ class PostedOrderDetailsController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return chatid;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return chatid;
       } else {
         if (jsonData.containsKey('message')) {
           String message =
@@ -357,6 +376,10 @@ class PostedOrderDetailsController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
       } else {
         // If the server did not return a 200 CREATED response,
         // then throw an exception.
@@ -451,22 +474,19 @@ class PostedOrderDetailsController extends GetxController {
     loadingTradesmen.value = false;
   }
 
-  void updateJobStatus(
+  Future<bool> updateJobStatus(
       String status, int jobId, int requestId, int tradesmanId) async {
     try {
-      Commons.showProgressDialog(Get.context!);
       int chatId = await pleaseUpdateRequestsStatus(
         jobId,
         requestId,
         status,
         Get.context!,
       );
-      Commons.hideProgressDialog();
-      if (chatId != -1) {
-        Fluttertoast.showToast(
-            msg: Strings.jobhasbeenCompletedText(Get.context!));
-        Get.toNamed(AppLinks.review_screen,
-            arguments: {'jobPostingId': jobId, 'tradesmenId': tradesmanId});
+      if (chatId != -1 && chatId != -2) {
+        return true;
+      } else {
+        return false;
       }
     } catch (e) {
       throw Exception(e);
@@ -503,6 +523,11 @@ class PostedOrderDetailsController extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));

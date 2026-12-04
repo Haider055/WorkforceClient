@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
@@ -132,7 +133,7 @@ class SignupScreen extends GetView<SignUpContoller> {
                               maxLines: 1,
                               maxLength: 10,
                               onChanged: (value) {
-                                if (value.length > 0) {
+                                if (value.isNotEmpty) {
                                   controller.phoneErrorText.value = "";
                                 }
                               },
@@ -241,6 +242,10 @@ class SignupScreen extends GetView<SignUpContoller> {
                                 inputType: TextInputType.visiblePassword,
                                 needPasswordSuffixIcon: true,
                                 onChanged: (pass) {
+                                  if (pass.isEmpty) {
+                                    controller.showPasswordRules.value = false;
+                                    return;
+                                  }
                                   controller.passErrorText.value = "";
                                   controller.showPasswordRules.value = true;
                                   controller.checkPasswordStrength(pass);
@@ -251,11 +256,41 @@ class SignupScreen extends GetView<SignUpContoller> {
                             return controller.showPasswordRules.value
                                 ? Column(
                                     children: [
+                                      Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 15.0.w,
+                                              top: 0.0.h,
+                                              right: 15.0.w),
+                                          child: TextButton.icon(
+                                            onPressed: _applyGeneratedPassword,
+                                            icon: const Icon(
+                                              Icons.auto_fix_high,
+                                              size: 18,
+                                              color:
+                                                  Color(MyColors.themeRedColor),
+                                            ),
+                                            label: Text(
+                                              Strings
+                                                  .generateStrongPasswordText(
+                                                      Get.context!),
+                                              style: TextStyle(
+                                                fontFamily: 'Poppins',
+                                                fontSize: 13.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: const Color(
+                                                    MyColors.themeRedColor),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                       Padding(
                                         padding: EdgeInsets.only(
                                             left: 23.0.w,
                                             right: 23.0.w,
-                                            top: 12.0.h),
+                                            top: 6.0.h),
                                         child: LinearProgressIndicator(
                                           value:
                                               controller.passwordStrength.value,
@@ -275,7 +310,7 @@ class SignupScreen extends GetView<SignUpContoller> {
                                         alignment: Alignment.centerRight,
                                         child: Padding(
                                           padding: EdgeInsets.only(
-                                              right: 20.0.w, top: 4.0.h),
+                                              right: 20.0.w, top: 2.0.h),
                                           child: Text(
                                             controller
                                                 .passwordStrengthText.value,
@@ -509,6 +544,39 @@ class SignupScreen extends GetView<SignUpContoller> {
     );
   }
 
+  /// 8 characters with at least one uppercase, lowercase, number and
+  /// special character (from the set the password rules accept).
+  String _generatePassword() {
+    const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lower = 'abcdefghijkmnopqrstuvwxyz';
+    const digits = '23456789';
+    const special = '!@#\$&*~';
+    const all = upper + lower + digits + special;
+    final random = Random.secure();
+    String pick(String chars) => chars[random.nextInt(chars.length)];
+
+    final chars = <String>[
+      pick(upper),
+      pick(lower),
+      pick(digits),
+      pick(special),
+    ];
+    while (chars.length < 8) {
+      chars.add(pick(all));
+    }
+    chars.shuffle(random);
+    return chars.join();
+  }
+
+  void _applyGeneratedPassword() {
+    final password = _generatePassword();
+    controller.passwordTextField.value.text = password;
+    controller.confirmPasswordTextField.value.text = password;
+    controller.passErrorText.value = "";
+    controller.confirmPassErrorText.value = "";
+    controller.checkPasswordStrength(password);
+  }
+
   Future<void> pleaseValidateData() async {
     bool hasEmptyField = false;
     if (controller.nameTextField.value.text.isEmpty) {
@@ -627,7 +695,8 @@ class SignupScreen extends GetView<SignUpContoller> {
                         maxLines: 6,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Color(MyColors.blackColor).withOpacity(0.7),
+                          color:
+                              const Color(MyColors.blackColor).withOpacity(0.7),
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins',

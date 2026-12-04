@@ -64,6 +64,11 @@ class ChangeLanguageController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return false;
       } else {
         // //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         return false;

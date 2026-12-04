@@ -485,7 +485,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                   maxLines: 6,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Color(MyColors.blackColor).withOpacity(0.7),
+                    color: const Color(MyColors.blackColor).withOpacity(0.7),
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins',

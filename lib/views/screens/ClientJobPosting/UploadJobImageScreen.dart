@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -165,58 +167,67 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                                   padding:
                                       EdgeInsets.only(left: 12.0.w, top: 8.h),
                                   child: SizedBox(
-                                    height: 88.h,
-                                    child: ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount:
-                                          controller.selectedImages.length,
-                                      itemBuilder: (context, index) {
-                                        return ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(10.r),
-                                          child: Stack(
-                                            children: [
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.all(7.0),
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          10.r),
-                                                  child: Image.file(
-                                                    controller
-                                                        .selectedImages[index],
-                                                    width: 100.w,
-                                                    height: 110.h,
-                                                    fit: BoxFit.cover,
+                                    height: 100.h,
+                                    child: _HorizontalScrollArrow(
+                                      builder: (scrollController) =>
+                                          ListView.builder(
+                                        controller: scrollController,
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount:
+                                            controller.selectedImages.length,
+                                        itemBuilder: (context, index) {
+                                          return ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            child: Stack(
+                                              children: [
+                                                Padding(
+                                                  padding: EdgeInsets.only(
+                                                      left: 6.0.w,
+                                                      right: 6.0.w,
+                                                      top: 2.0.h,
+                                                      bottom: 2.0.h),
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10.r),
+                                                    child: Image.file(
+                                                      controller.selectedImages[
+                                                          index],
+                                                      width: 82.w,
+                                                      height: 95.h,
+                                                      fit: BoxFit.fill,
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                              Positioned(
-                                                right: 0,
-                                                child: GestureDetector(
-                                                  onTap: () => controller
-                                                      .selectedImages
-                                                      .removeAt(index),
-                                                  child: const Icon(
-                                                    Icons.cancel_outlined,
-                                                    color: Color(
-                                                        MyColors.themeRedColor),
+                                                Positioned(
+                                                  right: 0,
+                                                  child: GestureDetector(
+                                                    onTap: () => controller
+                                                        .selectedImages
+                                                        .removeAt(index),
+                                                    child: const Card(
+                                                      color: Colors.white,
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsets.all(1.0),
+                                                        child: Icon(
+                                                          Icons.cancel_outlined,
+                                                          color: Color(MyColors
+                                                              .themeRedColor),
+                                                        ),
+                                                      ),
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      },
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ),
                                   ),
                                 ),
-
-                              // Consent only matters once there is at least
-                              // one photo, so it only appears then. This is
-                              // what stops the user being blocked by a
-                              // checkbox for photos they cannot see.
                               if (controller.selectedImages.isNotEmpty)
                                 Padding(
                                   padding: EdgeInsets.symmetric(
@@ -259,7 +270,6 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                                     ],
                                   ),
                                 ),
-
                               Padding(
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 20.0.w, vertical: 2.h),
@@ -465,6 +475,97 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Wraps a horizontal list and shows an arrow on its right edge while there
+/// is more to see; tapping it scrolls the list to the right.
+class _HorizontalScrollArrow extends StatefulWidget {
+  const _HorizontalScrollArrow({required this.builder});
+
+  final Widget Function(ScrollController scrollController) builder;
+
+  @override
+  State<_HorizontalScrollArrow> createState() => _HorizontalScrollArrowState();
+}
+
+class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
+  final ScrollController _scrollController = ScrollController();
+  bool _canScrollRight = false;
+
+  void _updateArrow(ScrollMetrics metrics) {
+    final canScrollRight = metrics.pixels < metrics.maxScrollExtent - 1;
+    if (canScrollRight != _canScrollRight) {
+      setState(() => _canScrollRight = canScrollRight);
+    }
+  }
+
+  void _scrollRight() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final target = min(position.pixels + position.viewportDimension * 0.7,
+        position.maxScrollExtent);
+    _scrollController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (notification) {
+            _updateArrow(notification.metrics);
+            return false;
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              _updateArrow(notification.metrics);
+              return false;
+            },
+            child: widget.builder(_scrollController),
+          ),
+        ),
+        if (_canScrollRight)
+          Positioned(
+            right: 4.w,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: GestureDetector(
+                onTap: _scrollRight,
+                child: Container(
+                  padding: EdgeInsets.all(4.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.chevron_right,
+                    color: Color(MyColors.themeRedColor),
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

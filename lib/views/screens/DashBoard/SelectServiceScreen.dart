@@ -1349,29 +1349,14 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           padding: EdgeInsets.only(top: 12.h),
                           child: GestureDetector(
                             onTap: () async {
-                              if (job.tradespersonRequestsCount!.value ==
-                                  "10") {
-                                Fluttertoast.showToast(
-                                    msg: Strings.youHaveReachedLimit(
-                                        Get.context!));
-                                return;
-                              }
-                              int remainingReqCount = controller
-                                  .getRemainingTrademenRequests(int.parse(
-                                      job.tradespersonRequestsCount!.value));
-                              var result = await Get.toNamed(
+                              Get.toNamed(
                                 AppLinks.job_recommendations,
                                 arguments: {
                                   'jobId': job.id,
-                                  'remainingRequeststoSend': remainingReqCount,
                                   'fromWhere': 'MyOrders',
                                   'index': index,
                                 },
                               );
-                              if (result != null) {
-                                job.tradespersonRequestsCount!.value =
-                                    (10 - result).toString();
-                              }
                             },
                             child: Container(
                               width: double.infinity,
@@ -1390,11 +1375,11 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(
+                                    const Icon(
                                       Icons.send_to_mobile_outlined,
                                       color: Color(MyColors.themeRedColor),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       width: 4,
                                     ),
                                     Expanded(
@@ -1405,9 +1390,9 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                           maxFontSize: 13,
                                           maxLines: 2,
                                           textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.themeRedColor),
+                                          style: const TextStyle(
+                                              color:
+                                                  Color(MyColors.themeRedColor),
                                               fontSize: 14,
                                               fontWeight: FontWeight.w500,
                                               fontFamily: 'Poppins')),
@@ -1490,35 +1475,6 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
         ],
       ),
     );
-  }
-
-  String _remainingTradesmenText(PostedJobDetail job) {
-    final remaining = controller.getRemainingTrademenRequests(
-        int.parse(job.tradespersonRequestsCount!.value));
-    switch (remaining) {
-      case 0:
-        return Strings.toMore0TradesmenText(Get.context!);
-      case 1:
-        return Strings.toMore1TradesmenText(Get.context!);
-      case 2:
-        return Strings.toMore2TradesmenText(Get.context!);
-      case 3:
-        return Strings.toMore3TradesmenText(Get.context!);
-      case 4:
-        return Strings.toMore4TradesmenText(Get.context!);
-      case 5:
-        return Strings.toMore5TradesmenText(Get.context!);
-      case 6:
-        return Strings.toMore6TradesmenText(Get.context!);
-      case 7:
-        return Strings.toMore7TradesmenText(Get.context!);
-      case 8:
-        return Strings.toMore8TradesmenText(Get.context!);
-      case 9:
-        return Strings.toMore9TradesmenText(Get.context!);
-      default:
-        return Strings.toMore10TradesmenText(Get.context!);
-    }
   }
 }
 
@@ -1978,7 +1934,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                       child: SizedBox(
                         height: 90.h,
                         width: 90.w,
-                        child: imageUrl.isNotEmpty
+                        child: imageUrl != null && imageUrl.isNotEmpty
                             ? ClipOval(
                                 child: CachedNetworkImage(
                                 imageUrl: imageUrl,
@@ -1996,11 +1952,21 @@ class _ProfileSectionState extends State<ProfileSection> {
                                     width: 100.w,
                                     height: 110.h,
                                     fit: BoxFit.cover)
-                                : SvgPicture.asset(
-                                    "lib/assets/images/tradesmenplaceholdericon.svg",
-                                    fit: BoxFit.cover,
-                                    height: 100.h,
-                                    width: 110.w,
+                                : CircleAvatar(
+                                    radius: 50,
+                                    backgroundColor:
+                                        const Color.fromARGB(255, 18, 125, 232),
+                                    child: Text(
+                                      userName.isNotEmpty
+                                          ? userName[0].toUpperCase()
+                                          : '?',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 50 * 0.9,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily: 'Poppins',
+                                      ),
+                                    ),
                                   ),
                       ),
                     ),

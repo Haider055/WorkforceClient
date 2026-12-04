@@ -559,6 +559,11 @@ class SelectServiceController extends GetxController
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         // If the server did not return a 200 CREATED response,
         // then throw an exception.
@@ -808,6 +813,22 @@ class SelectServiceController extends GetxController
               'two_factor_enabled',
               userObj['two_factor_enabled'] ?? false,
             );
+            try {
+              if (userObj.containsKey('invitation_request_quota')) {
+                if (userObj['invitation_request_quota'] != null) {
+                  if (userObj['invitation_request_quota']
+                          ['remaining_requests'] !=
+                      null) {
+                    await _prefs.setInt(
+                      'remaining_requests',
+                      userObj['invitation_request_quota']['remaining_requests'],
+                    );
+                  }
+                }
+              }
+            } catch (e) {
+              throw Exception(e);
+            }
             String serverLanguage = userObj['language'];
             String lang = await Commons.getPrefLanguageValue();
             if (serverLanguage != lang) {
@@ -860,6 +881,11 @@ class SelectServiceController extends GetxController
           msg: Strings.accountBlockedMessage(Get.context!),
         );
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));

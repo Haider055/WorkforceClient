@@ -10,7 +10,7 @@ import 'package:workforceclientapp/Controllers/EulaController.dart';
 import 'package:workforceclientapp/Controllers/ForgotPasswordContoller.dart';
 import 'package:workforceclientapp/Controllers/JobPostCompleteController.dart';
 import 'package:workforceclientapp/Controllers/JobRecommendationController.dart';
-import 'package:workforceclientapp/Controllers/LegalDetailController.dart.dart';
+import 'package:workforceclientapp/Controllers/LegalDetailController.dart';
 import 'package:workforceclientapp/Controllers/LegalGuidesController.dart';
 import 'package:workforceclientapp/Controllers/LoginContoller.dart';
 import 'package:workforceclientapp/Controllers/ManageAccountController.dart';

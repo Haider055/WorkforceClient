@@ -65,6 +65,10 @@ class SupportCentreController extends GetxController {
           hasError.value = true;
           //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         }
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
       } else {
         hasError.value = true;
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));

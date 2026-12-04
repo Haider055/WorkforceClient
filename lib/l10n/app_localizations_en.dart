@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginText => 'Login';
 
   @override
+  String get leftText => 'Left';
+
+  @override
   String get logoutText => 'Logout';
 
   @override
@@ -258,6 +261,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwodisWrongText => 'Password is wrong';
+
+  @override
+  String get generateStrongPasswordText => 'Generate strong password';
 
   @override
   String get noActiveJobsText => 'No Active Jobs yet';
@@ -657,7 +663,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recommendationScreenDescText =>
-      'Send your request to 10 tradespeople and interested ones will get in touch with you directly.';
+      'Send requests to more tradesman and interested ones will get in touch with you directly.';
 
   @override
   String get interestedTradesmanText => 'Interested Tradesman';
@@ -956,6 +962,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get areYouSureToCompleteThisContractText =>
       'Are you sure to complete this contract?';
+
+  @override
+  String get areYouSureToStartThisContractText =>
+      'Are you sure to Start this contract?';
 
   @override
   String get jobhasbeenCompletedText => 'Job has been completed!';
@@ -1387,4 +1397,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tradesmanAcceptedYourRequestText =>
       'This tradesman accepted your request';
+
+  @override
+  String get tooManyAttemptsText => 'Too many attempts';
+
+  @override
+  String get tooManyAttemptsDescriptionText =>
+      'You have made too many attempts, Please wait before try again.';
+
+  @override
+  String get youCanTryAgainNowText => 'You can try again now.';
 }

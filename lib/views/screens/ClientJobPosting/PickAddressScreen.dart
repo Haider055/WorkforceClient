@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_api_flutter/google_places_api_flutter.dart';
-import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:workforceclientapp/Controllers/PickAddressController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';

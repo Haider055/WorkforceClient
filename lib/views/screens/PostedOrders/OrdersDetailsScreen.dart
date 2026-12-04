@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:expandable_text/expandable_text.dart';
@@ -381,7 +383,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 0),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: Stack(
           children: [
             Padding(
@@ -389,16 +391,16 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.r),
                   child: SizedBox(
-                      height: 90.h,
-                      width: 90.w,
+                      height: 95.h,
+                      width: 82.w,
                       child: CachedNetworkImage(
                         imageUrl: url,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fill,
                         errorWidget: (context, url, error) => SvgPicture.asset(
                           "lib/assets/images/tradesmenplaceholdericon.svg",
                           fit: BoxFit.cover,
-                          height: 90.h,
-                          width: 90.w,
+                          height: 95.h,
+                          width: 82.w,
                         ),
                       ))),
             ),
@@ -895,7 +897,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             child: Padding(
               padding: EdgeInsets.only(left: 18.0.w),
               child: AutoSizeText(
-                  "${Strings.jobPostedat(Get.context!)}: ${Commons.formatDate(controller.postedJobDetail.createdAt ?? "")}",
+                  "${Strings.jobPostedat(Get.context!)}: ${formatDates(controller.postedJobDetail.createdAt ?? "")}",
                   textAlign: TextAlign.start,
                   maxFontSize: 12,
                   minFontSize: 10,
@@ -945,14 +947,36 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                       centerAlign: false,
                       size: 16,
                       minSize: 12),
-                  AutoSizeText(
-                    controller.jobContact.value == null
-                        ? ""
-                        : "${Strings.dated(Get.context!)}: ${formatDates(controller.jobContact.value!.updatedAt)}",
-                    maxFontSize: 14,
-                    minFontSize: 9,
-                    maxLines: 1,
-                    style: const TextStyle(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AutoSizeText(
+                        controller.jobContact.value == null
+                            ? ""
+                            : "${formatDates(controller.postedJobDetail.startedAt)}",
+                        maxFontSize: 13,
+                        minFontSize: 9,
+                        maxLines: 1,
+                        style: const TextStyle(),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(left: 8.0.w, right: 8.0.w),
+                        child: Container(
+                          width: 14.w,
+                          height: 2,
+                          color: Colors.black38,
+                        ),
+                      ),
+                      AutoSizeText(
+                        controller.jobContact.value == null
+                            ? ""
+                            : "${formatDates(controller.postedJobDetail.completedAt)}",
+                        maxFontSize: 13,
+                        minFontSize: 9,
+                        maxLines: 1,
+                        style: const TextStyle(),
+                      ),
+                    ],
                   ),
                 ])
               : controller.postedJobDetail.status!.value == 'in_progress'
@@ -966,7 +990,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         AutoSizeText(
                           controller.jobContact.value == null
                               ? ""
-                              : "${Strings.dated(Get.context!)}: ${formatDates(controller.jobContact.value!.updatedAt)}",
+                              : "${Strings.dated(Get.context!)}: ${formatDates(controller.postedJobDetail.startedAt ?? '')}",
                           maxFontSize: 14,
                           minFontSize: 9,
                           maxLines: 1,
@@ -1138,31 +1162,14 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                     child: GestureDetector(
                       onTap: () async {
                         try {
-                          if (controller
-                                  .postedJobDetail.tradespersonRequestsCount ==
-                              null) {
-                            Fluttertoast.showToast(
-                                msg: Strings.somethingWentWrong(Get.context!));
-                            return;
-                          }
-                          int remainingReqCount = controller
-                              .getRemainingTrademenRequests(int.parse(controller
-                                  .postedJobDetail
-                                  .tradespersonRequestsCount!
-                                  .value));
-                          await Get.toNamed(
+                          Get.toNamed(
                             AppLinks.job_recommendations,
                             arguments: {
                               'jobId': controller.postedJobDetail.id,
-                              'remainingRequeststoSend': remainingReqCount,
                               'fromWhere': 'orderDetail',
                               'index': controller.jobIndex
                             },
                           );
-                          // controller.postedJobDetail
-                          //         .tradespersonRequestsCount!.value =
-                          //     Constants.remainingRequestsCount.toString();
-                          // Constants.remainingRequestsCount = 0;
                         } catch (e) {
                           throw Exception(e);
                         }
@@ -1177,11 +1184,11 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.send_to_mobile_outlined,
                                   color: Color(MyColors.themeRedColor),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   width: 4,
                                 ),
                                 Expanded(
@@ -1191,9 +1198,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       maxFontSize: 13,
                                       maxLines: 2,
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: const Color(
-                                              MyColors.themeRedColor),
+                                      style: const TextStyle(
+                                          color: Color(MyColors.themeRedColor),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                           fontFamily: 'Poppins')),
@@ -1348,26 +1354,31 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 padding: EdgeInsets.only(
                                     left: 14.0.w, bottom: 6.0.h),
                                 child: SizedBox(
-                                  height: 95
+                                  height: 118
                                       .h, // Adjust height based on your image size
-                                  child: ListView.builder(
-                                    shrinkWrap: true,
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount: controller
-                                        .postedJobDetail.imageList!.length,
-                                    itemBuilder: (context, index) {
-                                      return GestureDetector(
-                                        onTap: () {
-                                          openImageGallery(
-                                              context,
-                                              controller
-                                                  .postedJobDetail.imageList!,
-                                              index);
-                                        },
-                                        child: _jobPhotosView(controller
-                                            .postedJobDetail.imageList![index]),
-                                      );
-                                    },
+                                  child: _HorizontalScrollArrow(
+                                    builder: (scrollController) =>
+                                        ListView.builder(
+                                      controller: scrollController,
+                                      shrinkWrap: true,
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: controller
+                                          .postedJobDetail.imageList!.length,
+                                      itemBuilder: (context, index) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            openImageGallery(
+                                                context,
+                                                controller
+                                                    .postedJobDetail.imageList!,
+                                                index);
+                                          },
+                                          child: _jobPhotosView(controller
+                                              .postedJobDetail
+                                              .imageList![index]),
+                                        );
+                                      },
+                                    ),
                                   ),
                                 ),
                               )
@@ -1632,15 +1643,15 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
     );
   }
 
-  String formatDates(String? raw, {String pattern = 'd MMM, yyyy'}) {
-    try {
-      if (raw == null || raw.trim().isEmpty) return "";
-      final parsed = DateTime.tryParse(raw.trim());
-      if (parsed == null) return raw;
-      return DateFormat(pattern).format(parsed.toLocal());
-    } catch (e) {
-      throw Exception(e);
-    }
+  /// Formats e.g. "2026-12-02 20:08:25" as "2 Dec, 2026 08:08 pm".
+  String formatDates(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return "";
+    final parsed = DateTime.tryParse(raw.trim());
+    if (parsed == null) return raw;
+    final local = parsed.toLocal();
+    final date = DateFormat('d MMM, yyyy').format(local);
+    final time = DateFormat('hh:mm a').format(local).toLowerCase();
+    return "$date $time";
   }
 
   final bool _isUpdatingStatus = false;
@@ -1724,7 +1735,105 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
     );
   }
 
-  void completeTheJob() {
+  Future<void> _confirmAndStartContract(int requestId, int userId) async {
+    final bool? confirmed = await showDialog<bool>(
+      context: Get.context!,
+      barrierDismissible: true,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.white,
+        insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: EdgeInsets.all(14.r),
+                decoration: const BoxDecoration(
+                  color: Color(MyColors.cardColorGreen200),
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(
+                  "lib/assets/icons/completedTickIcon.svg",
+                  height: 26.h,
+                  width: 26.w,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                "${Strings.startContractNowText(dialogContext)}?",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Poppins',
+                  color: const Color(MyColors.blackColor),
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                Strings.areYouSureToStartThisContractText(dialogContext),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontFamily: 'Poppins',
+                  color: const Color(MyColors.darkGrayColor),
+                  height: 1.4,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: FullWidthOutlineButton(
+                      text: Strings.noText(dialogContext),
+                      fontsize: 16,
+                      color: MyColors.colorNeutral700,
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: FullWidthButtonPrimary(
+                      text: Strings.yesText(dialogContext),
+                      fontsize: 16,
+                      color: MyColors.themeRedColor,
+                      onPressed: () {
+                        startTheJob(requestId, userId);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void startTheJob(int requestId, int tradesmanId) async {
+    try {
+      Get.back();
+      Commons.showProgressDialog(Get.context!);
+      var res = await controller.updateJobStatus("in_progress",
+          controller.postedJobDetail.id!, requestId, tradesmanId);
+      if (res) {
+        controller.postedJobDetail.status!.value = "in_progress";
+        Fluttertoast.showToast(
+            msg: Strings.yourJobstartedActiveNowActiveText(Get.context!));
+        controller.getJobDetails(controller.jobId.value);
+        controller.getTradesmenList();
+      }
+      Commons.hideProgressDialog();
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  void completeTheJob() async {
     try {
       Get.back();
       Commons.showProgressDialog(Get.context!);
@@ -1754,8 +1863,19 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
 
         return;
       }
-      controller.updateJobStatus(
+      var res = await controller.updateJobStatus(
           "completed", controller.postedJobDetail.id!, requestId, tradesmanId);
+      if (res) {
+        Fluttertoast.showToast(
+            msg: Strings.jobhasbeenCompletedText(Get.context!));
+        controller.getJobDetails(controller.jobId.value);
+        controller.getTradesmenList();
+        Get.toNamed(AppLinks.review_screen, arguments: {
+          'jobPostingId': controller.postedJobDetail.id!,
+          'tradesmenId': tradesmanId
+        });
+      }
+      Commons.hideProgressDialog();
     } catch (e) {
       throw Exception(e);
     }
@@ -1903,8 +2023,10 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                               requestedTradesmen.tradesmenRequestList!.length,
                           itemBuilder: (context, index) {
                             return Obx(() {
-                              return _buildTradesmenView(requestedTradesmen
-                                  .tradesmenRequestList![index]);
+                              final sortedTradesmen = _hiredTradesmanFirst(
+                                  requestedTradesmen.tradesmenRequestList!);
+                              return _buildTradesmenView(
+                                  sortedTradesmen[index]);
                             });
                           },
                         )
@@ -1925,12 +2047,22 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
     });
   }
 
+  /// Returns the list with the hired tradesman moved to the top,
+  /// keeping the rest in their original order.
+  List<TradesmenRequest> _hiredTradesmanFirst(List<TradesmenRequest> list) {
+    final hiredId = controller.jobContact.value?.tradesman?.id;
+    if (hiredId == null) return list;
+    final hired = list.where((t) => t.userId == hiredId);
+    final others = list.where((t) => t.userId != hiredId);
+    return [...hired, ...others];
+  }
+
   Widget _buildTradesmenView(TradesmenRequest tradesmen) {
-    bool hiredTradesman = false;
+    RxBool hiredTradesman = false.obs;
     if (controller.jobContact.value != null) {
       if (controller.jobContact.value!.tradesman != null) {
         if (controller.jobContact.value!.tradesman!.id != null) {
-          hiredTradesman =
+          hiredTradesman.value =
               controller.jobContact.value!.tradesman!.id! == tradesmen.userId;
         }
       }
@@ -1944,7 +2076,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   tradesmen.status == 'cancelled')
           ? const SizedBox()
           : Padding(
-              padding: EdgeInsets.only(left: 8.0.w, right: 8.0.w, top: 3.0.h),
+              padding: EdgeInsets.only(left: 2.0.w, right: 2.0.w, top: 3.0.h),
               child: Card(
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -2010,35 +2142,37 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                   : const SizedBox()
                               : const SizedBox()
                           : const SizedBox(),
-                      hiredTradesman
-                          ? Align(
-                              alignment: Alignment.topRight,
-                              child: Padding(
-                                padding: EdgeInsets.only(left: 12.0.w),
-                                child: Card(
-                                  color:
-                                      const Color(MyColors.cardColorGreen200),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(
-                                        bottomLeft: Radius.circular(9.r),
-                                        bottomRight: Radius.circular(9.r)),
-                                  ),
-                                  elevation: 0,
-                                  child: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 7.0.w, vertical: 2.5.h),
-                                    child: Headingdescription(
-                                      text: Strings.hiredTradesmanText(
-                                          Get.context!),
-                                      centerAlign: false,
-                                      size: 10,
-                                      minSize: 7,
+                      Obx(() {
+                        return hiredTradesman.value
+                            ? Align(
+                                alignment: Alignment.topRight,
+                                child: Padding(
+                                  padding: EdgeInsets.only(left: 12.0.w),
+                                  child: Card(
+                                    color:
+                                        const Color(MyColors.cardColorGreen200),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.only(
+                                          bottomLeft: Radius.circular(9.r),
+                                          bottomRight: Radius.circular(9.r)),
+                                    ),
+                                    elevation: 0,
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 7.0.w, vertical: 2.5.h),
+                                      child: Headingdescription(
+                                        text: Strings.hiredTradesmanText(
+                                            Get.context!),
+                                        centerAlign: false,
+                                        size: 10,
+                                        minSize: 7,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            )
-                          : const SizedBox(),
+                              )
+                            : const SizedBox();
+                      }),
                     ],
                   ),
                   Padding(
@@ -2227,7 +2361,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   if (!tradesmen.fromRequest)
                     Padding(
                       padding: EdgeInsets.only(
-                          left: 8.0.w, right: 8.0.w, top: 4.0.h),
+                          left: 11.0.w, right: 11.0.w, top: 4.0.h),
                       child: Align(
                         alignment: Alignment.topLeft,
                         child: Padding(
@@ -2247,17 +2381,83 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                     fontSize: 14.0.sp))),
                       ),
                     ),
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 12.0, top: 8.0),
-                      child: Headingdescription(
-                          text: tradesmen.humanReadableCreatedAt ?? "N/A",
-                          centerAlign: false,
-                          size: 11,
-                          minSize: 8),
-                    ),
-                  ),
+                  Obx(() {
+                    return hiredTradesman.value
+                        ? Padding(
+                            padding: EdgeInsets.only(left: 10.0.w, top: 3.0.h),
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: Card(
+                                elevation: 0,
+                                color: controller
+                                            .postedJobDetail.status!.value ==
+                                        "open"
+                                    ? const Color(MyColors.cardColorSky200)
+                                    : controller.postedJobDetail.status!
+                                                .value ==
+                                            "in_progress"
+                                        ? const Color(
+                                            MyColors.cardColorGreenLight)
+                                        : controller.postedJobDetail.status!
+                                                    .value ==
+                                                "cancelled"
+                                            ? const Color(
+                                                MyColors.cardcolorOrange200)
+                                            : const Color(
+                                                MyColors.cardColorGreen200),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6.r)),
+                                child: Padding(
+                                  padding: EdgeInsets.all(5.0.r),
+                                  child: controller
+                                              .postedJobDetail.status!.value ==
+                                          "in_progress"
+                                      ? Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            lottie.Lottie.asset(
+                                              'lib/assets/icons/ActiveStatusRipple.json',
+                                              width: 12.w,
+                                              height: 12.h,
+                                              fit: BoxFit.contain,
+                                              repeat: true,
+                                              animate: true,
+                                            ),
+                                            SizedBox(
+                                              width: 6.0.w,
+                                            ),
+                                            Headingdescription(
+                                                text: Strings.inprogressText(
+                                                    Get.context!),
+                                                centerAlign: false,
+                                                size: 9,
+                                                minSize: 6)
+                                          ],
+                                        )
+                                      : Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            SvgPicture.asset(
+                                                "lib/assets/icons/completedTickIcon.svg",
+                                                height: 12.0.h,
+                                                width: 12.0.w),
+                                            SizedBox(
+                                              width: 6.0.w,
+                                            ),
+                                            Headingdescription(
+                                                text: Strings.completed(
+                                                    Get.context!),
+                                                centerAlign: false,
+                                                size: 9,
+                                                minSize: 6)
+                                          ],
+                                        ),
+                                ),
+                              ),
+                            ),
+                          )
+                        : const SizedBox();
+                  }),
                   // Send Request Button
                   Obx(() {
                     return tradesmen.loadingValue.value.isEmpty
@@ -2288,6 +2488,10 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                                         .therequesthasbeenapproved(
                                                             Get.context!));
                                                 tradesmen.status = "approved";
+                                                controller.postedJobDetail
+                                                    .status!.value = '';
+                                                controller.postedJobDetail
+                                                    .status!.value = 'open';
                                                 tradesmen.loadingValue.value =
                                                     "";
                                                 print(chatId);
@@ -2387,7 +2591,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                                 const ConversationScreen(),
                                                 arguments: {
                                                   'hiredTradesman':
-                                                      hiredTradesman,
+                                                      hiredTradesman.value,
                                                   'chat': null,
                                                   'chatId': tradesmen.chatId,
                                                   'fromWhere': 'OrderDetail'
@@ -2411,28 +2615,137 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                             ),
                           );
                   }),
-                  Padding(
-                    padding: EdgeInsets.only(
-                        top: 4.0.h,
-                        left: 12.0.w,
-                        right: 12.0.w,
-                        bottom: 12.0.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (tradesmen.fromRequest) ...[
-                          Text(
-                            Strings.youSentRequesttothisTradesmanText(
-                                Get.context!),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: const Color(MyColors.themeRedColor),
-                                fontFamily: 'Poppins',
-                                fontWeight: FontWeight.w500,
-                                fontSize: 11.0.sp),
+                  Obx(() {
+                    return (controller.postedJobDetail.status!.value ==
+                                    "in_progress" ||
+                                controller.postedJobDetail.status!.value ==
+                                    "open") &&
+                            (tradesmen.status == "approved" ||
+                                tradesmen.status == "in_progress")
+                        ? Padding(
+                            padding:
+                                EdgeInsets.only(left: 13.0.w, right: 13.0.w),
+                            child: FullWidthElevatedButton(
+                              text: controller.postedJobDetail.status!.value ==
+                                      "in_progress"
+                                  ? Strings.markAsCompleteText(Get.context!)
+                                  : Strings.startContractNowText(Get.context!),
+                              color: MyColors.themeRedColor,
+                              onPressed: () async {
+                                if (controller.postedJobDetail.status!.value ==
+                                    "in_progress") {
+                                  _confirmAndComplete();
+                                } else {
+                                  _confirmAndStartContract(
+                                      tradesmen.id!, tradesmen.userId!);
+                                }
+                              },
+                              textColor: MyColors.whiteColor,
+                            ),
+                          )
+                        : const SizedBox();
+                  }),
+                  Obx(() {
+                    return hiredTradesman.value
+                        ? Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                  width: 50.w,
+                                  height: 60.h,
+                                  child: Center(
+                                    child: lottie.Lottie.asset(
+                                      'lib/assets/icons/auftragnow_running_contract.json',
+                                      width: 50.w,
+                                      height: 60.h,
+                                      fit: BoxFit.contain,
+                                      repeat: true,
+                                      animate: true,
+                                    ),
+                                  )),
+                              HeadingTextW500(
+                                  text: Commons.formatDate(
+                                      controller.postedJobDetail.startedAt ??
+                                          ''),
+                                  centerAlign: true,
+                                  size: 13,
+                                  minSize: 10),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 10.0),
+                                child: Container(
+                                  width: controller
+                                              .postedJobDetail.status!.value ==
+                                          "completed"
+                                      ? 14.w
+                                      : 0.w,
+                                  height: 2,
+                                  color: Colors.black38,
+                                ),
+                              ),
+                              controller.postedJobDetail.status!.value ==
+                                      "completed"
+                                  ? SizedBox(
+                                      width: 50.w,
+                                      height: 60.h,
+                                      child: Center(
+                                        child: lottie.Lottie.asset(
+                                          'lib/assets/icons/auftragnow_completed_contract.json',
+                                          width: 50.w,
+                                          height: 60.h,
+                                          fit: BoxFit.contain,
+                                          repeat: true,
+                                          animate: true,
+                                        ),
+                                      ))
+                                  : const SizedBox(),
+                              controller.postedJobDetail.status!.value ==
+                                      "completed"
+                                  ? HeadingTextW500(
+                                      text: Commons.formatDate(controller
+                                              .postedJobDetail.startedAt ??
+                                          ''),
+                                      centerAlign: true,
+                                      size: 13,
+                                      minSize: 10)
+                                  : const SizedBox()
+                            ],
+                          )
+                        : const SizedBox();
+                  }),
+                  tradesmen.fromRequest
+                      ? Padding(
+                          padding: EdgeInsets.only(
+                              top: 4.0.h,
+                              left: 12.0.w,
+                              right: 12.0.w,
+                              bottom: 8.0.h),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                Strings.youSentRequesttothisTradesmanText(
+                                    Get.context!),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: const Color(MyColors.themeRedColor),
+                                    fontFamily: 'Poppins',
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 11.0.sp),
+                              ),
+                            ],
                           ),
-                        ],
-                      ],
+                        )
+                      : const SizedBox(),
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: 3.0.h, left: 12.0.w, bottom: 3.0.w),
+                      child: Headingdescription(
+                          text: tradesmen.humanReadableCreatedAt ?? "N/A",
+                          centerAlign: false,
+                          size: 11,
+                          minSize: 8),
                     ),
                   ),
                 ]),
@@ -2473,6 +2786,97 @@ class _ImageGalleryScreen extends StatelessWidget {
           child: CircularProgressIndicator(color: Colors.white),
         ),
       ),
+    );
+  }
+}
+
+/// Wraps a horizontal list and shows an arrow on its right edge while there
+/// is more to see; tapping it scrolls the list to the right.
+class _HorizontalScrollArrow extends StatefulWidget {
+  const _HorizontalScrollArrow({required this.builder});
+
+  final Widget Function(ScrollController scrollController) builder;
+
+  @override
+  State<_HorizontalScrollArrow> createState() => _HorizontalScrollArrowState();
+}
+
+class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
+  final ScrollController _scrollController = ScrollController();
+  bool _canScrollRight = false;
+
+  void _updateArrow(ScrollMetrics metrics) {
+    final canScrollRight = metrics.pixels < metrics.maxScrollExtent - 1;
+    if (canScrollRight != _canScrollRight) {
+      setState(() => _canScrollRight = canScrollRight);
+    }
+  }
+
+  void _scrollRight() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final target = min(position.pixels + position.viewportDimension * 0.7,
+        position.maxScrollExtent);
+    _scrollController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (notification) {
+            _updateArrow(notification.metrics);
+            return false;
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              _updateArrow(notification.metrics);
+              return false;
+            },
+            child: widget.builder(_scrollController),
+          ),
+        ),
+        if (_canScrollRight)
+          Positioned(
+            right: 4.w,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: GestureDetector(
+                onTap: _scrollRight,
+                child: Container(
+                  padding: EdgeInsets.all(4.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.chevron_right,
+                    color: Color(MyColors.themeRedColor),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lottie/lottie.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 
 /// Full-screen loader shown while a job draft is being restored.

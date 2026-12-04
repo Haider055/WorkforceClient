@@ -18,6 +18,7 @@
   "cancelText": "Cancel",
   "cancelledText": "CANCELLED",
   "loginText": "Login",
+  "leftText": "Left",
   "logoutText": "Logout",
   "registerText": "Register",
   "agreeText": "Agree",
@@ -83,6 +84,7 @@
   "yesterdayText": "Yesterday",
   "postedAtText": "Posted at",
   "passwodisWrongText": "Password is wrong",
+  "generateStrongPasswordText": "Generate strong password",
   "noActiveJobsText": "No Active Jobs yet",
   "noMaybeLaterText": "No, Maybe Later",
   "noInProcessJobsText": "No In-Process Job yet",
@@ -210,7 +212,7 @@
   "viewOnMapText": "View on Map",
   "cannotBeEmptyText": "Cannot be empty",
   "recommendationScreenHeadingText": "Discover the top tradesmen near you!",
-  "recommendationScreenDescText": "Send your request to 10 tradespeople and interested ones will get in touch with you directly.",
+  "recommendationScreenDescText": "Send requests to more tradesman and interested ones will get in touch with you directly.",
   "interestedTradesmanText": "Interested Tradesman",
   "nointerestedTradesmanText": "No Interested Tradesman",
   "interestedText": "Interested",
@@ -296,6 +298,7 @@
   "jobHasBeenDoneText": "Job has been done",
   "jobText": "Job",
   "areYouSureToCompleteThisContractText": "Are you sure to complete this contract?",
+  "areYouSureToStartThisContractText": "Are you sure to Start this contract?",
   "jobhasbeenCompletedText": "Job has been completed!",
   "yourJobstartedActiveNowActiveText": "Your job is started and active now",
   "chatIsClosedText": "Chat is closed",
@@ -429,5 +432,8 @@
   "newUpdateAvailableText": "New update available",
   "newUpdateAvailableDescriptionText": "A new version of the app is available. Update now to get the latest features and improvements.",
   "laterText": "Later",
-  "tradesmanAcceptedYourRequestText": "This tradesman accepted your request"
+  "tradesmanAcceptedYourRequestText": "This tradesman accepted your request",
+  "tooManyAttemptsText": "Too many attempts",
+  "tooManyAttemptsDescriptionText": "You have made too many attempts, Please wait before try again.",
+  "youCanTryAgainNowText": "You can try again now."
 }

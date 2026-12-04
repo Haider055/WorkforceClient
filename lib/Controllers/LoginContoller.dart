@@ -21,7 +21,6 @@ class LoginContoller extends GetxController {
   late SharedPreferences _prefs;
   RxString emailAddressErrorText = "".obs;
   RxString passwordErrorText = "".obs;
-  int tokenRetry = 0;
   String preAuthToken = "";
 
   Future<String> pleaseLoginUser() async {
@@ -37,7 +36,6 @@ class LoginContoller extends GetxController {
           )
           .timeout(const Duration(seconds: 5));
 
-      print(response.body);
       Commons.hideProgressDialog();
       Map<String, dynamic> jsonData = jsonDecode(response.body);
 
@@ -61,12 +59,33 @@ class LoginContoller extends GetxController {
               }
             }
 
+            //save the token
             if (dataObj.keys.contains('token')) {
               String tokenString = dataObj['token'];
               await _prefs.setString('token', tokenString);
             }
             if (dataObj.keys.contains('user')) {
               if (dataObj['user'] != null) {
+                //save the remaining_requests
+                try {
+                  if (dataObj['user'].containsKey('invitation_request_quota')) {
+                    if (dataObj['user']['invitation_request_quota'] != null) {
+                      if (dataObj['user']['invitation_request_quota']
+                              ['remaining_requests'] !=
+                          null) {
+                        await _prefs.setInt(
+                          'remaining_requests',
+                          dataObj['user']['invitation_request_quota']
+                              ['remaining_requests'],
+                        );
+                      }
+                    }
+                  }
+                } catch (e) {
+                  throw Exception(e);
+                }
+
+                //check the user role
                 if (dataObj['user']['role'] != null) {
                   if (dataObj['user']['role'] == "tradeperson") {
                     Fluttertoast.showToast(
@@ -99,6 +118,12 @@ class LoginContoller extends GetxController {
           msg: Strings.accountBlockedMessage(Get.context!),
         );
         Commons.logoutUser(true);
+        return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        String msg = jsonData['message'];
         return '';
       } else {
         if (jsonData.keys.contains('errors')) {
@@ -254,6 +279,9 @@ class LoginContoller extends GetxController {
       }
       Commons.showProgressDialog(Get.context!);
       String res = await pleaseLoginUser();
+      if (res.isEmpty) {
+        return;
+      }
       Commons.hideProgressDialog();
       if (res == "emailNotVerified") {
         try {
@@ -342,7 +370,8 @@ class LoginContoller extends GetxController {
                         maxLines: 6,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Color(MyColors.blackColor).withOpacity(0.7),
+                          color:
+                              const Color(MyColors.blackColor).withOpacity(0.7),
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins',

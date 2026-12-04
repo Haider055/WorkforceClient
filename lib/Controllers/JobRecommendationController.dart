@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workforceclientapp/Models/Pagination.dart';
 import 'package:workforceclientapp/Models/RecommendedTradesman.dart';
 import 'package:workforceclientapp/Models/Tradesmen.dart';
@@ -18,20 +19,21 @@ class JobRecommendationController extends GetxController {
   RxInt jobId = 0.obs;
   final data = Get.arguments;
   RxBool isLoading = true.obs;
-  RxInt remainingRequestsCount = 0.obs;
   RxString fromWhere = "".obs;
+  RxInt remainingRequests = 0.obs;
   RxBool isLoadingMore = false.obs;
   int jobIndex = 0;
+  late SharedPreferences _prefs;
 
   @override
   void onInit() async {
     super.onInit();
     jobId.value = data['jobId'];
-    remainingRequestsCount.value = data['remainingRequeststoSend'];
     fromWhere.value = data['fromWhere'];
     if (data.containsKey('index')) {
       jobIndex = data['index'];
     }
+    getRemainingRequests();
     await loadTradesmen(jobId.value, 1);
   }
 
@@ -42,6 +44,9 @@ class JobRecommendationController extends GetxController {
       }
       isLoadingMore.value = true;
       final result = await pleaseGetRecommendedTradesmen(id, page);
+      if (result == null) {
+        return;
+      }
       print(result.tradesmenList.length);
       if (page == 1) {
         tradesmenList.value = result.tradesmenList;
@@ -55,7 +60,7 @@ class JobRecommendationController extends GetxController {
     }
   }
 
-  Future<RecommendedTradesman> pleaseGetRecommendedTradesmen(
+  Future<RecommendedTradesman?> pleaseGetRecommendedTradesmen(
       int id, int page) async {
     try {
       final response = await http
@@ -90,6 +95,11 @@ class JobRecommendationController extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return RecommendedTradesman(tradesmenList: [], pagination: null);
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return null;
       } else {
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
         return RecommendedTradesman(tradesmenList: [], pagination: null);
@@ -111,7 +121,7 @@ class JobRecommendationController extends GetxController {
     await loadTradesmen(jobId.value, pagination!.currentPage! + 1);
   }
 
-  Future<String> pleaseSendRequestToTradesmen(
+  Future<bool> pleaseSendRequestToTradesmen(
       int tradespersonId, int jobId) async {
     try {
       final response = await http
@@ -133,32 +143,44 @@ class JobRecommendationController extends GetxController {
           if (jsonData.keys.contains('message')) {
             msg = jsonData['message'];
             Fluttertoast.showToast(msg: msg);
-            if (jsonData['data']['remaining_requests'] != null) {
-              return jsonData['data']['remaining_requests'].toString();
-            }
           }
-          return "";
+          return true;
         } else {
           //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
-          return "";
+          return false;
         }
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
-        return '';
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return false;
       } else {
         msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);
-        return "";
+        return false;
       }
     } on TimeoutException {
       Commons.hideProgressDialog();
       //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
-      return "";
+      return false;
     } catch (e) {
       Commons.hideProgressDialog();
       throw Exception(e);
     }
+  }
+
+  void getRemainingRequests() async {
+    _prefs = await SharedPreferences.getInstance();
+    remainingRequests.value = _prefs.getInt("remaining_requests") ?? 0;
+  }
+
+  void setRemainingRequests() async {
+    _prefs = await SharedPreferences.getInstance();
+    _prefs.setInt("remaining_requests", remainingRequests.value);
   }
 }

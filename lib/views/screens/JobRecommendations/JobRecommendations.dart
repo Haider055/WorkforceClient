@@ -72,8 +72,7 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                       if (controller.fromWhere.value == "JobPostCompleted") {
                         Get.offAllNamed(AppLinks.select_service_screen);
                       } else if (controller.fromWhere.value == "MyOrders") {
-                        Get.back(
-                            result: controller.remainingRequestsCount.value);
+                        Get.back(result: controller.remainingRequests.value);
                       } else if (controller.fromWhere.value == "orderDetail") {
                         Get.back();
                       }
@@ -119,20 +118,38 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                         child: Headingdescription(
                             text: Strings.recommendationScreenDesc(context),
                             centerAlign: false,
-                            size: 14,
-                            minSize: 11),
+                            size: 13,
+                            minSize: 10),
                       ),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          left: 20.0.w, top: 8.0.h, bottom: 12.0.h),
-                      child: Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(Strings.requestUpTo10Tradesmen(context),
-                              style: TextStyle(
-                                  fontSize: 14.0.sp,
-                                  fontFamily: 'Poppins',
-                                  color: const Color(MyColors.midGrayColor)))),
+                          left: 20.0.w,
+                          top: 8.0.h,
+                          bottom: 12.0.h,
+                          right: 20.0.w),
+                      child: Container(
+                        width: MediaQuery.of(context).size.width / 2,
+                        height: 44.h,
+                        decoration: BoxDecoration(
+                          color: const Color(MyColors.themeRedColor)
+                              .withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child: Text(
+                                "${controller.remainingRequests.value.toString()} ${Strings.leftText(Get.context!)}",
+                                style: TextStyle(
+                                    fontSize: 20.0.sp,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: 'Poppins',
+                                    color:
+                                        const Color(MyColors.themeRedColor))),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -179,40 +196,6 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 12.0.h, top: 6.0.h),
-                        child: GestureDetector(
-                          onTap: () {},
-                          child: RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                  color: Colors.black, fontSize: 16.0.sp),
-                              children: [
-                                WidgetSpan(
-                                  child: Image.asset(
-                                    "lib/assets/icons/yellowinfo.png",
-                                    height: 18.h,
-                                    width: 18.w,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                                TextSpan(
-                                    text:
-                                        ' ${Strings.selectText(Get.context!)} ${controller.remainingRequestsCount.value}',
-                                    style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500)),
-                                TextSpan(
-                                    text:
-                                        ' ${Strings.moreCraftmen(Get.context!)}',
-                                    style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w400)),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
                       controller.fromWhere.value == "MyOrders" ||
                               controller.fromWhere.value == "orderDetail"
                           ? const SizedBox()
@@ -632,6 +615,11 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                       ),
                       onPressed: () async {
                         try {
+                          if (controller.remainingRequests.value == 0) {
+                            Fluttertoast.showToast(
+                                msg: Strings.youHaveReachedLimit(Get.context!));
+                            return;
+                          }
                           if (tradesmen.status.value == "sent") {
                             Fluttertoast.showToast(
                                 msg: Strings.requestAlreadySentText(
@@ -639,39 +627,17 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                             return;
                           }
                           if (tradesmen.status.value == "not sent" &&
-                              controller.remainingRequestsCount.value > 0) {
+                              controller.remainingRequests.value > 0) {
                             tradesmen.status.value = "loading";
-                            String remainingRequests =
+                            var res =
                                 await controller.pleaseSendRequestToTradesmen(
                                     tradesmen.id!, controller.jobId.value);
-                            if (remainingRequests.isNotEmpty) {
-                              controller.remainingRequestsCount.value =
-                                  int.parse(remainingRequests);
+                            if (res) {
+                              controller.remainingRequests.value--;
+                              controller.setRemainingRequests();
                               if (controller.fromWhere.value == "orderDetail") {
-                                //update the tradespersonRequestsCount in PostedOrderDetailsController and PostedOrdersController
-                                Get.find<PostedOrderDetailsController>()
-                                        .postedJobDetail
-                                        .tradespersonRequestsCount!
-                                        .value =
-                                    (10 - int.parse(remainingRequests))
-                                        .toString();
-                                Get.find<PostedOrdersController>()
-                                        .postedOrdersList
-                                        .elementAt(controller.jobIndex)
-                                        .tradespersonRequestsCount!
-                                        .value =
-                                    (10 - int.parse(remainingRequests))
-                                        .toString();
                               } else if (controller.fromWhere.value ==
-                                  "MyOrders") {
-                                Get.find<PostedOrdersController>()
-                                        .postedOrdersList
-                                        .elementAt(controller.jobIndex)
-                                        .tradespersonRequestsCount!
-                                        .value =
-                                    (10 - int.parse(remainingRequests))
-                                        .toString();
-                              }
+                                  "MyOrders") {}
                               tradesmen.status.value = "sent";
                             } else {
                               tradesmen.status.value = "not sent";

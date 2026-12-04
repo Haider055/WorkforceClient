@@ -14,6 +14,7 @@ import 'package:workforceclientapp/Controllers/ConversationContoller.dart';
 import 'package:workforceclientapp/Controllers/PostedOrderDetailsController.dart';
 import 'package:workforceclientapp/Models/Chat.dart';
 import 'package:workforceclientapp/Models/ChatObj.dart';
+import 'package:workforceclientapp/Models/JobContact.dart';
 import 'package:workforceclientapp/Models/Message.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
@@ -39,14 +40,15 @@ class ConversationScreen extends StatefulWidget {
 class _TradesmenChatScreenState extends State<ConversationScreen>
     with WidgetsBindingObserver {
   late int jobId, requestId;
-  late String status, jobStatus;
+  RxString status = ''.obs;
+  RxString jobStatus = ''.obs;
   String option = Strings.startContractNowText(Get.context!);
   final data = Get.arguments;
   RxBool isLoading = true.obs;
   String backResults = "update";
   String fromWhere = "";
   int index = 0;
-  bool hiredTradesman = true;
+  bool hiredTradesman = false;
   static const _channel = MethodChannel('app/lifecycle');
   // Plain instance (not Get.put) so the OrdersDetailsScreen binding creates
   // its own controller with fresh arguments when navigating with toNamed.
@@ -62,6 +64,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
   late SharedPreferences _prefs;
   final ScrollController _scrollController = ScrollController();
   Chat? chat;
+  JobContact? jobContact;
   bool shouldShowDateSeparator(int index) {
     if (index >= messagesList.length) return false;
 
@@ -112,35 +115,12 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
 
     if (data['chat'] != null) {
       chat = data['chat'];
-      getUserInfo();
-
-      jobId = chat!.jobPostingId!;
-      jobStatus = chat!.jobStatus!;
-      requestId = chat!.jobApplicationId!;
-      chatId = chat!.id!;
-      status = chat!.applicationStatus!;
-      if (!hiredTradesman && jobStatus == "in_progress") {
-        option = Strings.jobHasBeenDoneText(Get.context!);
-      } else {
-        if (jobStatus == "completed") {
-          option = Strings.jobHasBeenDoneText(Get.context!);
-        } else if (jobStatus == "in_progress" && status == "in_progress") {
-          option = Strings.markAsCompleteText(Get.context!);
-        } else if (status == "rejected") {
-          option = Strings.completed(Get.context!);
-        } else {
-          option = Strings.startContractNowText(Get.context!);
-        }
-      }
-      // pusherService.initPusher();
-      // initPusher();
-      // connectToPusher();
-      getLastMessages("");
-      _initializePusher();
+      chatId = chat!.id ?? 0;
+      doInitWork();
     } else {
       if (data['chatId'] != null) {
         chatId = data['chatId'];
-        getChatObject();
+        doInitWork();
       }
     }
     _listenToiOSTerminate();
@@ -180,13 +160,6 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
         await conversationContoller.pleaseMarkAllasRead(context, chatId);
       }
     });
-  }
-
-  Future<void> getUserInfo() async {
-    _prefs = await SharedPreferences.getInstance();
-    clientId = _prefs.getInt('id')!;
-    // get chat object from api
-    chat = await conversationContoller.pleaseGetChatObject(chatId, context);
   }
 
   @override
@@ -433,50 +406,61 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                 );
                               }),
                             ),
-                            Row(
-                              children: [
-                                Expanded(flex: 10, child: textfieldWidget()),
-                                chat!.canSendMessage
-                                    ? Expanded(
-                                        flex: 2,
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            try {
-                                              if (conversationContoller
-                                                  .messageTextField
-                                                  .value
-                                                  .text
-                                                  .isNotEmpty) {
-                                                sendMessage(
-                                                  conversationContoller
-                                                      .messageTextField
-                                                      .value
-                                                      .text,
-                                                );
-                                              }
-                                            } catch (e) {
-                                              throw Exception(e);
-                                            }
-                                          },
-                                          child: Center(
-                                            child: SvgPicture.asset(
-                                              "lib/assets/icons/sendButton.svg",
-                                              fit: BoxFit.cover,
-                                              height: MediaQuery.of(context)
-                                                      .size
-                                                      .height /
-                                                  10,
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width /
-                                                  8,
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    : const SizedBox(),
-                              ],
-                            )
+                            (!hiredTradesman &&
+                                        jobStatus.value == "in_progress") ||
+                                    jobStatus.value == "cancelled" ||
+                                    (hiredTradesman &&
+                                        jobStatus.value == "completed") ||
+                                    (!hiredTradesman &&
+                                        jobStatus.value == "completed")
+                                ? const SizedBox()
+                                : Row(
+                                    children: [
+                                      Expanded(
+                                          flex: 10, child: textfieldWidget()),
+                                      chat!.canSendMessage
+                                          ? Expanded(
+                                              flex: 2,
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  try {
+                                                    if (conversationContoller
+                                                        .messageTextField
+                                                        .value
+                                                        .text
+                                                        .isNotEmpty) {
+                                                      sendMessage(
+                                                        conversationContoller
+                                                            .messageTextField
+                                                            .value
+                                                            .text,
+                                                      );
+                                                    }
+                                                  } catch (e) {
+                                                    throw Exception(e);
+                                                  }
+                                                },
+                                                child: Center(
+                                                  child: SvgPicture.asset(
+                                                    "lib/assets/icons/sendButton.svg",
+                                                    fit: BoxFit.cover,
+                                                    height:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .height /
+                                                            10,
+                                                    width:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .width /
+                                                            8,
+                                                  ),
+                                                ),
+                                              ),
+                                            )
+                                          : const SizedBox(),
+                                    ],
+                                  )
                           ],
                         ),
                       ),
@@ -501,8 +485,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       if (chatId != -1) {
         // initState/getChatObject read both fields, so keep them in sync
         // or reopening this chat shows the old status.
-        jobStatus = status;
-        this.status = status;
+        jobStatus.value = status;
+        this.status.value = status;
         chat!.jobStatus = status;
         chat!.applicationStatus = status;
         for (final listChat in Get.find<AllChatsContoller>().list) {
@@ -763,7 +747,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                         var res = await conversationContoller.pleaseUnblockUser(
                             context, chat.tradesmenId ?? 0);
                         if (res) {
-                          getChatObject();
+                          redoInitWork();
                         }
                       },
                       child: Text(
@@ -832,55 +816,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
     }
   }
 
-  void disconnectPusher() {
-    try {
-      // reverb.close();
-      // reverb = null;
-      print("🔌 Disconnected from Pusher.");
-    } catch (e) {
-      print("🔌 Disconnected from Pusher.");
-      // debugPrint("Error while disconnecting from Pusher: $e");
-    }
-  }
-
-  Future<void> getChatObject() async {
-    try {
-      chat = await conversationContoller.pleaseGetChatObject(chatId, context);
-      if (chat == null) {
-        // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
-        return;
-      }
-      setState(() {});
-      // if (Constants.fromNotifications.value) {
-      //   Constants.unReadcount.value -= chat!.unreadCount.value;
-      //   chat!.unreadCount.value = 0;
-      // }
-
-      jobId = chat!.jobPostingId!;
-      jobStatus = chat!.jobStatus!;
-      requestId = chat!.jobApplicationId!;
-      chatId = chat!.id!;
-      status = chat!.applicationStatus!;
-      if (!hiredTradesman && jobStatus == "in_progress") {
-        option = Strings.jobHasBeenDoneText(Get.context!);
-      } else {
-        if (jobStatus == "completed") {
-          option = Strings.jobHasBeenDoneText(Get.context!);
-        } else if (jobStatus == "in_progress" && status == "in_progress") {
-          option = Strings.markAsCompleteText(Get.context!);
-        } else if (status == "rejected") {
-          option = Strings.completed(Get.context!);
-        } else {
-          option = Strings.startContractNowText(Get.context!);
-        }
-      }
-      getUserInfo();
-      getLastMessages("");
-      _initializePusher();
-    } catch (e) {
-      throw Exception(e);
-    }
-  }
+  // void disconnectPusher() {
+  //   try {
+  //     // reverb.close();
+  //     // reverb = null;
+  //     print("🔌 Disconnected from Pusher.");
+  //   } catch (e) {
+  //     print("🔌 Disconnected from Pusher.");
+  //     // debugPrint("Error while disconnecting from Pusher: $e");
+  //   }
+  // }
 
   PreferredSizeWidget appBarWidget() {
     return AppBar(
@@ -1045,7 +990,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   }
                                   Get.toNamed(AppLinks.orders_details_screen,
                                       arguments: {
-                                        'jobId': jobId ?? -1,
+                                        'jobId': jobId,
                                         'index': index
                                       });
                                 }
@@ -1140,181 +1085,265 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                 ),
               ],
             ),
-            Container(
-              color: const Color(MyColors.cardGrayColor100),
-              child: Padding(
-                padding: EdgeInsets.only(left: 6.0.w, right: 6.0.w, top: 6.0.h),
-                child: Column(
-                  children: [
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 8.0.w),
-                        child: HeadingTextW500(
-                            text:
-                                "${Strings.jobText(Get.context!)}: ${chat!.jobTitle ?? "N/A"}",
-                            centerAlign: false,
-                            size: 13,
-                            minSize: 10),
-                      ),
-                    ),
-                    Align(
-                        alignment: Alignment.topLeft,
-                        child: Padding(
-                          padding: EdgeInsets.all(2.0.r),
-                          child: Card(
-                            elevation: 0,
-                            color: option ==
-                                    Strings.markAsCompleteText(Get.context!)
-                                ? const Color(MyColors.cardColorGreenLight)
-                                : option ==
-                                        Strings.chatIsClosedText(Get.context!)
-                                    ? const Color(MyColors.cardcolorOrange200)
-                                    : option ==
-                                            Strings.startContractNowText(
-                                                Get.context!)
-                                        ? const Color(MyColors.cardColorSky200)
-                                        : option ==
-                                                Strings.jobHasBeenDoneText(
-                                                    Get.context!)
-                                            ? const Color(
-                                                MyColors.cardColorGreen200)
-                                            : const Color(
-                                                MyColors.cardcolorOrange200),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6.0.r)),
+            isLoading.value || chat == null
+                ? const SizedBox()
+                : Container(
+                    color: const Color(MyColors.cardGrayColor100),
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          left: 6.0.w, right: 6.0.w, top: 6.0.h),
+                      child: Column(
+                        children: [
+                          Align(
+                            alignment: Alignment.topLeft,
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                  left: 3.0.w, right: 3.0.w, top: 3.0.h),
-                              child: option ==
-                                      Strings.markAsCompleteText(Get.context!)
-                                  ? Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Lottie.asset(
-                                          'lib/assets/icons/ActiveStatusRipple.json',
-                                          width: 14.0.w,
-                                          height: 14.0.h,
-                                          fit: BoxFit.contain,
-                                          repeat: true,
-                                          animate: true,
-                                        ),
-                                        SizedBox(
-                                          width: 2.0.w,
-                                        ),
-                                        Headingdescription(
-                                            text:
-                                                Strings.inprogressText(context),
-                                            centerAlign: false,
-                                            size: 12,
-                                            minSize: 9)
-                                      ],
-                                    )
-                                  : option ==
-                                          Strings.startContractNowText(
-                                              Get.context!)
-                                      ? Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            SvgPicture.asset(
-                                                "lib/assets/icons/inprocessIcon.svg",
-                                                height: 14.0.h,
-                                                width: 14.0.w),
-                                            SizedBox(
-                                              width: 2.0.w,
-                                            ),
-                                            Headingdescription(
-                                                text:
-                                                    Strings.inProcess(context),
-                                                centerAlign: false,
-                                                size: 12,
-                                                minSize: 10)
-                                          ],
-                                        )
-                                      : option ==
-                                              Strings.jobHasBeenDoneText(
-                                                  Get.context!)
-                                          ? Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                SvgPicture.asset(
-                                                    "lib/assets/icons/completedTickIcon.svg",
-                                                    height: 14.0.h,
-                                                    width: 14.0.w),
-                                                SizedBox(
-                                                  width: 2.0.w,
-                                                ),
-                                                Headingdescription(
-                                                    text: Strings.completed(
-                                                        context),
-                                                    centerAlign: false,
-                                                    size: 12,
-                                                    minSize: 10)
-                                              ],
-                                            )
-                                          : Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                SvgPicture.asset(
-                                                    "lib/assets/icons/jobCancelledIcon.svg",
-                                                    height: 14.0.h,
-                                                    width: 14.0.w),
-                                                SizedBox(
-                                                  width: 2.0.w,
-                                                ),
-                                                Headingdescription(
-                                                    text: Strings.cancelledText(
-                                                        context),
-                                                    centerAlign: false,
-                                                    size: 12,
-                                                    minSize: 10)
-                                              ],
-                                            ),
+                              padding: EdgeInsets.only(left: 8.0.w),
+                              child: HeadingTextW500(
+                                  text:
+                                      "${Strings.jobText(Get.context!)}: ${chat!.jobTitle ?? "N/A"}",
+                                  centerAlign: false,
+                                  size: 13,
+                                  minSize: 10),
                             ),
                           ),
-                        )),
-                    !chat!.canSendMessage
-                        ? const SizedBox()
-                        : Padding(
-                            padding: EdgeInsets.only(left: 8.0.w, right: 8.0.w),
-                            child: FullWidthElevatedButton(
-                              text: option,
-                              color: option ==
-                                      Strings.markAsCompleteText(Get.context!)
-                                  ? MyColors.themeRedColor
-                                  : option ==
-                                          Strings.jobHasBeenDoneText(
+                          Align(
+                              alignment: Alignment.topLeft,
+                              child: Padding(
+                                padding: EdgeInsets.all(2.0.r),
+                                child: Card(
+                                  elevation: 0,
+                                  color: option ==
+                                          Strings.markAsCompleteText(
                                               Get.context!)
-                                      ? MyColors.lightGrayColor
+                                      ? const Color(
+                                          MyColors.cardColorGreenLight)
                                       : option ==
                                               Strings.chatIsClosedText(
                                                   Get.context!)
-                                          ? MyColors.lightGrayColor
-                                          : MyColors.themeRedColor,
-                              onPressed: () {
-                                if (option ==
-                                    Strings.startContractNowText(
-                                        Get.context!)) {
-                                  updateJobStatus("in_progress");
-                                } else if (option ==
-                                    Strings.markAsCompleteText(Get.context!)) {
-                                  _confirmAndComplete();
-                                } else {}
-                              },
-                              textColor: MyColors.whiteColor,
-                            ),
-                          ),
-                  ],
-                ),
-              ),
-            )
+                                          ? const Color(
+                                              MyColors.cardcolorOrange200)
+                                          : option ==
+                                                  Strings.startContractNowText(
+                                                      Get.context!)
+                                              ? const Color(
+                                                  MyColors.cardColorSky200)
+                                              : option ==
+                                                      Strings
+                                                          .jobHasBeenDoneText(
+                                                              Get.context!)
+                                                  ? const Color(MyColors
+                                                      .cardColorGreen200)
+                                                  : (!hiredTradesman &&
+                                                          jobStatus.value ==
+                                                              "in_progress")
+                                                      ? const Color(MyColors
+                                                          .cardColorGreenLight)
+                                                      : const Color(MyColors
+                                                          .cardcolorOrange200),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(6.0.r)),
+                                  child: Padding(
+                                    padding: EdgeInsets.only(
+                                        left: 3.0.w, right: 3.0.w, top: 3.0.h),
+                                    child: option ==
+                                            Strings.markAsCompleteText(
+                                                Get.context!)
+                                        ? Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Lottie.asset(
+                                                'lib/assets/icons/ActiveStatusRipple.json',
+                                                width: 14.0.w,
+                                                height: 14.0.h,
+                                                fit: BoxFit.contain,
+                                                repeat: true,
+                                                animate: true,
+                                              ),
+                                              SizedBox(
+                                                width: 2.0.w,
+                                              ),
+                                              Headingdescription(
+                                                  text: Strings.inprogressText(
+                                                      context),
+                                                  centerAlign: false,
+                                                  size: 12,
+                                                  minSize: 9)
+                                            ],
+                                          )
+                                        : option ==
+                                                Strings.startContractNowText(
+                                                    Get.context!)
+                                            ? Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  SvgPicture.asset(
+                                                      "lib/assets/icons/inprocessIcon.svg",
+                                                      height: 14.0.h,
+                                                      width: 14.0.w),
+                                                  SizedBox(
+                                                    width: 2.0.w,
+                                                  ),
+                                                  Headingdescription(
+                                                      text: Strings.openText(
+                                                          context),
+                                                      centerAlign: false,
+                                                      size: 12,
+                                                      minSize: 10)
+                                                ],
+                                              )
+                                            : option ==
+                                                    Strings.jobHasBeenDoneText(
+                                                        Get.context!)
+                                                ? Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      SvgPicture.asset(
+                                                          "lib/assets/icons/completedTickIcon.svg",
+                                                          height: 14.0.h,
+                                                          width: 14.0.w),
+                                                      SizedBox(
+                                                        width: 2.0.w,
+                                                      ),
+                                                      Headingdescription(
+                                                          text:
+                                                              Strings.completed(
+                                                                  context),
+                                                          centerAlign: false,
+                                                          size: 12,
+                                                          minSize: 10)
+                                                    ],
+                                                  )
+                                                : (!hiredTradesman &&
+                                                        jobStatus.value ==
+                                                            "in_progress")
+                                                    ? Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Lottie.asset(
+                                                            'lib/assets/icons/ActiveStatusRipple.json',
+                                                            width: 14.0.w,
+                                                            height: 14.0.h,
+                                                            fit: BoxFit.contain,
+                                                            repeat: true,
+                                                            animate: true,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.0.w,
+                                                          ),
+                                                          Headingdescription(
+                                                              text: Strings
+                                                                  .inprogressText(
+                                                                      context),
+                                                              centerAlign:
+                                                                  false,
+                                                              size: 12,
+                                                              minSize: 9)
+                                                        ],
+                                                      )
+                                                    : Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          SvgPicture.asset(
+                                                              "lib/assets/icons/jobCancelledIcon.svg",
+                                                              height: 14.0.h,
+                                                              width: 14.0.w),
+                                                          SizedBox(
+                                                            width: 2.0.w,
+                                                          ),
+                                                          Headingdescription(
+                                                              text: Strings
+                                                                  .cancelledText(
+                                                                      context),
+                                                              centerAlign:
+                                                                  false,
+                                                              size: 12,
+                                                              minSize: 10)
+                                                        ],
+                                                      ),
+                                  ),
+                                ),
+                              )),
+                          !chat!.canSendMessage
+                              ? const SizedBox()
+                              : jobStatus.value == "cancelled"
+                                  ? Padding(
+                                      padding: EdgeInsets.only(
+                                          left: 8.0.w, right: 8.0.w),
+                                      child: FullWidthElevatedButton(
+                                        text: Strings.jobHasRemovedAndNoActive(
+                                            Get.context!),
+                                        color: MyColors.lightGrayColor,
+                                        onPressed: () {},
+                                        textColor: MyColors.whiteColor,
+                                      ),
+                                    )
+                                  : (!hiredTradesman &&
+                                              jobStatus.value ==
+                                                  "in_progress") ||
+                                          (status.value == "rejected") ||
+                                          (!hiredTradesman &&
+                                              jobStatus.value == "completed")
+                                      ? Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 8.0.w, right: 8.0.w),
+                                          child: FullWidthElevatedButton(
+                                            text: Strings.requestRejected(
+                                                Get.context!),
+                                            color: MyColors.lightGrayColor,
+                                            onPressed: () {},
+                                            textColor: MyColors.whiteColor,
+                                          ),
+                                        )
+                                      : Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 8.0.w, right: 8.0.w),
+                                          child: FullWidthElevatedButton(
+                                            text: option,
+                                            color: option ==
+                                                    Strings.markAsCompleteText(
+                                                        Get.context!)
+                                                ? MyColors.themeRedColor
+                                                : option ==
+                                                        Strings
+                                                            .jobHasBeenDoneText(
+                                                                Get.context!)
+                                                    ? MyColors.lightGrayColor
+                                                    : option ==
+                                                            Strings
+                                                                .chatIsClosedText(
+                                                                    Get
+                                                                        .context!)
+                                                        ? MyColors
+                                                            .lightGrayColor
+                                                        : MyColors
+                                                            .themeRedColor,
+                                            onPressed: () {
+                                              if (option ==
+                                                  Strings.startContractNowText(
+                                                      Get.context!)) {
+                                                updateJobStatus("in_progress");
+                                              } else if (option ==
+                                                  Strings.markAsCompleteText(
+                                                      Get.context!)) {
+                                                _confirmAndComplete();
+                                              } else {}
+                                            },
+                                            textColor: MyColors.whiteColor,
+                                          ),
+                                        ),
+                        ],
+                      ),
+                    ),
+                  )
           ],
         ),
       ),
     );
   }
-
-  final bool _isUpdatingStatus = false;
 
   Future<void> _confirmAndComplete() async {
     final bool? confirmed = await showDialog<bool>(
@@ -1396,6 +1425,114 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
     if (confirmed == true && mounted) {
       updateJobStatus("completed");
     }
+  }
+
+  Future<void> doInitWork() async {
+    _prefs = await SharedPreferences.getInstance();
+    clientId = _prefs.getInt('id')!;
+    // get chat object from api
+    chat =
+        await conversationContoller.pleaseGetChatObject(chatId, Get.context!);
+    if (chat == null) {
+      Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
+      return;
+    }
+    jobId = chat!.jobPostingId!;
+    jobStatus.value = chat!.jobStatus!;
+    requestId = chat!.jobApplicationId!;
+    chatId = chat!.id!;
+    status.value = chat!.applicationStatus!;
+    if (jobStatus.value == "completed") {
+      option = Strings.jobHasBeenDoneText(Get.context!);
+    } else if (jobStatus.value == "in_progress" &&
+        status.value == "in_progress") {
+      option = Strings.markAsCompleteText(Get.context!);
+    } else if (jobStatus.value == "cancelled") {
+      option = Strings.cancelledText(Get.context!);
+    } else if (status.value == "rejected") {
+      option = Strings.completed(Get.context!);
+    } else {
+      option = Strings.startContractNowText(Get.context!);
+    }
+    if (status.value == "in_progress" || status.value == "completed") {
+      jobContact =
+          await conversationContoller.pleaseGetJobContact(jobId, status.value);
+      try {
+        if (jobContact != null) {
+          print(jobContact!.tradesman!.id!);
+          print(chat!.tradesmenId);
+          if (jobContact!.tradesman!.id! == chat!.tradesmenId) {
+            hiredTradesman = true;
+            print("hiredTradesman");
+            print(hiredTradesman);
+          }
+        } else {
+          print("object");
+        }
+      } catch (e) {
+        hiredTradesman = false;
+        Exception(e);
+      }
+    }
+
+    // pusherService.initPusher();
+    // initPusher();
+    // connectToPusher();
+    getLastMessages("");
+    _initializePusher();
+  }
+
+  Future<void> redoInitWork() async {
+    _prefs = await SharedPreferences.getInstance();
+    clientId = _prefs.getInt('id')!;
+    // get chat object from api
+    chat =
+        await conversationContoller.pleaseGetChatObject(chatId, Get.context!);
+    if (chat == null) {
+      Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));
+      return;
+    }
+    jobId = chat!.jobPostingId!;
+    jobStatus.value = chat!.jobStatus!;
+    requestId = chat!.jobApplicationId!;
+    chatId = chat!.id!;
+    status.value = chat!.applicationStatus!;
+    if (jobStatus.value == "completed") {
+      option = Strings.jobHasBeenDoneText(Get.context!);
+    } else if (jobStatus.value == "in_progress" &&
+        status.value == "in_progress") {
+      option = Strings.markAsCompleteText(Get.context!);
+    } else if (status.value == "rejected") {
+      option = Strings.completed(Get.context!);
+    } else {
+      option = Strings.startContractNowText(Get.context!);
+    }
+    if (status.value == "in_progress" || status.value == "completed") {
+      jobContact =
+          await conversationContoller.pleaseGetJobContact(jobId, status.value);
+      try {
+        if (jobContact != null) {
+          print(jobContact!.tradesman!.id!);
+          print(chat!.tradesmenId);
+          if (jobContact!.tradesman!.id! == chat!.tradesmenId) {
+            hiredTradesman = true;
+            print("hiredTradesman");
+            print(hiredTradesman);
+          }
+        } else {
+          print("object");
+        }
+      } catch (e) {
+        hiredTradesman = false;
+        Exception(e);
+      }
+    }
+
+    // pusherService.initPusher();
+    // initPusher();
+    // connectToPusher();
+    messagesList.clear();
+    getLastMessages("");
   }
 }
 

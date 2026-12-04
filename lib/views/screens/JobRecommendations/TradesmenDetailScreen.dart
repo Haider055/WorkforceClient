@@ -1,10 +1,11 @@
+import 'dart:math';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:photo_view/photo_view.dart';
@@ -740,37 +741,40 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             if (images.isNotEmpty) ...[
               SizedBox(height: 12.h),
               SizedBox(
-                height: 72.h,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.zero,
-                  itemCount: images.length,
-                  separatorBuilder: (_, __) => SizedBox(width: 8.w),
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        openImageGallery(context, images, index);
-                      },
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12.r),
-                        child: SizedBox(
-                          height: 70.h,
-                          width: 78.w,
-                          child: CachedNetworkImage(
-                            imageUrl: images[index] ?? '',
-                            fit: BoxFit.cover,
-                            errorWidget: (context, url, error) =>
-                                SvgPicture.asset(
-                              "lib/assets/images/tradesmenplaceholdericon.svg",
+                height: 100.h,
+                child: _HorizontalScrollArrow(
+                  builder: (scrollController) => ListView.separated(
+                    controller: scrollController,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.zero,
+                    itemCount: images.length,
+                    separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          openImageGallery(context, images, index);
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12.r),
+                          child: SizedBox(
+                            height: 95.h,
+                            width: 82.w,
+                            child: CachedNetworkImage(
+                              imageUrl: images[index] ?? '',
                               fit: BoxFit.cover,
-                              height: 70.h,
-                              width: 78.w,
+                              errorWidget: (context, url, error) =>
+                                  SvgPicture.asset(
+                                "lib/assets/images/tradesmenplaceholdericon.svg",
+                                fit: BoxFit.fill,
+                                height: 95.h,
+                                width: 82.w,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
             ],
@@ -1095,6 +1099,97 @@ class _ImageGalleryScreen extends StatelessWidget {
           child: CircularProgressIndicator(color: Colors.white),
         ),
       ),
+    );
+  }
+}
+
+/// Wraps a horizontal list and shows an arrow on its right edge while there
+/// is more to see; tapping it scrolls the list to the right.
+class _HorizontalScrollArrow extends StatefulWidget {
+  const _HorizontalScrollArrow({required this.builder});
+
+  final Widget Function(ScrollController scrollController) builder;
+
+  @override
+  State<_HorizontalScrollArrow> createState() => _HorizontalScrollArrowState();
+}
+
+class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
+  final ScrollController _scrollController = ScrollController();
+  bool _canScrollRight = false;
+
+  void _updateArrow(ScrollMetrics metrics) {
+    final canScrollRight = metrics.pixels < metrics.maxScrollExtent - 1;
+    if (canScrollRight != _canScrollRight) {
+      setState(() => _canScrollRight = canScrollRight);
+    }
+  }
+
+  void _scrollRight() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final target = min(position.pixels + position.viewportDimension * 0.7,
+        position.maxScrollExtent);
+    _scrollController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (notification) {
+            _updateArrow(notification.metrics);
+            return false;
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              _updateArrow(notification.metrics);
+              return false;
+            },
+            child: widget.builder(_scrollController),
+          ),
+        ),
+        if (_canScrollRight)
+          Positioned(
+            right: 4.w,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: GestureDetector(
+                onTap: _scrollRight,
+                child: Container(
+                  padding: EdgeInsets.all(4.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.chevron_right,
+                    color: Color(MyColors.themeRedColor),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

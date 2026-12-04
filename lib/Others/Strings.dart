@@ -18,8 +18,14 @@ class Strings {
       AppLocalizations.of(context)!.cameraText;
   static String submitText(BuildContext context) =>
       AppLocalizations.of(context)!.submitText;
+  static String generateStrongPasswordText(BuildContext context) =>
+      AppLocalizations.of(context)!.generateStrongPasswordText;
+
   static String yesText(BuildContext context) =>
       AppLocalizations.of(context)!.yesText;
+  static String leftText(BuildContext context) =>
+      AppLocalizations.of(context)!.leftText;
+
   static String noText(BuildContext context) =>
       AppLocalizations.of(context)!.noText;
   static String legalText(BuildContext context) =>
@@ -411,6 +417,8 @@ class Strings {
       AppLocalizations.of(context)!.pleaseExplaininyourownWordsText;
   static String areYouSureToCompleteThisContractText(BuildContext context) =>
       AppLocalizations.of(context)!.areYouSureToCompleteThisContractText;
+  static String areYouSureToStartThisContractText(BuildContext context) =>
+      AppLocalizations.of(context)!.areYouSureToStartThisContractText;
   static String dragtomovePinText(BuildContext context) =>
       AppLocalizations.of(context)!.dragtomovePinText;
   static String updatesOnJobsText(BuildContext context) =>
@@ -902,6 +910,12 @@ class Strings {
       AppLocalizations.of(context)!.newUpdateAvailableDescriptionText;
   static String laterText(BuildContext context) =>
       AppLocalizations.of(context)!.laterText;
+  static String tooManyAttemptsText(BuildContext context) =>
+      AppLocalizations.of(context)!.tooManyAttemptsText;
+  static String tooManyAttemptsDescriptionText(BuildContext context) =>
+      AppLocalizations.of(context)!.tooManyAttemptsDescriptionText;
+  static String youCanTryAgainNowText(BuildContext context) =>
+      AppLocalizations.of(context)!.youCanTryAgainNowText;
   static String tradesmanAcceptedYourRequestText(BuildContext context) =>
       AppLocalizations.of(context)!.tradesmanAcceptedYourRequestText;
   static String youSentRequesttothisTradesmanText(BuildContext context) =>

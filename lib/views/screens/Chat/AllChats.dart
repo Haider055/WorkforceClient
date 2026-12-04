@@ -414,7 +414,7 @@ class _AllChatsState extends State<AllChats> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 1.5),
                                   decoration: BoxDecoration(
-                                    color: Color(MyColors.themeRedColor)
+                                    color: const Color(MyColors.themeRedColor)
                                         .withValues(alpha: 0.06),
                                     border: Border.all(
                                       color: Colors.white70,

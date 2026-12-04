@@ -23,6 +23,7 @@
   "cancelText": "Abbrechen",
   "cancelledText": "ABGESAGT",
   "loginText": "Anmelden",
+  "leftText": "übrig",
   "logoutText": "Abmelden",
   "registerText": "Registrieren",
   "agreeText": "zustimmen",
@@ -83,6 +84,7 @@
   "yesterdayText": "Gestern",
   "postedAtText": "Veröffentlicht am",
   "passwodisWrongText": "Passwort ist falsch",
+  "generateStrongPasswordText": "Generiere sicheres Passwort",
   "noActiveJobsText": "Noch keine aktiven Stellen",
   "noMaybeLaterText": "Nein, vielleicht später",
   "noInProcessJobsText": "Noch kein laufender Auftrag",
@@ -210,7 +212,7 @@
   "viewOnMapText": "Auf der Karte anzeigen",
   "cannotBeEmptyText": "Darf nicht leer sein",
   "recommendationScreenHeadingText": "Entdecken Sie die besten handwerker in ihrer nähe!",
-  "recommendationScreenDescText": "Senden Sie Ihre Anfrage an 10 Handwerker – die Interessierten werden sich direkt bei Ihnen melden.",
+  "recommendationScreenDescText": "Senden Sie Anfragen an mehrere Handwerker; Interessenten werden sich direkt bei Ihnen melden.",
   "interestedTradesmanText": "Interessierter Handwerker",
   "nointerestedTradesmanText": "Kein interessierter Handwerker",
   "interestedText": "Interessiert",
@@ -295,6 +297,7 @@
   "jobHasBeenDoneText": "Die Arbeit wurde erledigt",
   "jobText": "Arbeit",
   "areYouSureToCompleteThisContractText": "Sind Sie sicher, dass Sie diesen Vertrag abschließen werden?",
+  "areYouSureToStartThisContractText": "Sind Sie sicher, dass Sie diesen Vertrag starten möchten?",
   "jobhasbeenCompletedText": "Auftrag abgeschlossen!",
   "yourJobstartedActiveNowActiveText": "Ihr auftrag wurde gestartet und ist jetzt aktiv",
   "chatIsClosedText": "Chat ist geschlossen",
@@ -428,5 +431,8 @@
   "newUpdateAvailableText": "Neues Update verfügbar",
   "newUpdateAvailableDescriptionText": "Eine neue Version der App ist verfügbar. Aktualisieren Sie jetzt, um die neuesten Funktionen und Verbesserungen zu erhalten.",
   "laterText": "Später",
-  "tradesmanAcceptedYourRequestText": "Dieser Handwerker hat Ihre Anfrage angenommen"
+  "tradesmanAcceptedYourRequestText": "Dieser Handwerker hat Ihre Anfrage angenommen",
+  "tooManyAttemptsText": "Zu viele Versuche",
+  "tooManyAttemptsDescriptionText": "Sie haben zu viele Versuche unternommen. Bitte warten Sie, bevor Sie es erneut versuchen.",
+  "youCanTryAgainNowText": "Sie können es jetzt erneut versuchen."
 }

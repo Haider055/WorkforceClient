@@ -8,6 +8,7 @@ import 'package:workforceclientapp/Controllers/AllChatsContoller.dart';
 import 'package:workforceclientapp/Models/Chat.dart';
 import 'package:workforceclientapp/Models/ChatObj.dart';
 import 'package:workforceclientapp/Models/ChatsList.dart';
+import 'package:workforceclientapp/Models/JobContact.dart';
 import 'package:workforceclientapp/Models/Message.dart';
 import 'package:workforceclientapp/Models/Pagination.dart';
 import 'package:workforceclientapp/Models/Pagination2.dart';
@@ -59,6 +60,11 @@ class ConversationContoller extends GetxController {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
         return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return null;
       } else {
         // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
         return chatsList;
@@ -70,6 +76,33 @@ class ConversationContoller extends GetxController {
     } catch (e) {
       Commons.hideProgressDialog();
       throw Exception(e);
+    }
+  }
+
+  Future<JobContact?> pleaseGetJobContact(int jobId, String jobStatus) async {
+    try {
+      final response = await http
+          .get(
+            Uri.parse('${Constants.baseUrl}/jobs/$jobId/contacts'),
+            headers: await Commons.manageRequestHeader(),
+          )
+          .timeout(const Duration(seconds: 5));
+
+      Map<String, dynamic> jsonData = json.decode(response.body);
+
+      if (response.statusCode == 200 && jsonData['success'] == true) {
+        List<dynamic> dataList = jsonData['data'] ?? [];
+        List<JobContact> contacts =
+            dataList.map((e) => JobContact.fromJson(e)).toList();
+        if (contacts.isEmpty) return null;
+        // Prefer the contact whose status matches the job's current status.
+        return contacts.firstWhereOrNull((c) => c.status == jobStatus) ??
+            contacts.first;
+      }
+      return null;
+    } catch (e) {
+      e.printError();
+      return null;
     }
   }
 
@@ -104,6 +137,11 @@ class ConversationContoller extends GetxController {
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
+        return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return null;
       } else if (response.statusCode == 400) {
         Fluttertoast.showToast(msg: Strings.blockedbyUser(context));
@@ -157,6 +195,11 @@ class ConversationContoller extends GetxController {
       } else if (response.statusCode == 403) {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         String msg = jsonData['message'] ?? Strings.somethingWentWrong(context);
@@ -225,6 +268,11 @@ class ConversationContoller extends GetxController {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
         return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return null;
       } else {
         // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
         return chatObj;
@@ -276,6 +324,11 @@ class ConversationContoller extends GetxController {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
         return null;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return null;
       } else {
         // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
         return chat;
@@ -313,6 +366,11 @@ class ConversationContoller extends GetxController {
         Fluttertoast.showToast(msg: Strings.accountBlockedMessage(context));
         Commons.logoutUser(true);
         return;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return;
       } else {
         return;
       }
@@ -349,6 +407,11 @@ class ConversationContoller extends GetxController {
         Fluttertoast.showToast(
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         String msg = jsonData['message'] ?? Strings.somethingWentWrong(context);

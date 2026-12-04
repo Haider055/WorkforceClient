@@ -98,6 +98,11 @@ class ForgotPasswordContoller extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         String msg = jsonData['message'];
         final errors = jsonData['errors'];
@@ -159,7 +164,7 @@ class ForgotPasswordContoller extends GetxController {
                   maxLines: 6,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Color(MyColors.blackColor).withOpacity(0.7),
+                    color: const Color(MyColors.blackColor).withOpacity(0.7),
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins',

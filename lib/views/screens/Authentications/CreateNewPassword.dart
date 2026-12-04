@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -116,6 +118,10 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
                               prefixIcon: const Icon(Icons.lock_outline),
                               needPasswordSuffixIcon: true,
                               onChanged: (value) {
+                                if (value.isEmpty) {
+                                  controller.showPasswordRules.value = false;
+                                  return;
+                                }
                                 controller.passErrorText.value = "";
                                 controller.showPasswordRules.value = true;
 
@@ -138,10 +144,33 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Padding(
+                                        padding: EdgeInsets.only(top: 0.0.h),
+                                        child: TextButton.icon(
+                                          onPressed: _applyGeneratedPassword,
+                                          icon: const Icon(
+                                            Icons.auto_fix_high,
+                                            size: 18,
+                                            color:
+                                                Color(MyColors.themeRedColor),
+                                          ),
+                                          label: Text(
+                                            Strings.generateStrongPasswordText(
+                                                Get.context!),
+                                            style: TextStyle(
+                                              fontFamily: 'Poppins',
+                                              fontSize: 13.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: const Color(
+                                                  MyColors.themeRedColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Padding(
                                         padding: EdgeInsets.only(
                                             left: 8.0.w,
                                             right: 20.0.w,
-                                            top: 12.0.h,
+                                            top: 6.0.h,
                                             bottom: 8.0.h),
                                         child: LinearProgressIndicator(
                                           value:
@@ -216,6 +245,40 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
         ),
       ),
     );
+  }
+
+  /// 8 characters with at least one uppercase, lowercase, number and
+  /// special character (from the set the password rules accept).
+  String _generatePassword() {
+    const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lower = 'abcdefghijkmnopqrstuvwxyz';
+    const digits = '23456789';
+    const special = '!@#\$&*~';
+    const all = upper + lower + digits + special;
+    final random = Random.secure();
+    String pick(String chars) => chars[random.nextInt(chars.length)];
+
+    final chars = <String>[
+      pick(upper),
+      pick(lower),
+      pick(digits),
+      pick(special),
+    ];
+    while (chars.length < 8) {
+      chars.add(pick(all));
+    }
+    chars.shuffle(random);
+    return chars.join();
+  }
+
+  void _applyGeneratedPassword() {
+    final password = _generatePassword();
+    controller.passwordTextField.value.text = password;
+    controller.confirmPasswordTextField.value.text = password;
+    controller.passwordInput.value = password;
+    controller.passErrorText.value = "";
+    controller.confirmPassErrorText.value = "";
+    controller.checkPasswordStrength(password);
   }
 
   Future<void> _onUpdate(BuildContext context) async {

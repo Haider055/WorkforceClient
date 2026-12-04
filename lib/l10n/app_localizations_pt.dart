@@ -63,6 +63,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loginText => 'Iniciar sessão';
 
   @override
+  String get leftText => 'Restam';
+
+  @override
   String get logoutText => 'Terminar sessão';
 
   @override
@@ -258,6 +261,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get passwodisWrongText => 'A palavra-passe está errada';
+
+  @override
+  String get generateStrongPasswordText => 'Gerar palavra-passe forte';
 
   @override
   String get noActiveJobsText => 'Ainda não existem tarefas ativas';
@@ -664,7 +670,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get recommendationScreenDescText =>
-      'Envie a sua solicitação a 10 profissionais e os interessados entrarão em contacto consigo diretamente.';
+      'Envie pedidos a mais profissionais e os interessados ​​entrarão diretamente em contacto consigo.';
 
   @override
   String get interestedTradesmanText => 'Profissional interessado';
@@ -966,6 +972,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get areYouSureToCompleteThisContractText =>
       'Tem a certeza de que pretende concluir este contrato?';
+
+  @override
+  String get areYouSureToStartThisContractText =>
+      'Tem a certeza de que pretende iniciar este contrato?';
 
   @override
   String get jobhasbeenCompletedText => 'O trabalho foi concluído!';
@@ -1404,4 +1414,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get tradesmanAcceptedYourRequestText =>
       'Este profissional aceitou o seu pedido';
+
+  @override
+  String get tooManyAttemptsText => 'Muitas tentativas';
+
+  @override
+  String get tooManyAttemptsDescriptionText =>
+      'Você fez muitas tentativas. Aguarde antes de tentar novamente.';
+
+  @override
+  String get youCanTryAgainNowText => 'Agora você pode tentar novamente.';
 }

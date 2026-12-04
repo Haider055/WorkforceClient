@@ -89,6 +89,11 @@ class SignUpContoller extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         Map<String, dynamic> jsonDataError = jsonData['errors'];
         if (jsonDataError.keys.contains('email')) {

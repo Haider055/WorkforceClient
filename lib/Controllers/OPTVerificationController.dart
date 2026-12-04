@@ -162,6 +162,11 @@ class OTPVerificationController extends GetxController
       Map<String, dynamic> jsonData = json.decode(response.body);
 
       if (response.statusCode == 200) {
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         // Fluttertoast.showToast(msg: Strings.somethingWentWrong(context))
         return "failed";
@@ -216,6 +221,11 @@ class OTPVerificationController extends GetxController
           msg: Strings.accountBlockedMessage(Get.context!),
         );
         Commons.logoutUser(true);
+        return false;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
         return false;
       } else {
         if (_showResendWaitIfNeeded(jsonData)) return false;
@@ -409,6 +419,11 @@ class OTPVerificationController extends GetxController
         );
         Commons.logoutUser(true);
         return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         // If the server did not return a 200 CREATED response,
         // then throw an exception.
@@ -489,6 +504,11 @@ class OTPVerificationController extends GetxController
           // Fluttertoast.showToast(msg: Strings.somethingWentWrongText);
           return Strings.somethingWentWrong(Get.context!);
         }
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         // If the server did not return a 200 CREATED response,
         // then throw an exception.
@@ -576,6 +596,11 @@ class OTPVerificationController extends GetxController
         await _prefs.setString('device_id', deviceId.toString());
 
         return "";
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         Fluttertoast.showToast(
           msg: Strings.notificationSetupError(Get.context!),

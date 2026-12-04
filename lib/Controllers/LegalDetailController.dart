@@ -53,6 +53,10 @@ class LegalDetailController extends GetxController {
         // bodyBytes + utf8 keeps German umlauts correct.
         content.value = utf8.decode(response.bodyBytes);
         hasError.value = content.value.trim().isEmpty;
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
       } else {
         hasError.value = true;
         //Fluttertoast.showToast(msg: Strings.somethingWentWrong(Get.context!));

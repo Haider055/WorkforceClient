@@ -18,6 +18,7 @@
   "cancelText": "İptal",
   "cancelledText": "İPTAL EDİLDİ",
   "loginText": "Giriş Yap",
+  "leftText": "Kaldı",
   "logoutText": "Çıkış Yap",
   "registerText": "Kayıt Ol",
   "agreeText": "kabul etmek",
@@ -83,6 +84,7 @@
   "yesterdayText": "Dün",
   "postedAtText": "Yayınlanma:",
   "passwodisWrongText": "Şifre yanlış",
+  "generateStrongPasswordText": "Güçlü parola oluştur",
   "noActiveJobsText": "Henüz aktif iş yok",
   "noMaybeLaterText": "Hayır, Belki Sonra",
   "noInProcessJobsText": "Henüz işlemde olan bir iş yok",
@@ -210,7 +212,7 @@
   "viewOnMapText": "Haritada Görüntüle",
   "cannotBeEmptyText": "Boş bırakılamaz",
   "recommendationScreenHeadingText": "Yakınınızdaki en iyi ustaları keşfedin!",
-  "recommendationScreenDescText": "Talebinizi 10 ustaya gönderin, ilgilenenler sizinle doğrudan iletişime geçecektir.",
+  "recommendationScreenDescText": "Taleplerinizi daha fazla ustaya iletin; ilgilenenler doğrudan sizinle iletişime geçecektir.",
   "interestedTradesmanText": "İlgilenen Usta",
   "nointerestedTradesmanText": "İlgilenen Usta Yok",
   "interestedText": "İlgileniyor",
@@ -296,6 +298,7 @@
   "jobHasBeenDoneText": "İş tamamlandı",
   "jobText": "İş",
   "areYouSureToCompleteThisContractText": "Bu sözleşmeyi tamamlamak istediğinizden emin misiniz?",
+  "areYouSureToStartThisContractText": "Bu sözleşmeyi başlatmak istediğinizden emin misiniz?",
   "jobhasbeenCompletedText": "İş tamamlandı!",
   "yourJobstartedActiveNowActiveText": "İşiniz başladı ve şu anda aktif",
   "chatIsClosedText": "Sohbet kapatıldı",
@@ -429,5 +432,8 @@
   "newUpdateAvailableText": "Yeni güncelleme mevcut",
   "newUpdateAvailableDescriptionText": "Uygulamanın yeni bir sürümü mevcut. En son özellikler ve iyileştirmeler için şimdi güncelleyin.",
   "laterText": "Daha sonra",
-  "tradesmanAcceptedYourRequestText": "Bu usta talebinizi kabul etti"
+  "tradesmanAcceptedYourRequestText": "Bu usta talebinizi kabul etti",
+  "tooManyAttemptsText": "Çok fazla deneme",
+  "tooManyAttemptsDescriptionText": "Çok fazla deneme yaptınız. Lütfen tekrar denemeden önce bekleyin.",
+  "youCanTryAgainNowText": "Şimdi tekrar deneyebilirsiniz."
 }

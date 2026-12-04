@@ -43,6 +43,11 @@ class ContactInformationCotroller extends GetxController {
             msg: Strings.accountBlockedMessage(Get.context!));
         Commons.logoutUser(true);
         return '';
+      } else if (response.statusCode == 429) {
+        Commons.hideProgressDialog();
+        int seconds = Commons.retryAfterSeconds(response.headers);
+        Commons.showTooManyAttemptsDialog(seconds);
+        return '';
       } else {
         String msg = jsonData['message'];
         Fluttertoast.showToast(msg: msg);

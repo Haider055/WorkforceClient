@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -96,15 +98,13 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
                                 needPasswordSuffixIcon: true,
                                 needprefixIcon: true,
                                 onChanged: (value) {
+                                  if (value.isEmpty) {
+                                    controller.showPasswordRules.value = false;
+                                    return;
+                                  }
                                   controller.passErrorText.value = "";
                                   controller.showPasswordRules.value = true;
 
-                                  // This is what makes the rules below
-                                  // repaint. Reading passwordTextField.value
-                                  // in the Obx does NOT work: that Rx only
-                                  // fires when the TextEditingController
-                                  // OBJECT is replaced, never when its text
-                                  // changes.
                                   controller.passwordInput.value = value;
 
                                   _checkPasswordStrength(value);
@@ -122,10 +122,33 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Padding(
+                                        padding: EdgeInsets.only(top: 0.0.h),
+                                        child: TextButton.icon(
+                                          onPressed: _applyGeneratedPassword,
+                                          icon: const Icon(
+                                            Icons.auto_fix_high,
+                                            size: 18,
+                                            color:
+                                                Color(MyColors.themeRedColor),
+                                          ),
+                                          label: Text(
+                                            Strings.generateStrongPasswordText(
+                                                Get.context!),
+                                            style: TextStyle(
+                                              fontFamily: 'Poppins',
+                                              fontSize: 13.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: const Color(
+                                                  MyColors.themeRedColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Padding(
                                         padding: EdgeInsets.only(
                                             left: 8.0.w,
                                             right: 20.0.w,
-                                            top: 12.0.h,
+                                            top: 6.0.h,
                                             bottom: 8.0.h),
                                         child: LinearProgressIndicator(
                                           value:
@@ -247,6 +270,39 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
       // Was only hidden on the happy path — a throw left it stuck on screen.
       Commons.hideProgressDialog();
     }
+  }
+
+  /// 8 characters with at least one uppercase, lowercase, number and
+  /// special character (from the set the password rules accept).
+  String _generatePassword() {
+    const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lower = 'abcdefghijkmnopqrstuvwxyz';
+    const digits = '23456789';
+    const special = '!@#\$&*~';
+    const all = upper + lower + digits + special;
+    final random = Random.secure();
+    String pick(String chars) => chars[random.nextInt(chars.length)];
+
+    final chars = <String>[
+      pick(upper),
+      pick(lower),
+      pick(digits),
+      pick(special),
+    ];
+    while (chars.length < 8) {
+      chars.add(pick(all));
+    }
+    chars.shuffle(random);
+    return chars.join();
+  }
+
+  void _applyGeneratedPassword() {
+    final password = _generatePassword();
+    controller.passwordTextField.value.text = password;
+    controller.confirmPasswordTextField.value.text = password;
+    controller.passwordInput.value = password;
+    controller.passErrorText.value = "";
+    _checkPasswordStrength(password);
   }
 
   Widget _passwordRule(String text, bool isValid) {
