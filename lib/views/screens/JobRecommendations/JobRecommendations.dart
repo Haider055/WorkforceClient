@@ -7,8 +7,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:photo_viewer/photo_viewer.dart';
 import 'package:workforceclientapp/Controllers/JobRecommendationController.dart';
-import 'package:workforceclientapp/Controllers/PostedOrderDetailsController.dart';
-import 'package:workforceclientapp/Controllers/PostedOrdersController.dart';
 import 'package:workforceclientapp/Models/Tradesmen.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';

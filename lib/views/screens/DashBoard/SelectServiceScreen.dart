@@ -709,16 +709,130 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                 ? _buildNoLoginView()
                 : Column(
                     children: [
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: Padding(
-                          padding: EdgeInsets.only(left: 10.0.r),
-                          child: HeadingTextW600(
-                              text: Strings.myJobsText(context),
-                              centerAlign: false,
-                              size: 22,
-                              minSize: 18),
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(left: 10.0.r),
+                            child: HeadingTextW600(
+                                text: Strings.myJobsText(context),
+                                centerAlign: false,
+                                size: 22,
+                                minSize: 18),
+                          ),
+                          PopupMenuButton<int>(
+                            color: const Color(MyColors.cardBlueColor50),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12.r),
+                            ),
+                            onSelected: (value) {
+                              if (value == 0) {
+                                try {
+                                  controller.sort.value = 'recently_updated';
+                                  controller.updateSortPref('recently_updated');
+                                  controller.isLoading.value = true;
+                                  controller.getPostedOrdersList(
+                                      1, controller.status.value);
+                                } catch (e) {
+                                  throw Exception(e);
+                                }
+                              } else if (value == 1) {
+                                try {
+                                  controller.sort.value = 'recently_posted';
+                                  controller.updateSortPref('recently_posted');
+                                  controller.isLoading.value = true;
+                                  controller.getPostedOrdersList(
+                                      1, controller.status.value);
+                                } catch (e) {
+                                  throw Exception(e);
+                                }
+                              } else if (value == 2) {
+                                try {
+                                  controller.sort.value = 'oldest_posted';
+                                  controller.updateSortPref('oldest_posted');
+                                  controller.isLoading.value = true;
+                                  controller.getPostedOrdersList(
+                                      1, controller.status.value);
+                                } catch (e) {
+                                  throw Exception(e);
+                                }
+                              }
+                            },
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 0,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: controller.sort.value ==
+                                              'recently_updated'
+                                          ? Icon(
+                                              Icons.check,
+                                              size: 20,
+                                            )
+                                          : null,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 8.0),
+                                      child: Text(
+                                          Strings.recentlyUpdated(context),
+                                          style: const TextStyle(
+                                              color: Color(
+                                                  MyColors.blackColor80))),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: 1,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: controller.sort.value ==
+                                              'recently_posted'
+                                          ? Icon(Icons.check, size: 20)
+                                          : null,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 8.0),
+                                      child: Text(Strings.newest(context),
+                                          style: const TextStyle(
+                                              color: Color(
+                                                  MyColors.blackColor80))),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: 2,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: controller.sort.value ==
+                                              'oldest_posted'
+                                          ? Icon(Icons.check, size: 20)
+                                          : null,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 8.0),
+                                      child: Text(Strings.oldest(context),
+                                          style: const TextStyle(
+                                              color: Color(
+                                                  MyColors.blackColor80))),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                            icon: const Icon(Icons.more_vert),
+                          ),
+                        ],
                       ),
                       _buildFilterOptionsView(),
                       controller.isLoading.value == false
@@ -1934,7 +2048,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                       child: SizedBox(
                         height: 90.h,
                         width: 90.w,
-                        child: imageUrl != null && imageUrl.isNotEmpty
+                        child: imageUrl.isNotEmpty
                             ? ClipOval(
                                 child: CachedNetworkImage(
                                 imageUrl: imageUrl,
@@ -1960,7 +2074,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                                       userName.isNotEmpty
                                           ? userName[0].toUpperCase()
                                           : '?',
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 50 * 0.9,
                                         fontWeight: FontWeight.w600,

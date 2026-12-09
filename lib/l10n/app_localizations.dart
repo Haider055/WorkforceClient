@@ -1860,6 +1860,24 @@ abstract class AppLocalizations {
   /// **'Note'**
   String get noteText;
 
+  /// No description provided for @recentlyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently updated'**
+  String get recentlyUpdated;
+
+  /// No description provided for @newest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get newest;
+
+  /// No description provided for @oldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get oldest;
+
   /// No description provided for @startContractNowText.
   ///
   /// In en, this message translates to:

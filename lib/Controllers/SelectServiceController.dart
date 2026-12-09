@@ -692,11 +692,10 @@ class SelectServiceController extends GetxController
       final token = await Commons.getUserToken();
       final options = SimpleFlutterReverbOptions(
         scheme: "wss",
-        host: "staging.auftragnow.de", //auftragnow.com
+        host: "auftragnow.com",
         port: "443",
-        appKey: "4ff6d12d375da4d98e3b", //Constants.pusherAPIkey,
-        authUrl:
-            "https://staging.auftragnow.de/api/broadcasting/auth", //"${Constants.baseUrl}/broadcasting/auth",
+        appKey: Constants.pusherAPIkey,
+        authUrl: "${Constants.baseUrl}/broadcasting/auth",
         authToken: token,
         privatePrefix: "private-",
         usePrefix: true,

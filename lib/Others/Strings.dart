@@ -25,6 +25,12 @@ class Strings {
       AppLocalizations.of(context)!.yesText;
   static String leftText(BuildContext context) =>
       AppLocalizations.of(context)!.leftText;
+  static String recentlyUpdated(BuildContext context) =>
+      AppLocalizations.of(context)!.recentlyUpdated;
+  static String newest(BuildContext context) =>
+      AppLocalizations.of(context)!.newest;
+  static String oldest(BuildContext context) =>
+      AppLocalizations.of(context)!.oldest;
 
   static String noText(BuildContext context) =>
       AppLocalizations.of(context)!.noText;

@@ -958,6 +958,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noteText => 'Nota';
 
   @override
+  String get recentlyUpdated => 'Atualizado recentemente';
+
+  @override
+  String get newest => 'Mais recentes';
+
+  @override
+  String get oldest => 'Mais antigo';
+
+  @override
   String get startContractNowText => 'Iniciar contrato agora';
 
   @override

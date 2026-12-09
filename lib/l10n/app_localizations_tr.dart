@@ -942,6 +942,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noteText => 'Not';
 
   @override
+  String get recentlyUpdated => 'Yakın zamanda güncellendi';
+
+  @override
+  String get newest => 'En yeni';
+
+  @override
+  String get oldest => 'En eski';
+
+  @override
   String get startContractNowText => 'Sözleşmeyi Şimdi Başlat';
 
   @override

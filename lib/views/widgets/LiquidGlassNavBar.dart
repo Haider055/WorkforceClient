@@ -491,8 +491,8 @@ class _NavTuning {
   static const double barBottomPadding =
       1; // gap below the bar (above home indicator)
   static const double barBlur = 50; // glass blur strength
-  static const double barOpacityLight = 0.38; // glass tint, light mode
-  static const double barOpacityDark = 0.38; // glass tint, dark mode
+  static const double barOpacityLight = 1.0; // glass tint, light mode
+  static const double barOpacityDark = 1.0; // glass tint, dark mode
   static const double barHoldScaleX =
       1.03; // bar width zoom while holding (1.0 = none)
   static const double barHoldScaleY =

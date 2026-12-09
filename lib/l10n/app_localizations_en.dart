@@ -948,6 +948,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteText => 'Note';
 
   @override
+  String get recentlyUpdated => 'Recently updated';
+
+  @override
+  String get newest => 'Newest';
+
+  @override
+  String get oldest => 'Oldest';
+
+  @override
   String get startContractNowText => 'Start Contract Now';
 
   @override

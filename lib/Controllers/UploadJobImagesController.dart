@@ -35,26 +35,18 @@ class UploadJobImagesController extends GetxController {
     });
 
     _restoreImages();
-
-    // Registered after the restore so putting saved photos back does not
-    // count as a change. Fires on every add and remove after that, and when
-    // the consent box is ticked or unticked.
-    _imagesWorker = everAll([selectedImages, isChecked], (_) => _saveDraft());
   }
-
-  Worker? _imagesWorker;
 
   @override
   void onClose() {
-    _imagesWorker?.dispose();
     super.onClose();
   }
 
   /// Saves the draft with only the photos the user agreed to share — the
   /// same rule as stashImages — without touching Constants.selectedImages.
-  void _saveDraft() {
+  void saveDraft() {
     final sharing = selectedValue?.value == yesValue;
-    final keep = (sharing && selectedImages.isNotEmpty && isChecked.value)
+    final keep = (sharing && selectedImages.isNotEmpty)
         ? List<File>.from(selectedImages)
         : <File>[];
     JobDraftService.save(
@@ -75,7 +67,7 @@ class UploadJobImagesController extends GetxController {
     // the radio said No, so the whole picker section stayed hidden while
     // the images were still in the list.
     selectedValue?.value = yesValue;
-    isChecked.value = true; // they already consented to get this far
+    // isChecked.value = true; // they already consented to get this far
   }
 
   /// Mirrors the current picks into Constants so they survive leaving this
@@ -87,7 +79,7 @@ class UploadJobImagesController extends GetxController {
     // Snapshot BEFORE clearing. Constants.selectedImages used to be assigned
     // the controller's own list, so a clear() on one emptied the other and
     // took the photos with it.
-    final keep = (sharing && selectedImages.isNotEmpty && isChecked.value)
+    final keep = (sharing && selectedImages.isNotEmpty)
         ? List<File>.from(selectedImages)
         : <File>[];
 
@@ -172,5 +164,7 @@ class UploadJobImagesController extends GetxController {
 
     selectedImages.addAll(validFiles.take(availableSlots));
     Constants.selectedImages = selectedImages;
+    stashImages();
+    saveDraft();
   }
 }

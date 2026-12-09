@@ -953,7 +953,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                       AutoSizeText(
                         controller.jobContact.value == null
                             ? ""
-                            : "${formatDates(controller.postedJobDetail.startedAt)}",
+                            : formatDates(controller.postedJobDetail.startedAt),
                         maxFontSize: 13,
                         minFontSize: 9,
                         maxLines: 1,
@@ -970,7 +970,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                       AutoSizeText(
                         controller.jobContact.value == null
                             ? ""
-                            : "${formatDates(controller.postedJobDetail.completedAt)}",
+                            : formatDates(
+                                controller.postedJobDetail.completedAt),
                         maxFontSize: 13,
                         minFontSize: 9,
                         maxLines: 1,

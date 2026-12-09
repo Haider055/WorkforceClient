@@ -964,6 +964,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noteText => 'Notiz';
 
   @override
+  String get recentlyUpdated => 'Kürzlich aktualisiert';
+
+  @override
+  String get newest => 'Neueste';
+
+  @override
+  String get oldest => 'Älteste';
+
+  @override
   String get startContractNowText => 'Vertrag jetzt starten';
 
   @override

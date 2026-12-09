@@ -139,7 +139,6 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.detached ||
         state == AppLifecycleState.paused) {
-      Constants.inConversationScreen.value = false;
       await conversationContoller.pleaseMarkAllasRead(context, chatId);
     } else if (state == AppLifecycleState.resumed) {
       Constants.inConversationScreen.value = true;
@@ -503,6 +502,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       if (chatId != -1) {
         setState(() {
           if (option == Strings.startContractNowText(Get.context!)) {
+            hiredTradesman = true;
             option = Strings.markAsCompleteText(Get.context!);
             Fluttertoast.showToast(
                 msg: Strings.yourJobstartedActiveNowActiveText(context));
@@ -1325,7 +1325,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                               if (option ==
                                                   Strings.startContractNowText(
                                                       Get.context!)) {
-                                                updateJobStatus("in_progress");
+                                                _confirmAndStartContract();
                                               } else if (option ==
                                                   Strings.markAsCompleteText(
                                                       Get.context!)) {
@@ -1340,6 +1340,86 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                     ),
                   )
           ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmAndStartContract() async {
+    final bool? confirmed = await showDialog<bool>(
+      context: Get.context!,
+      barrierDismissible: true,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.white,
+        insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: EdgeInsets.all(14.r),
+                decoration: const BoxDecoration(
+                  color: Color(MyColors.cardColorGreen200),
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(
+                  "lib/assets/icons/completedTickIcon.svg",
+                  height: 26.h,
+                  width: 26.w,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                "${Strings.startContractNowText(dialogContext)}?",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Poppins',
+                  color: const Color(MyColors.blackColor),
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                Strings.areYouSureToStartThisContractText(dialogContext),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontFamily: 'Poppins',
+                  color: const Color(MyColors.darkGrayColor),
+                  height: 1.4,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: FullWidthOutlineButton(
+                      text: Strings.noText(dialogContext),
+                      fontsize: 16,
+                      color: MyColors.colorNeutral700,
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: FullWidthButtonPrimary(
+                      text: Strings.yesText(dialogContext),
+                      fontsize: 16,
+                      color: MyColors.themeRedColor,
+                      onPressed: () {
+                        Get.back();
+                        updateJobStatus("in_progress");
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

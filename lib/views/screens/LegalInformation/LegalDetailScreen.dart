@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:workforceclientapp/Controllers/LegalDetailController.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
@@ -17,8 +18,10 @@ class LegalDetailScreen extends GetView<LegalDetailController> {
     if (href == null || href.isEmpty) return;
     Uri uri = Uri.parse(href);
     // Plain emails get auto-linked without a scheme.
-    if (!uri.hasScheme && href.contains('@')) {
+    if (href.contains('@')) {
       uri = Uri(scheme: 'mailto', path: href);
+    } else {
+      uri = Uri.parse("${Constants.baseUrl}$href");
     }
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }

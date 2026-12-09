@@ -19,6 +19,7 @@ class PostedOrdersController extends GetxController {
   PostedOrders? postedOrders;
   RxInt totalpostedOrders = 0.obs;
   RxString status = "".obs;
+  RxString sort = "".obs;
   RxBool isLoadingMore = false.obs;
   late SharedPreferences _prefs;
 
@@ -81,7 +82,12 @@ class PostedOrdersController extends GetxController {
     postedOrdersList.value = <PostedJobDetail>[];
     postedOrdersList.clear();
     selectedTabName.value = "all";
+    status.value = '';
     checkIsLoggedIn();
+  }
+
+  void updateSortPref(String val) async {
+    await _prefs.setString("myJobsSorting", val);
   }
 
   void checkIsLoggedIn() async {
@@ -89,6 +95,7 @@ class PostedOrdersController extends GetxController {
     // print(widget.isLoggedin);
     _prefs = await SharedPreferences.getInstance();
     isLoggedin.value = _prefs.getString("isLogin") ?? "loggedOut";
+    sort.value = _prefs.getString("myJobsSorting") ?? "recently_posted";
 
     if (isLoggedin.value == "loggedOut") {
       isLoading.value = false;
@@ -107,9 +114,10 @@ class PostedOrdersController extends GetxController {
 
     try {
       if (status.isEmpty) {
-        url = "${Constants.baseUrl}/jobs/my-jobs?page=$page";
+        url = "${Constants.baseUrl}/jobs/my-jobs?page=$page&sort=${sort.value}";
       } else {
-        url = "${Constants.baseUrl}/jobs/my-jobs?page=$page&status=$status";
+        url =
+            "${Constants.baseUrl}/jobs/my-jobs?page=$page&status=$status&sort=${sort.value}";
       }
       final response = await http
           .get(
