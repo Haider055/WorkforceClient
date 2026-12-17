@@ -31,6 +31,7 @@ import 'package:workforceclientapp/Controllers/SignupContoller.dart';
 import 'package:workforceclientapp/Controllers/SplashController.dart';
 import 'package:workforceclientapp/Controllers/SupportCentreController.dart';
 import 'package:workforceclientapp/Controllers/TermsandConditionController.dart';
+import 'package:workforceclientapp/Controllers/ThemeController.dart';
 import 'package:workforceclientapp/Controllers/TradesmenDetailController.dart';
 import 'package:workforceclientapp/Controllers/UploadJobImagesController.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDescriptionScreen.dart';
@@ -292,5 +293,12 @@ class BlockedPeopleScreenBindings implements Bindings {
   @override
   void dependencies() {
     Get.put<BlockPeopleController>(BlockPeopleController());
+  }
+}
+
+class ThemeBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.put<ThemeController>(ThemeController());
   }
 }

@@ -8,6 +8,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class EndTheOrderScreen extends GetView<EndtheOrderController> {
   const EndTheOrderScreen({super.key});
@@ -18,15 +19,16 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
       top: false,
       bottom: true,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width..w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -105,14 +107,14 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
                           color: controller.selectedReason.value ==
                                   controller.reasons[index]
                               ? Colors.red.shade50
-                              : const Color(MyColors.whiteColor),
+                              : Get.context!.appColors.whiteColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8.0.r),
                             side: BorderSide(
                               color: controller.selectedReason.value ==
                                       controller.reasons[index]
                                   ? const Color(MyColors.themeRedColor)
-                                  : const Color(MyColors.darkGrayColor),
+                                  : Get.context!.appColors.darkGrayColor,
                             ),
                           ),
                           child: RadioListTile(
@@ -186,10 +188,10 @@ class EndTheOrderScreen extends GetView<EndtheOrderController> {
             hintText: Strings.otherReasonHint(context),
             hintStyle: TextStyle(
                 fontSize: 14.sp,
-                color: const Color(MyColors.darkGrayColor),
+                color: Get.context!.appColors.darkGrayColor,
                 fontWeight: FontWeight.w400),
             filled: true,
-            fillColor: const Color(MyColors.whiteColor),
+            fillColor: Get.context!.appColors.whiteColor,
             // Null rather than '' so Flutter doesn't show an error state.
             errorText: controller.otherReasonError.value.isEmpty
                 ? null

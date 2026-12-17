@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:workforceclientapp/Models/Services.dart';
 
 class Constants {
-  static const String baseUrl = "https://auftragnow.de/api";
+  static const String baseUrl =
+      "https://staging.auftragnow.de/api"; //"https://auftragnow.de/api";
   static const String googleMapsAPIkey =
       "AIzaSyBZz4unF-wEdjkLUM6jOI8TSKu8E-CisnM";
   static const String pusherAPIkey = "key-x8y7z6w5v4u3t2s1r0q9p8n7m6l5k4j3";

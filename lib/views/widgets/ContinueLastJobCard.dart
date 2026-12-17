@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobDraft.dart';
 
@@ -47,7 +48,7 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                           width: 34.w,
                           height: 34.h,
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Get.context!.appColors.whiteColor,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
@@ -131,8 +132,8 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                                 maxFontSize: 14,
                                 textAlign: TextAlign.center,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.black,
+                                style: TextStyle(
+                                  color: Get.context!.appColors.blackColor,
                                   fontSize: 14,
                                   fontFamily: 'Poppins',
                                   fontWeight: FontWeight.w500,
@@ -165,8 +166,8 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                                   maxFontSize: 14,
                                   textAlign: TextAlign.center,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      color: Colors.white,
+                                  style: TextStyle(
+                                      color: Get.context!.appColors.whiteColor,
                                       fontSize: 14,
                                       fontFamily: 'Poppins',
                                       fontWeight: FontWeight.w500),
@@ -194,7 +195,7 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                     child: Icon(
                       Icons.close,
                       size: 18.sp,
-                      color: const Color(MyColors.midGrayColor),
+                      color: Get.context!.appColors.midGrayColor,
                     ),
                   ),
                 ),

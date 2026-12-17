@@ -13,6 +13,7 @@ import 'package:workforceclientapp/views/widgets/CommonTextFieldWhite.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
   const UpdatePasswordScreen({super.key});
@@ -28,10 +29,11 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -60,7 +62,7 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
             ),
           ),
         ),
-        backgroundColor: const Color(MyColors.whiteColor),
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: GestureDetector(
           onTap: () {
             FocusManager.instance.primaryFocus?.unfocus();
@@ -72,7 +74,7 @@ class UpdatePasswordScreen extends GetView<CreateNewPasswordController> {
                   padding: EdgeInsets.all(12.0.r),
                   child: Card(
                     elevation: 0,
-                    color: const Color(MyColors.cardGrayColor100),
+                    color: Get.context!.appColors.cardGrayColor100,
                     child: Column(
                       children: [
                         Padding(

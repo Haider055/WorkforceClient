@@ -23,6 +23,10 @@ class Strings {
 
   static String yesText(BuildContext context) =>
       AppLocalizations.of(context)!.yesText;
+  static String lightText(BuildContext context) =>
+      AppLocalizations.of(context)!.lightText;
+  static String darkText(BuildContext context) =>
+      AppLocalizations.of(context)!.darkText;
   static String leftText(BuildContext context) =>
       AppLocalizations.of(context)!.leftText;
   static String recentlyUpdated(BuildContext context) =>
@@ -92,6 +96,10 @@ class Strings {
       AppLocalizations.of(context)!.letsStartText;
   static String selectLanguageText(BuildContext context) =>
       AppLocalizations.of(context)!.select_languageText;
+  static String selectThemeText(BuildContext context) =>
+      AppLocalizations.of(context)!.selectThemeText;
+  static String themeText(BuildContext context) =>
+      AppLocalizations.of(context)!.themeText;
   static String languageText(BuildContext context) =>
       AppLocalizations.of(context)!.languageText;
   static String changeLanguageText(BuildContext context) =>

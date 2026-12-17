@@ -11,6 +11,7 @@ import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButton.dart';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class LoginScreen extends GetView<LoginContoller> {
   LoginScreen({super.key});
@@ -26,7 +27,7 @@ class LoginScreen extends GetView<LoginContoller> {
           FocusScope.of(Get.context!).unfocus();
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           body: Obx(() {
             return Column(
               children: [
@@ -43,7 +44,7 @@ class LoginScreen extends GetView<LoginContoller> {
                         padding: EdgeInsets.only(
                             left: 5.w, right: 5.w, top: 2.5.w, bottom: 2.5.w),
                         decoration: BoxDecoration(
-                          color: const Color(MyColors.lightSilverColor)
+                          color: Get.context!.appColors.lightSilverColor
                               .withOpacity(0.9),
                           borderRadius: BorderRadius.circular(10.r),
                         ),

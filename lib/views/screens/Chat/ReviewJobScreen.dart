@@ -15,6 +15,7 @@ import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ReviewJobScreen extends GetView<ReviewScreenController> {
   const ReviewJobScreen({super.key});
@@ -26,17 +27,17 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
         FocusScope.of(Get.context!).unfocus();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
+        value: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness:
               Brightness.dark, // dark icons on light status bar
-          systemNavigationBarColor:
-              Colors.white, // <-- this fixes the black nav bar
+          systemNavigationBarColor: Get.context!.appColors
+              .whiteColor, // <-- this fixes the black nav bar
           systemNavigationBarIconBrightness:
               Brightness.dark, // dark icons/buttons
         ),
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -78,14 +79,14 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width.w,
                             child: Card(
-                              color: const Color(MyColors.whiteColor),
+                              color: Get.context!.appColors.whiteColor,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(6.0.r),
                                   side: BorderSide(
                                       width: 1.w,
-                                      color: const Color(
-                                          MyColors.lightGrayColor))),
+                                      color: Get
+                                          .context!.appColors.lightGrayColor)),
                               child: Padding(
                                 padding: EdgeInsets.all(8.0.r),
                                 child: Column(
@@ -111,9 +112,10 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                                           MediaQuery.of(context).size.width / 8,
                                       itemPadding: EdgeInsets.symmetric(
                                           horizontal: 2.0.r),
-                                      itemBuilder: (context, _) => const Icon(
+                                      itemBuilder: (context, _) => Icon(
                                         Icons.star,
-                                        color: Color(MyColors.infoYellowColor),
+                                        color: Get
+                                            .context!.appColors.infoYellowColor,
                                       ),
                                       onRatingUpdate: (rating) {
                                         controller.ratingValue.value =
@@ -147,11 +149,11 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                                                 Strings.giveReview(context),
                                             hintStyle: TextStyle(
                                                 fontSize: 15.sp,
-                                                color: const Color(
-                                                    MyColors.midGrayColor),
+                                                color: Get.context!.appColors
+                                                    .midGrayColor,
                                                 fontWeight: FontWeight.w400),
-                                            fillColor: const Color(
-                                                MyColors.whiteColor),
+                                            fillColor: Get
+                                                .context!.appColors.whiteColor,
                                             filled: true,
                                             focusedBorder: OutlineInputBorder(
                                                 borderRadius:
@@ -161,11 +163,8 @@ class ReviewJobScreen extends GetView<ReviewScreenController> {
                                                     color: Color(MyColors
                                                         .lightGrayColor))),
                                             border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        9.0.r),
-                                                borderSide: const BorderSide(
-                                                    color: Color(MyColors.lightGrayColor)))),
+                                                borderRadius: BorderRadius.circular(9.0.r),
+                                                borderSide: BorderSide(color: Get.context!.appColors.lightGrayColor))),
                                       ),
                                     )
                                   ],

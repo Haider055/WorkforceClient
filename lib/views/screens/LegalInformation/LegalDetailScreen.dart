@@ -10,6 +10,7 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:markdown/markdown.dart' as md;
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class LegalDetailScreen extends GetView<LegalDetailController> {
   const LegalDetailScreen({super.key});
@@ -31,7 +32,7 @@ class LegalDetailScreen extends GetView<LegalDetailController> {
       fontFamily: 'Poppins',
       fontSize: 14.sp,
       height: 1.5,
-      color: Colors.black87,
+      color: Get.context!.appColors.blackColor.withOpacity(0.87),
     );
     TextStyle heading(double size) => base.copyWith(
           fontSize: size.sp,
@@ -66,15 +67,16 @@ class LegalDetailScreen extends GetView<LegalDetailController> {
       top: false,
       bottom: true,
       child: Scaffold(
-        backgroundColor: const Color(MyColors.cardGrayColor100),
+        backgroundColor: Get.context!.appColors.cardGrayColor100,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -142,8 +144,9 @@ class LegalDetailScreen extends GetView<LegalDetailController> {
                       onPressed: controller.loadDocument,
                       child: Text(
                         Strings.retryText(context),
-                        style: const TextStyle(
-                            color: Colors.white, fontFamily: 'Poppins'),
+                        style: TextStyle(
+                            color: Get.context!.appColors.whiteColor,
+                            fontFamily: 'Poppins'),
                       ),
                     ),
                   ],

@@ -5,6 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:workforceclientapp/Controllers/NetworkController.dart';
+import 'package:workforceclientapp/Controllers/ThemeController.dart';
+import 'package:workforceclientapp/Others/AppThemes.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/KeyboardDismissOverlay.dart';
 import 'package:workforceclientapp/Others/LocaleProvider.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -21,6 +24,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Get.put(NetworkController(), permanent: true);
+  Get.put(ThemeController(), permanent: true);
   ErrorWidget.builder = (FlutterErrorDetails details) {
     return Scaffold(
       body: Center(
@@ -83,6 +87,8 @@ class MainApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       child: GetMaterialApp(
+        darkTheme: AppThemes.dark,
+        themeMode: ThemeMode.light,
         builder: (context, child) =>
             KeyboardDismissOverlay(child: child ?? const SizedBox()),
         navigatorKey: navigatorKey,
@@ -112,6 +118,7 @@ class MainApp extends StatelessWidget {
                   systemNavigationBarColor: Colors.white),
             ),
             canvasColor: Colors.white,
+            extensions: [AppColorsExtension.light],
             scaffoldBackgroundColor: Colors.white),
         initialRoute: AppLinks.splash_screen,
         color: Colors.white,

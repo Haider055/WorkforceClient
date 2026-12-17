@@ -16,6 +16,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class JobDescriptionScreen extends GetView<JobDescController> {
   const JobDescriptionScreen({super.key});
@@ -36,15 +37,17 @@ class JobDescriptionScreen extends GetView<JobDescController> {
         },
         child: Scaffold(
           resizeToAvoidBottomInset: false,
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withValues(alpha: 0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor
+                          .withValues(alpha: 0.5),
+                      width: 0.2),
                 ),
               ),
               child: Stack(
@@ -91,7 +94,7 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                             totalSteps: Constants.jobPostingSteps,
                             currentStep: Constants.currentJobPostingStep.value,
                             selectedColor: const Color(MyColors.themeRedColor),
-                            unselectedColor: const Color(MyColors.silverColor)
+                            unselectedColor: Get.context!.appColors.silverColor
                                 .withOpacity(0.8),
                           ),
                         );
@@ -107,7 +110,7 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                               "${Strings.step(Get.context!)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
                               style: TextStyle(
                                   fontSize: 14.5.sp,
-                                  color: const Color(MyColors.midGrayColor)),
+                                  color: Get.context!.appColors.midGrayColor),
                             );
                           }),
                         ),
@@ -123,7 +126,7 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                     // cannot overflow on short screens.
                     child: SingleChildScrollView(
                       child: Card(
-                        color: const Color(MyColors.cardGrayColor50),
+                        color: Get.context!.appColors.cardGrayColor50,
                         elevation: 0,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -182,33 +185,32 @@ class JobDescriptionScreen extends GetView<JobDescController> {
                                               Get.context!),
                                       hintStyle: TextStyle(
                                           fontSize: 15.sp,
-                                          color: const Color(
-                                              MyColors.darkGrayColor),
+                                          color: Get
+                                              .context!.appColors.darkGrayColor,
                                           fontWeight: FontWeight.w400),
                                       fillColor:
-                                          const Color(MyColors.whiteColor),
+                                          Get.context!.appColors.whiteColor,
                                       filled: true,
                                       // An empty string still counts as an
                                       // error to Flutter (red border + blank
                                       // error line), so pass null instead.
-                                      errorText: controller.errorText.value.isEmpty
-                                          ? null
-                                          : controller.errorText.value,
+                                      errorText:
+                                          controller.errorText.value.isEmpty
+                                              ? null
+                                              : controller.errorText.value,
                                       enabledBorder: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(9.0.r),
-                                          borderSide: const BorderSide(
-                                              color: Color(
-                                                  MyColors.lightGrayColor))),
+                                          borderSide: BorderSide(
+                                              color: Get.context!.appColors
+                                                  .lightGrayColor)),
                                       focusedBorder: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(9.0.r),
                                           borderSide: const BorderSide(
-                                              color: Color(
-                                                  MyColors.themeRedColor))),
-                                      border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(9.0.r),
-                                          borderSide: const BorderSide(color: Color(MyColors.lightGrayColor)))),
+                                              color:
+                                                  Color(MyColors.themeRedColor))),
+                                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(9.0.r), borderSide: BorderSide(color: Get.context!.appColors.lightGrayColor))),
                                 ),
                               );
                             }),

@@ -13,6 +13,7 @@ import 'package:workforceclientapp/views/widgets/CommonTextField.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButton.dart';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class CreateNewPassword extends GetView<CreateNewPasswordController> {
   const CreateNewPassword({super.key});
@@ -31,7 +32,7 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
           // }
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           // Same layout as OTPVerificationScreen: back button and logo fixed
           // at the top, the form centred and scrollable below them.
           body: Column(
@@ -56,7 +57,7 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
                       padding: EdgeInsets.only(
                           left: 5.w, right: 5.w, top: 2.5.w, bottom: 2.5.w),
                       decoration: BoxDecoration(
-                        color: const Color(MyColors.lightSilverColor)
+                        color: Get.context!.appColors.lightSilverColor
                             .withOpacity(0.9),
                         borderRadius: BorderRadius.circular(10.r),
                       ),

@@ -8,6 +8,7 @@ import 'package:workforceclientapp/Controllers/EulaController.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class EulaScreen extends GetView<EulaController> {
   const EulaScreen({super.key});
@@ -20,10 +21,10 @@ class EulaScreen extends GetView<EulaController> {
         // Block system back — user must explicitly Agree or Cancel.
       },
       child: Scaffold(
-        backgroundColor: const Color(MyColors.cardGrayColor100),
+        backgroundColor: Get.context!.appColors.cardGrayColor100,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          backgroundColor: const Color(MyColors.cardGrayColor100),
+          backgroundColor: Get.context!.appColors.cardGrayColor100,
           elevation: 0.5,
           shadowColor: const Color.fromARGB(158, 219, 219, 219),
           shape: const Border(
@@ -155,7 +156,7 @@ class EulaScreen extends GetView<EulaController> {
     final body = TextStyle(
       fontSize: 14.sp,
       height: 1.6,
-      color: Colors.black87,
+      color: Get.context!.appColors.blackColor.withOpacity(0.87),
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
     );
@@ -180,7 +181,9 @@ class EulaScreen extends GetView<EulaController> {
       h4: heading(14.5),
       h5: heading(14),
       h6: heading(13.5),
-      strong: body.copyWith(fontWeight: FontWeight.w600, color: Colors.black),
+      strong: body.copyWith(
+          fontWeight: FontWeight.w600,
+          color: Get.context!.appColors.blackColor),
       em: body.copyWith(fontStyle: FontStyle.italic),
       a: body.copyWith(
         color: const Color(MyColors.themeRedColor),
@@ -190,10 +193,10 @@ class EulaScreen extends GetView<EulaController> {
       listBullet: body,
       listIndent: 18.w,
       listBulletPadding: EdgeInsets.only(right: 6.w),
-      blockquote: body.copyWith(color: const Color(MyColors.darkGrayColor)),
+      blockquote: body.copyWith(color: Get.context!.appColors.darkGrayColor),
       blockquotePadding: EdgeInsets.all(12.r),
       blockquoteDecoration: BoxDecoration(
-        color: Colors.white,
+        color: Get.context!.appColors.whiteColor,
         borderRadius: BorderRadius.circular(8.r),
         border: Border(
           left: BorderSide(
@@ -205,26 +208,26 @@ class EulaScreen extends GetView<EulaController> {
       code: TextStyle(
         fontSize: 13.sp,
         fontFamily: 'monospace',
-        color: Colors.black87,
-        backgroundColor: Colors.white,
+        color: Get.context!.appColors.blackColor.withOpacity(0.87),
+        backgroundColor: Get.context!.appColors.whiteColor,
       ),
       codeblockPadding: EdgeInsets.all(12.r),
       codeblockDecoration: BoxDecoration(
-        color: Colors.white,
+        color: Get.context!.appColors.whiteColor,
         borderRadius: BorderRadius.circular(8.r),
       ),
       horizontalRuleDecoration: BoxDecoration(
         border: Border(
           top: BorderSide(
             width: 1.h,
-            color: const Color(MyColors.lightSilverColor),
+            color: Get.context!.appColors.lightSilverColor,
           ),
         ),
       ),
       tableHead: body.copyWith(fontWeight: FontWeight.w600),
       tableBody: body,
       tableBorder: TableBorder.all(
-        color: const Color(MyColors.lightSilverColor),
+        color: Get.context!.appColors.lightSilverColor,
         width: 1,
       ),
       tableCellsPadding: EdgeInsets.all(6.r),

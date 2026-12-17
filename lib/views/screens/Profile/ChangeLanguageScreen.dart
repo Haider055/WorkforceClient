@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
   const ChangeLanguageScreen({super.key});
@@ -52,10 +54,11 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
         leadingWidth: MediaQuery.of(context).size.width,
         leading: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Get.context!.appColors.whiteColor,
             border: Border(
-              bottom:
-                  BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+              bottom: BorderSide(
+                  color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                  width: 0.2),
             ),
           ),
           child: Center(
@@ -84,7 +87,7 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
           ),
         ),
       ),
-      backgroundColor: const Color(MyColors.whiteColor),
+      backgroundColor: Get.context!.appColors.whiteColor,
       body: Obx(() {
         return Column(
           children: [
@@ -92,7 +95,7 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
               padding: EdgeInsets.all(12.0.r),
               child: Card(
                 elevation: 0,
-                color: const Color(MyColors.cardGrayColor100),
+                color: Get.context!.appColors.cardGrayColor100,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -119,14 +122,14 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
                         child: Card(
                           elevation: 0,
                           color: controller.selectedLang.value == lang.code
-                              ? Colors.red.shade50
-                              : const Color(MyColors.whiteColor),
+                              ? Get.context!.appColors.colorRed200
+                              : Get.context!.appColors.whiteColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8.0.r),
                             side: BorderSide(
                               color: controller.selectedLang.value == lang.code
                                   ? const Color(MyColors.themeRedColor)
-                                  : const Color(MyColors.darkGrayColor),
+                                  : Get.context!.appColors.darkGrayColor,
                             ),
                           ),
                           child: RadioListTile(
@@ -138,11 +141,17 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
                                 ),
                                 SizedBox(width: 10.0.w),
                                 Expanded(
-                                  child: Headingdescription(
-                                      text: _localizedLangName(context, lang),
-                                      centerAlign: false,
-                                      size: 14,
-                                      minSize: 11),
+                                  child: AutoSizeText(
+                                      _localizedLangName(context, lang),
+                                      minFontSize: 11,
+                                      maxFontSize: 14,
+                                      textAlign: TextAlign.start,
+                                      style: TextStyle(
+                                          color:
+                                              Get.context!.appColors.blackColor,
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: 'Poppins')),
                                 ),
                               ],
                             ),
@@ -151,7 +160,7 @@ class ChangeLanguageScreen extends GetView<ChangeLanguageController> {
                             selected:
                                 controller.selectedLang.value == lang.code,
                             activeColor: const Color(MyColors.themeRedColor),
-                            tileColor: Colors.white,
+                            tileColor: Get.context!.appColors.whiteColor,
                             onChanged: (value) {
                               controller.setLanguage(lang.code);
                             },

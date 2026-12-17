@@ -60,6 +60,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cancelledText => 'ABGESAGT';
 
   @override
+  String get lightText => 'Licht';
+
+  @override
+  String get darkText => 'Dunkel';
+
+  @override
+  String get selectThemeText => 'Thema auswählen';
+
+  @override
   String get loginText => 'Anmelden';
 
   @override
@@ -70,6 +79,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get registerText => 'Registrieren';
+
+  @override
+  String get themeText => 'Thema';
 
   @override
   String get agreeText => 'zustimmen';

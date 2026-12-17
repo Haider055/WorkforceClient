@@ -60,6 +60,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancelledText => 'CANCELADO';
 
   @override
+  String get lightText => 'Luz';
+
+  @override
+  String get darkText => 'Escuro';
+
+  @override
+  String get selectThemeText => 'Selecionar tema';
+
+  @override
   String get loginText => 'Iniciar sessão';
 
   @override
@@ -70,6 +79,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get registerText => 'Registar';
+
+  @override
+  String get themeText => 'tema';
 
   @override
   String get agreeText => 'concordar';

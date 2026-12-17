@@ -17,6 +17,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class UploadJobImageScreen extends GetView<UploadJobImagesController> {
   const UploadJobImageScreen({super.key});
@@ -35,15 +36,16 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
         }
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Stack(
@@ -94,7 +96,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                         currentStep: Constants.currentJobPostingStep.value,
                         selectedColor: const Color(MyColors.themeRedColor),
                         unselectedColor:
-                            const Color(MyColors.silverColor).withOpacity(0.8),
+                            Get.context!.appColors.silverColor.withOpacity(0.8),
                       );
                     }),
                     Align(
@@ -106,7 +108,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                             "${Strings.step(context)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
                             style: TextStyle(
                               fontSize: 14.5.sp,
-                              color: const Color(MyColors.midGrayColor),
+                              color: Get.context!.appColors.midGrayColor,
                             ),
                           ),
                         ),
@@ -122,7 +124,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                   padding: EdgeInsets.all(8.0.r),
                   child: Card(
                     elevation: 0,
-                    color: const Color(MyColors.cardGrayColor50),
+                    color: Get.context!.appColors.cardGrayColor50,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -206,9 +208,10 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                                                           .removeAt(index);
                                                       controller.saveDraft();
                                                     },
-                                                    child: const Card(
-                                                      color: Colors.white,
-                                                      child: Padding(
+                                                    child: Card(
+                                                      color: Get.context!
+                                                          .appColors.whiteColor,
+                                                      child: const Padding(
                                                         padding:
                                                             EdgeInsets.all(1.0),
                                                         child: Icon(
@@ -236,15 +239,15 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                                     children: [
                                       Checkbox(
                                         checkColor:
-                                            const Color(MyColors.whiteColor),
+                                            Get.context!.appColors.whiteColor,
                                         fillColor:
                                             WidgetStateProperty.resolveWith(
                                                 (states) {
                                           return controller.isChecked.value
                                               ? const Color(
                                                   MyColors.themeRedColor)
-                                              : const Color(
-                                                  MyColors.whiteColor);
+                                              : Get.context!.appColors
+                                                  .whiteColor;
                                         }),
                                         value: controller.isChecked.value,
                                         onChanged: (bool? newValue) {
@@ -296,7 +299,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
 
               Container(
                 padding: EdgeInsets.all(10.5.r),
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -372,12 +375,14 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
             width: double.infinity,
             padding: EdgeInsets.all(2.0.r),
             decoration: BoxDecoration(
-              color: isSelected ? const Color(0xFFFFEBEE) : Colors.white,
+              color: isSelected
+                  ? const Color(0xFFFFEBEE)
+                  : Get.context!.appColors.whiteColor,
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
                 color: isSelected
                     ? const Color(MyColors.themeRedColor)
-                    : const Color(MyColors.lightSilverColor),
+                    : Get.context!.appColors.lightSilverColor,
                 width: 1,
               ),
             ),
@@ -395,7 +400,9 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                 Expanded(
                   child: Text(
                     text,
-                    style: TextStyle(fontSize: 16.sp, color: Colors.black),
+                    style: TextStyle(
+                        fontSize: 16.sp,
+                        color: Get.context!.appColors.blackColor),
                   ),
                 ),
               ],
@@ -464,7 +471,8 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                           child: Text(
                             Strings.uploadFilesFromGallery(Get.context!),
                             style: TextStyle(
-                                fontSize: 16.0.sp, color: Colors.black),
+                                fontSize: 16.0.sp,
+                                color: Get.context!.appColors.blackColor),
                           ),
                         ),
                       ],
@@ -548,11 +556,12 @@ class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
                 child: Container(
                   padding: EdgeInsets.all(4.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Get.context!.appColors.whiteColor,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: Get.context!.appColors.blackColor
+                            .withValues(alpha: 0.2),
                         blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),

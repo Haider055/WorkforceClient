@@ -239,6 +239,7 @@ class ConversationContoller extends GetxController {
             headers: await Commons.manageRequestHeader(),
           )
           .timeout(const Duration(seconds: 5));
+      print(response.body);
 
       Map<String, dynamic> jsonData = jsonDecode(response.body);
 

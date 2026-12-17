@@ -1,6 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class Headingdescription extends StatelessWidget {
   final String text;
@@ -21,7 +23,7 @@ class Headingdescription extends StatelessWidget {
     return AutoSizeText(text,
         textAlign: centerAlign ? TextAlign.center : TextAlign.start,
         style: TextStyle(
-          color: Colors.black,
+          color: Get.context!.appColors.blackColor,
           fontSize: size.sp, // responsive font size
           fontWeight: FontWeight.w400,
           fontFamily: 'Poppins',

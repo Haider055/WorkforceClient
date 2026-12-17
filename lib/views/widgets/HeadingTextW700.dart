@@ -1,6 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class HeadingTextW700 extends StatelessWidget {
   final String text;
@@ -21,7 +23,7 @@ class HeadingTextW700 extends StatelessWidget {
         maxFontSize: size,
         textAlign: centerAlign ? TextAlign.center : TextAlign.start,
         style: TextStyle(
-            color: Colors.black,
+            color: Get.context!.appColors.blackColor,
             fontSize: size.sp,
             fontWeight: FontWeight.w700,
             fontFamily: 'Poppins'));

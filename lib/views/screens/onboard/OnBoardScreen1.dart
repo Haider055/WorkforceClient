@@ -12,6 +12,7 @@ import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:workforceclientapp/views/widgets/RectangleIndicator.dart';
 import 'package:workforceclientapp/views/widgets/SkipandNextText.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class OnBoardScreen1 extends GetView<OnboardingScreenController> {
   const OnBoardScreen1({super.key});
@@ -28,15 +29,15 @@ class OnBoardScreen1 extends GetView<OnboardingScreenController> {
         return false;
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
-          systemNavigationBarColor: Color(MyColors.appbackgroundColor),
+        value: SystemUiOverlayStyle(
+          systemNavigationBarColor: Get.context!.appColors.appbackgroundColor,
           systemNavigationBarIconBrightness:
               Brightness.dark, // dark icons on a light bar
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.dark,
         ),
         child: Scaffold(
-          backgroundColor: const Color(MyColors.appbackgroundColor),
+          backgroundColor: Get.context!.appColors.appbackgroundColor,
           // SafeArea on top too, so the image never sits under the notch,
           // Dynamic Island or status bar.
           body: SafeArea(

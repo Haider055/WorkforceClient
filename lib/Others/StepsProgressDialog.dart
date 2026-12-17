@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 
 /// Full-screen loader shown while a job draft is being restored.
@@ -20,7 +22,7 @@ class StepsProgressDialog extends StatefulWidget {
 class _StepsProgressDialogState extends State<StepsProgressDialog>
     with SingleTickerProviderStateMixin {
   static const _red = Color(MyColors.themeRedColor);
-  static const _redLight = Color(MyColors.colorRed200);
+  Color redLight = Get.context!.appColors.colorRed200;
   static const _dotCount = 3;
 
   late final AnimationController _controller = AnimationController(
@@ -64,10 +66,10 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
                 width: 140,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: const LinearProgressIndicator(
+                  child: LinearProgressIndicator(
                     minHeight: 4,
                     color: _red,
-                    backgroundColor: _redLight,
+                    backgroundColor: redLight,
                   ),
                 ),
               ),
@@ -84,10 +86,10 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
                 Text(
                   msg,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
-                    color: Color(MyColors.colorNeutral700),
+                    color: Get.context!.appColors.colorNeutral700,
                   ),
                 ),
               ],
@@ -105,7 +107,7 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
       decoration: BoxDecoration(
         color: Colors.white,
         shape: BoxShape.circle,
-        border: Border.all(color: _redLight, width: 1.5),
+        border: Border.all(color: redLight, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: _red.withValues(alpha: 0.18),
@@ -138,7 +140,7 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
       width: width,
       height: 8,
       decoration: BoxDecoration(
-        color: Color.lerp(_redLight, _red, active),
+        color: Color.lerp(redLight, _red, active),
         borderRadius: BorderRadius.circular(8),
       ),
     );

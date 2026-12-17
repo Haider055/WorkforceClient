@@ -8,6 +8,7 @@ class Message {
   String? message;
   bool sent = true;
   bool failed = false;
+  String? createdAtTime;
   final DateTime? createdAt;
 
   Message(
@@ -18,7 +19,8 @@ class Message {
       required this.humanReadableCreatedAt,
       // required this.read,
       required this.message,
-      this.createdAt});
+      this.createdAt,
+      required this.createdAtTime});
 
   factory Message.fromJson(Map<String, dynamic> json) {
     final createdAtStr = json['created_at'] as String?;
@@ -33,6 +35,7 @@ class Message {
       createdAt: createdAtStr != null
           ? DateTime.tryParse(createdAtStr)?.toLocal()
           : null,
+      createdAtTime: createdAtStr,
     );
   }
 }

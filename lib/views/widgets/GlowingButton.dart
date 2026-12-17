@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -77,8 +79,8 @@ class _GlowingButtonState extends State<GlowingButton>
             maxFontSize: 16,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: Color(MyColors.whiteColor),
+            style: TextStyle(
+                color: Get.context!.appColors.whiteColor,
                 fontSize: 16,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w500),

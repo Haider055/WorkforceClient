@@ -12,6 +12,7 @@ import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -27,7 +28,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(MyColors.whiteColor),
+      backgroundColor: Get.context!.appColors.whiteColor,
       body: Obx(() {
         return controller.isLoggedin.value == "loggedOut"
             ? _buildNoLoginView()
@@ -60,7 +61,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               }
                             },
                             child: Card(
-                              color: const Color(MyColors.cardGrayColor50),
+                              color: Get.context!.appColors.cardGrayColor50,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                   borderRadius:
@@ -315,8 +316,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Obx(() {
         return Container(
           color: notification.isRead.value
-              ? Colors.black.withValues(alpha: 0)
-              : Colors.black.withValues(alpha: 0.05),
+              ? Get.context!.appColors.blackColor.withValues(alpha: 0)
+              : Get.context!.appColors.blackColor.withValues(alpha: 0.05),
           child: Padding(
             padding: EdgeInsets.all(3.0.r),
             child: Column(
@@ -328,14 +329,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       child: Padding(
                         padding: EdgeInsets.all(2.0.r),
                         child: Center(
-                          child: SvgPicture.asset(notification.isRead.value
-                              ? "lib/assets/icons/readIconNotify.svg"
-                              : "lib/assets/icons/unreadIcon.svg"),
+                          child: notification.isRead.value
+                              ? Icon(
+                                  Icons.done_all,
+                                  size: 20,
+                                  color: Get.context!.appColors.blackColor,
+                                )
+                              : Icon(
+                                  Icons.timelapse_outlined,
+                                  size: 23,
+                                  color: Get.context!.appColors.blackColor,
+                                ),
                         ),
                       ),
                     ),
                     Expanded(
-                      flex: 9,
+                      flex: 10,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,7 +357,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w500,
                                     fontFamily: 'Poppins')),
@@ -360,7 +369,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: 'Poppins')),

@@ -16,8 +16,10 @@ import 'package:workforceclientapp/Controllers/NotificationScreenContoller.dart'
 import 'package:workforceclientapp/Controllers/PostedOrdersController.dart';
 import 'package:workforceclientapp/Controllers/ProfileController.dart';
 import 'package:workforceclientapp/Controllers/SelectServiceController.dart';
+import 'package:workforceclientapp/Controllers/ThemeController.dart';
 import 'package:workforceclientapp/Models/PostedJobDetail.dart';
 import 'package:workforceclientapp/Models/Services.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -56,10 +58,11 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
             leadingWidth: MediaQuery.of(context).size.width,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                      width: 0.2),
                 ),
               ),
               child: const Center(
@@ -67,7 +70,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
               ),
             ),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.appbackgroundColor,
           bottomNavigationBar: Obx(() {
             final navBar = BottomNavigationBar(
               type: BottomNavigationBarType.shifting,
@@ -75,7 +78,9 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
               showSelectedLabels: true,
               elevation: 7,
               selectedLabelStyle: const TextStyle(fontFamily: 'Poppins'),
-              unselectedLabelStyle: const TextStyle(fontFamily: 'Poppins'),
+              unselectedLabelStyle: TextStyle(
+                  fontFamily: 'Poppins',
+                  color: Get.context!.appColors.blackColor),
               showUnselectedLabels: true,
               currentIndex: controller.currentIndex.value,
               onTap: (index) {
@@ -94,7 +99,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         : SvgPicture.asset(
                             "lib/assets/icons/postjobBlackIcon.svg"),
                     label: Strings.postJob(context),
-                    backgroundColor: const Color(MyColors.whiteColor)),
+                    backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
                     icon: controller.currentIndex.value == 1
                         ? SvgPicture.asset(
@@ -102,7 +107,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         : SvgPicture.asset(
                             "lib/assets/icons/myordersBlackIcon.svg"),
                     label: Strings.myJobsText(context),
-                    backgroundColor: const Color(MyColors.whiteColor)),
+                    backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
                     icon: Obx(() {
                       return Stack(
@@ -141,7 +146,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                       );
                     }),
                     label: Strings.chatText(context),
-                    backgroundColor: const Color(MyColors.whiteColor)),
+                    backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
                     icon: Obx(() {
                       return Stack(
@@ -180,7 +185,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                       );
                     }),
                     label: Strings.notification(context),
-                    backgroundColor: const Color(MyColors.whiteColor)),
+                    backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
                     icon: controller.currentIndex.value == 4
                         ? SvgPicture.asset(
@@ -188,15 +193,13 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         : SvgPicture.asset(
                             "lib/assets/icons/profileBlackicon.svg"),
                     label: Strings.profile(context),
-                    backgroundColor: const Color(MyColors.whiteColor)),
+                    backgroundColor: Get.context!.appColors.whiteColor),
               ],
               selectedItemColor:
                   const Color(MyColors.themeRedColor), // Active tab color
-              unselectedItemColor:
-                  const Color(0x9C000000), // Inactive tab color
+              unselectedItemColor: Get.context!.appColors.blackColor,
             );
             if (Platform.isIOS) {
-              // iOS: Liquid Glass style floating tab bar (same items/behaviour)
               return LiquidGlassNavBar(
                 items: navBar.items,
                 currentIndex: navBar.currentIndex,
@@ -277,7 +280,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
       child: Card(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: const Color(MyColors.cardGrayColor50),
+        color: Get.context!.appColors.cardGrayColor50,
         shape: RoundedRectangleBorder(
             side: const BorderSide(color: Color.fromARGB(255, 212, 212, 212)),
             borderRadius: BorderRadius.circular(8.0.r)),
@@ -307,7 +310,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                   style: const TextStyle(fontSize: 15),
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Color(0x9C000000)),
+              Icon(Icons.chevron_right,
+                  color: Get.context!.appColors.blackColor80),
             ],
           ),
         ),
@@ -364,7 +368,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                                               width: 34.w,
                                               height: 34.h,
                                               decoration: BoxDecoration(
-                                                color: Colors.white,
+                                                color: Get.context!.appColors
+                                                    .whiteColor,
                                                 shape: BoxShape.circle,
                                                 boxShadow: [
                                                   BoxShadow(
@@ -422,7 +427,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                                               Strings.loginText(Get.context!),
                                               style: TextStyle(
                                                 fontSize: 13.sp,
-                                                color: Colors.white,
+                                                color: Get.context!.appColors
+                                                    .whiteColor,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
@@ -483,7 +489,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                       height:
                           controller.searchInput.value.isNotEmpty ? 95.h : 74.h,
                       child: Container(
-                        color: Colors.white,
+                        color: Get.context!.appColors.whiteColor,
                         padding: EdgeInsets.only(
                             top: 12.0.h,
                             left: 20.w,
@@ -524,7 +530,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                                     ? ""
                                     : Strings.noDataFound(Get.context!),
                                 style: TextStyle(
-                                    color: const Color(0x9C000000),
+                                    color: Get.context!.appColors.blackColor80,
                                     fontSize: 14.5.sp,
                                     fontFamily: 'Poppins')),
                           ),
@@ -588,8 +594,10 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
             },
             cursorColor: const Color(MyColors.themeRedColor),
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search, color: Colors.black),
-              hintStyle: const TextStyle(color: Color(MyColors.lightGrayColor)),
+              prefixIcon:
+                  Icon(Icons.search, color: Get.context!.appColors.blackColor),
+              hintStyle:
+                  TextStyle(color: Get.context!.appColors.lightGrayColor),
               hintMaxLines: 1,
               hint: AutoSizeText(
                 Strings.searchForServicesText(Get.context!),
@@ -597,9 +605,9 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                 minFontSize: 9,
                 maxFontSize: 16,
                 overflow: TextOverflow.visible,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16, // starting size
-                  color: Color(MyColors.lightGrayColor),
+                  color: Get.context!.appColors.lightGrayColor,
                 ),
               ),
               suffixIcon: Padding(
@@ -702,7 +710,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
     return Scaffold(
       body: Obx(() {
         return Container(
-          color: const Color(MyColors.whiteColor),
+          color: Get.context!.appColors.whiteColor,
           child: Padding(
             padding: EdgeInsets.all(8.0.r),
             child: controller.isLoggedin.value == "loggedOut"
@@ -721,7 +729,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                 minSize: 18),
                           ),
                           PopupMenuButton<int>(
-                            color: const Color(MyColors.cardBlueColor50),
+                            color: Get.context!.appColors.cardBlueColor50,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12.r),
                             ),
@@ -778,9 +786,9 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                       padding: const EdgeInsets.only(left: 8.0),
                                       child: Text(
                                           Strings.recentlyUpdated(context),
-                                          style: const TextStyle(
-                                              color: Color(
-                                                  MyColors.blackColor80))),
+                                          style: TextStyle(
+                                              color: Get.context!.appColors
+                                                  .blackColor80)),
                                     ),
                                   ],
                                 ),
@@ -800,9 +808,9 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                     Padding(
                                       padding: const EdgeInsets.only(left: 8.0),
                                       child: Text(Strings.newest(context),
-                                          style: const TextStyle(
-                                              color: Color(
-                                                  MyColors.blackColor80))),
+                                          style: TextStyle(
+                                              color: Get.context!.appColors
+                                                  .blackColor80)),
                                     ),
                                   ],
                                 ),
@@ -822,9 +830,9 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                     Padding(
                                       padding: const EdgeInsets.only(left: 8.0),
                                       child: Text(Strings.oldest(context),
-                                          style: const TextStyle(
-                                              color: Color(
-                                                  MyColors.blackColor80))),
+                                          style: TextStyle(
+                                              color: Get.context!.appColors
+                                                  .blackColor80)),
                                     ),
                                   ],
                                 ),
@@ -906,7 +914,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                 elevation: 0,
                 color: controller.selectedTabName.value == "all"
                     ? const Color(MyColors.themeRedColor)
-                    : const Color(MyColors.whiteColor),
+                    : Get.context!.appColors.whiteColor,
                 child: Padding(
                   padding: EdgeInsets.only(
                       left: 10.0.w, right: 10.0.w, top: 2.0.h, bottom: 2.0.h),
@@ -914,8 +922,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           color: controller.selectedTabName.value == "all"
-                              ? const Color(MyColors.whiteColor)
-                              : const Color(MyColors.blackColor),
+                              ? Get.context!.appColors.whiteColor
+                              : Get.context!.appColors.blackColor,
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins')),
@@ -935,7 +943,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                     elevation: 0,
                     color: controller.selectedTabName.value == "open"
                         ? const Color(MyColors.themeRedColor)
-                        : const Color(MyColors.whiteColor),
+                        : Get.context!.appColors.whiteColor,
                     child: Padding(
                       padding: EdgeInsets.only(
                           left: 10.0.w,
@@ -946,8 +954,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               color: controller.selectedTabName.value == "open"
-                                  ? const Color(MyColors.whiteColor)
-                                  : const Color(MyColors.blackColor),
+                                  ? Get.context!.appColors.whiteColor
+                                  : Get.context!.appColors.blackColor,
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Poppins')),
@@ -969,7 +977,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                     elevation: 0,
                     color: controller.selectedTabName.value == "Active"
                         ? const Color(MyColors.themeRedColor)
-                        : const Color(MyColors.whiteColor),
+                        : Get.context!.appColors.whiteColor,
                     child: Padding(
                       padding: EdgeInsets.only(
                           left: 10.0.w,
@@ -981,8 +989,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           style: TextStyle(
                               color:
                                   controller.selectedTabName.value == "Active"
-                                      ? const Color(MyColors.whiteColor)
-                                      : const Color(MyColors.blackColor),
+                                      ? Get.context!.appColors.whiteColor
+                                      : Get.context!.appColors.blackColor,
                               fontSize: 14.0.sp,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Poppins')),
@@ -1004,7 +1012,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                     elevation: 0,
                     color: controller.selectedTabName.value == "completed"
                         ? const Color(MyColors.themeRedColor)
-                        : const Color(MyColors.whiteColor),
+                        : Get.context!.appColors.whiteColor,
                     child: Padding(
                       padding: EdgeInsets.only(
                           left: 10.0.w,
@@ -1016,8 +1024,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           style: TextStyle(
                               color: controller.selectedTabName.value ==
                                       "completed"
-                                  ? const Color(MyColors.whiteColor)
-                                  : const Color(MyColors.blackColor),
+                                  ? Get.context!.appColors.whiteColor
+                                  : Get.context!.appColors.blackColor,
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Poppins')),
@@ -1039,7 +1047,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                     elevation: 0,
                     color: controller.selectedTabName.value == "cancelled"
                         ? const Color(MyColors.themeRedColor)
-                        : const Color(MyColors.whiteColor),
+                        : Get.context!.appColors.whiteColor,
                     child: Padding(
                       padding: EdgeInsets.only(
                           left: 10.0.w,
@@ -1051,8 +1059,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           style: TextStyle(
                               color: controller.selectedTabName.value ==
                                       "cancelled"
-                                  ? const Color(MyColors.whiteColor)
-                                  : const Color(MyColors.blackColor),
+                                  ? Get.context!.appColors.whiteColor
+                                  : Get.context!.appColors.blackColor,
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Poppins')),
@@ -1289,14 +1297,15 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
         return Container(
           margin: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: Colors.white38,
+            color: Get.context!.appColors.whiteColor.withOpacity(0.38),
             borderRadius: BorderRadius.circular(12.r),
             border: job.isSelected.value
                 ? Border.all(color: const Color(MyColors.themeRedColor))
                 : Border.all(color: const Color.fromARGB(255, 230, 228, 226)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
+                color:
+                    Get.context!.appColors.blackColor.withValues(alpha: 0.04),
                 blurRadius: 5,
                 offset: const Offset(0, 1),
               ),
@@ -1311,7 +1320,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: const Color(MyColors.blackColor)
+                    color: Get.context!.appColors.blackColor
                         .withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(9.r),
                   ),
@@ -1321,7 +1330,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                       fontSize: 11.5.sp,
                       fontWeight: FontWeight.w500,
                       fontFamily: 'Poppins',
-                      color: const Color(MyColors.blackColor),
+                      color: Get.context!.appColors.blackColor,
                     ),
                   ),
                 ),
@@ -1336,7 +1345,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                           fontSize: 17.sp,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Poppins',
-                          color: Colors.black,
+                          color: Get.context!.appColors.blackColor,
                           height: 1.3,
                         ),
                       ),
@@ -1355,7 +1364,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: const Color(MyColors.blackColor80),
+                      color: Get.context!.appColors.blackColor80,
                       fontSize: 12.5.sp,
                       fontWeight: FontWeight.w400,
                       fontFamily: 'Poppins',
@@ -1367,7 +1376,8 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                 Row(
                   children: [
                     Icon(Icons.access_time_rounded,
-                        size: 14.r, color: const Color(MyColors.darkGrayColor)),
+                        size: 14.r,
+                        color: Get.context!.appColors.darkGrayColor),
                     SizedBox(width: 5.w),
                     AutoSizeText(
                         "${Strings.jobPostedat(Get.context!)}: ${Commons.formatDate(job.createdAt ?? "")}",
@@ -1375,7 +1385,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                         maxFontSize: 12,
                         minFontSize: 9,
                         style: TextStyle(
-                          color: const Color(MyColors.darkGrayColor),
+                          color: Get.context!.appColors.darkGrayColor,
                           fontSize: 11.sp, // responsive font size
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins',
@@ -1399,7 +1409,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                       padding:
                           EdgeInsets.symmetric(vertical: 10.h, horizontal: 6.w),
                       decoration: BoxDecoration(
-                        color: const Color(MyColors.colorNeutral200)
+                        color: Get.context!.appColors.colorNeutral200
                             .withOpacity(0.35),
                         borderRadius: BorderRadius.circular(12.r),
                       ),
@@ -1429,7 +1439,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                             width: 1.w,
                             height: 36.h,
                             child: Container(
-                                color: const Color(MyColors.silverColor)),
+                                color: Get.context!.appColors.silverColor),
                           ),
                           Expanded(
                             child: Column(
@@ -1536,13 +1546,13 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
 
     switch (status) {
       case "open":
-        bgColor = const Color(MyColors.cardColorSky200);
+        bgColor = Get.context!.appColors.cardColorSky200;
         label = Strings.openText(Get.context!);
         icon = SvgPicture.asset("lib/assets/icons/inprocessIcon.svg",
             height: 12.h, width: 12.w);
         break;
       case "in_progress":
-        bgColor = const Color(MyColors.cardColorGreenLight);
+        bgColor = Get.context!.appColors.cardColorGreenLight;
         label = Strings.inprogressText(Get.context!);
         icon = Lottie.asset(
           'lib/assets/icons/ActiveStatusRipple.json',
@@ -1554,13 +1564,13 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
         );
         break;
       case "cancelled":
-        bgColor = const Color(MyColors.cardcolorOrange200);
+        bgColor = Get.context!.appColors.cardcolorOrange200;
         label = Strings.cancelledText(Get.context!);
         icon = SvgPicture.asset("lib/assets/icons/jobCancelledIcon.svg",
             height: 12.h, width: 12.w);
         break;
       default:
-        bgColor = const Color(MyColors.cardColorGreen200);
+        bgColor = Get.context!.appColors.cardColorGreen200;
         label = Strings.completed(Get.context!);
         icon = SvgPicture.asset("lib/assets/icons/completedTickIcon.svg",
             height: 12.h, width: 12.w);
@@ -1583,7 +1593,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
               fontSize: 11.5.sp,
               fontWeight: FontWeight.w500,
               fontFamily: 'Poppins',
-              color: Colors.black87,
+              color: Get.context!.appColors.blackColor80,
             ),
           ),
         ],
@@ -1727,7 +1737,7 @@ class _ProfileSectionState extends State<ProfileSection> {
       bottom: false,
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: const Color(MyColors.lightSilverColor),
+        backgroundColor: Get.context!.appColors.lightSilverColor,
         body: Padding(
           padding: EdgeInsets.all(8.0.r),
           child: SingleChildScrollView(
@@ -1753,7 +1763,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                 widget.isLoggedin != "loggedOut"
                     ? Container(
                         decoration: BoxDecoration(
-                          color: const Color(MyColors.lightGrayColor)
+                          color: Get.context!.appColors.lightGrayColor
                               .withOpacity(0.4),
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -1763,7 +1773,8 @@ class _ProfileSectionState extends State<ProfileSection> {
                             maxFontSize: 13,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: Colors.black87,
+                                color: Get.context!.appColors.blackColor
+                                    .withOpacity(0.87),
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w500,
                                 fontFamily: 'Poppins')),
@@ -1843,6 +1854,8 @@ class _ProfileSectionState extends State<ProfileSection> {
                           text: Strings.notifications(context),
                           onPressed: () {
                             try {
+                              // final tc = Get.find<ThemeController>();
+                              // tc.toggleTheme();
                               Get.toNamed(AppLinks.notification_setting_screen);
                             } catch (e) {
                               throw Exception(e);
@@ -1867,6 +1880,20 @@ class _ProfileSectionState extends State<ProfileSection> {
                         ),
                       )
                     : const SizedBox(),
+                // Padding(
+                //   padding: EdgeInsets.only(left: 8.0.r, right: 8.0.r),
+                //   child: ProfileInfoCard(
+                //     icon: "lib/assets/icons/languageIcon.svg",
+                //     text: Strings.themeText(context),
+                //     onPressed: () {
+                //       try {
+                //         Get.toNamed(AppLinks.change_theme_screen);
+                //       } catch (e) {
+                //         throw Exception(e);
+                //       }
+                //     },
+                //   ),
+                // ),
                 Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
@@ -1971,8 +1998,8 @@ class _ProfileSectionState extends State<ProfileSection> {
                                     style: TextStyle(
                                       fontSize: 16
                                           .sp, // Adjust font size to fit inside
-                                      color: const Color(
-                                          MyColors.whiteColor), // Text color
+                                      color: Get.context!.appColors
+                                          .whiteColor, // Text color
                                     ),
                                     textAlign: TextAlign.center,
                                   ),
@@ -1995,7 +2022,7 @@ class _ProfileSectionState extends State<ProfileSection> {
       padding: EdgeInsets.all(12.0.r),
       child: Card(
         elevation: 0,
-        color: Colors.white,
+        color: Get.context!.appColors.whiteColor,
         child: Padding(
           padding: EdgeInsets.all(12.0.r),
           child: Column(
@@ -2074,8 +2101,9 @@ class _ProfileSectionState extends State<ProfileSection> {
                                       userName.isNotEmpty
                                           ? userName[0].toUpperCase()
                                           : '?',
-                                      style: const TextStyle(
-                                        color: Colors.white,
+                                      style: TextStyle(
+                                        color:
+                                            Get.context!.appColors.whiteColor,
                                         fontSize: 50 * 0.9,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: 'Poppins',

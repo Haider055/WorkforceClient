@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class OptVerificationTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -24,7 +26,7 @@ class OptVerificationTextField extends StatelessWidget {
           child: TextField(
             controller: controller,
             focusNode: focusNode,
-            cursorColor: Colors.black,
+            cursorColor: Get.context!.appColors.blackColor,
             showCursor: true,
             textAlign: TextAlign.center,
             keyboardType: TextInputType.number,

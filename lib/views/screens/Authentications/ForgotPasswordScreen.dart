@@ -15,6 +15,7 @@ import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButton.dart';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
   const ForgotPasswordScreen({super.key});
@@ -26,7 +27,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: Column(
           children: [
             SizedBox(
@@ -45,7 +46,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
                     padding: EdgeInsets.only(
                         left: 5.w, right: 5.w, top: 2.5.w, bottom: 2.5.w),
                     decoration: BoxDecoration(
-                      color: const Color(MyColors.lightSilverColor)
+                      color: Get.context!.appColors.lightSilverColor
                           .withOpacity(0.9),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
@@ -107,7 +108,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
                           child: Text(
                             Strings.pleaseEnterYourEmailText(context),
                             style: TextStyle(
-                                color: Colors.black,
+                                color: Get.context!.appColors.blackColor,
                                 fontFamily: 'Poppins',
                                 fontSize: 15.sp,
                                 fontWeight: FontWeight.w500),

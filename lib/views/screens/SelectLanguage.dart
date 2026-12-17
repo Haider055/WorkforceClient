@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workforceclientapp/Controllers/SelectLanguageController.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
@@ -37,7 +38,7 @@ class SelectLanguage extends GetView<SelectLanguageController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(MyColors.appbackgroundColor),
+      backgroundColor: Get.context!.appColors.appbackgroundColor,
       body: Stack(
         children: [
           Padding(
@@ -65,7 +66,7 @@ class SelectLanguage extends GetView<SelectLanguageController> {
                 Text(Strings.selectLanguageText(context),
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: Colors.black,
+                        color: Get.context!.appColors.blackColor,
                         fontSize: 29.0.sp,
                         fontWeight: FontWeight.w700,
                         fontFamily: 'Poppins')),

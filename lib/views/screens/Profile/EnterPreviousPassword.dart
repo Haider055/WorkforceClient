@@ -9,6 +9,7 @@ import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class EnterPreviousPassword extends StatefulWidget {
   const EnterPreviousPassword({super.key});
@@ -42,10 +43,11 @@ class _EnterPreviousPasswordState extends State<EnterPreviousPassword> {
           leadingWidth: MediaQuery.of(context).size.width,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -74,14 +76,14 @@ class _EnterPreviousPasswordState extends State<EnterPreviousPassword> {
             ),
           ),
         ),
-        backgroundColor: const Color(MyColors.whiteColor),
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: Column(
           children: [
             Padding(
               padding: EdgeInsets.all(12.0.r),
               child: Card(
                 elevation: 0,
-                color: const Color(MyColors.cardGrayColor100),
+                color: Get.context!.appColors.cardGrayColor100,
                 child: Column(
                   children: [
                     Padding(
@@ -137,18 +139,20 @@ class _EnterPreviousPasswordState extends State<EnterPreviousPassword> {
                             ),
 
                             filled: true,
-                            fillColor: const Color(MyColors.whiteColor),
+                            fillColor: Get.context!.appColors.whiteColor,
 
                             // TEXT STYLE
                             hintStyle: TextStyle(
                               fontFamily: 'Poppins',
                               fontSize: 16.sp,
-                              color: const Color(0x66000000),
+                              color: Get.context!.appColors.blackColor80
+                                  .withOpacity(0.70),
                               fontWeight: FontWeight.w400,
                             ),
 
                             prefixIcon: null,
-                            prefixIconColor: const Color(0x66000000),
+                            prefixIconColor: Get.context!.appColors.blackColor80
+                                .withOpacity(0.70),
 
                             // Was `suffixIcon: Icon` — that passes the Icon
                             // CLASS, not a widget, so it would not compile.
@@ -165,7 +169,8 @@ class _EnterPreviousPasswordState extends State<EnterPreviousPassword> {
                                 });
                               },
                             ),
-                            suffixIconColor: const Color(0x66000000),
+                            suffixIconColor: Get.context!.appColors.blackColor80
+                                .withOpacity(0.70),
 
                             // INNER PADDING
                             contentPadding: EdgeInsets.symmetric(
@@ -178,21 +183,21 @@ class _EnterPreviousPasswordState extends State<EnterPreviousPassword> {
                               borderRadius: BorderRadius.circular(10.r),
                               borderSide: BorderSide(
                                 width: 2.w,
-                                color: const Color(MyColors.fieldBorderColor),
+                                color: Get.context!.appColors.fieldBorderColor,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10.r),
                               borderSide: BorderSide(
                                 width: 2.w,
-                                color: const Color(MyColors.fieldBorderColor),
+                                color: Get.context!.appColors.fieldBorderColor,
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10.r),
                               borderSide: BorderSide(
                                 width: 2.w,
-                                color: const Color(MyColors.fieldBorderColor),
+                                color: Get.context!.appColors.fieldBorderColor,
                               ),
                             ),
                           ),

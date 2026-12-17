@@ -6,6 +6,7 @@ import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class BlockScreen extends GetView<BlockController> {
   const BlockScreen({super.key});
@@ -16,12 +17,12 @@ class BlockScreen extends GetView<BlockController> {
       top: false,
       bottom: true,
       child: Scaffold(
-        backgroundColor: const Color(MyColors.whiteColor),
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
                     color: Colors.black.withOpacity(0.5), width: 0.2),
@@ -108,15 +109,15 @@ class BlockScreen extends GetView<BlockController> {
                                     horizontal: 14.w, vertical: 12.h),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? const Color(MyColors.infoPinkColor)
+                                      ? Get.context!.appColors.infoPinkColor
                                           .withOpacity(0.5)
-                                      : Colors.white,
+                                      : Get.context!.appColors.whiteColor,
                                   borderRadius: BorderRadius.circular(12.r),
                                   border: Border.all(
                                     color: isSelected
                                         ? const Color(MyColors.themeRedColor)
-                                        : const Color(
-                                            MyColors.fieldBorderColor),
+                                        : Get.context!.appColors
+                                            .fieldBorderColor,
                                     width: isSelected ? 1.4 : 1,
                                   ),
                                 ),
@@ -132,9 +133,10 @@ class BlockScreen extends GetView<BlockController> {
                                               ? FontWeight.w500
                                               : FontWeight.w400,
                                           color: isSelected
-                                              ? const Color(MyColors.blackColor)
-                                              : const Color(
-                                                  MyColors.colorNeutral700),
+                                              ? Get
+                                                  .context!.appColors.blackColor
+                                              : Get.context!.appColors
+                                                  .colorNeutral700,
                                         ),
                                       ),
                                     ),
@@ -149,19 +151,21 @@ class BlockScreen extends GetView<BlockController> {
                                         color: isSelected
                                             ? const Color(
                                                 MyColors.themeRedColor)
-                                            : Colors.white,
+                                            : Get.context!.appColors.whiteColor,
                                         border: Border.all(
                                           color: isSelected
                                               ? const Color(
                                                   MyColors.themeRedColor)
-                                              : const Color(
-                                                  MyColors.lightGrayColor),
+                                              : Get.context!.appColors
+                                                  .lightGrayColor,
                                           width: 1.5,
                                         ),
                                       ),
                                       child: isSelected
                                           ? Icon(Icons.check,
-                                              size: 13.r, color: Colors.white)
+                                              size: 13.r,
+                                              color: Get.context!.appColors
+                                                  .whiteColor)
                                           : null,
                                     ),
                                   ],
@@ -192,24 +196,25 @@ class BlockScreen extends GetView<BlockController> {
                                     hintText: Strings.tellUsMore(context),
                                     hintStyle: TextStyle(
                                       fontSize: 13.sp,
-                                      color: const Color(MyColors.midGrayColor),
+                                      color:
+                                          Get.context!.appColors.midGrayColor,
                                       fontFamily: 'Poppins',
                                     ),
                                     contentPadding: EdgeInsets.all(14.r),
                                     fillColor:
-                                        const Color(MyColors.colorNeutral100),
+                                        Get.context!.appColors.colorNeutral100,
                                     filled: true,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12.r),
-                                      borderSide: const BorderSide(
-                                          color:
-                                              Color(MyColors.fieldBorderColor)),
+                                      borderSide: BorderSide(
+                                          color: Get.context!.appColors
+                                              .fieldBorderColor),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12.r),
-                                      borderSide: const BorderSide(
-                                          color:
-                                              Color(MyColors.fieldBorderColor)),
+                                      borderSide: BorderSide(
+                                          color: Get.context!.appColors
+                                              .fieldBorderColor),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12.r),
@@ -233,10 +238,12 @@ class BlockScreen extends GetView<BlockController> {
                   top: 12.0.h,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Get.context!.appColors.whiteColor,
                   border: Border(
                     top: BorderSide(
-                        color: Colors.black.withOpacity(0.08), width: 1),
+                        color:
+                            Get.context!.appColors.blackColor.withOpacity(0.08),
+                        width: 1),
                   ),
                 ),
                 child: controller.isSubmitting.value

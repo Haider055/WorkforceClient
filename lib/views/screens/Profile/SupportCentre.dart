@@ -6,6 +6,7 @@ import 'package:workforceclientapp/Controllers/SupportCentreController.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class SupportCentre extends GetView<SupportCentreController> {
   const SupportCentre({super.key});
@@ -28,15 +29,16 @@ class SupportCentre extends GetView<SupportCentreController> {
       top: false,
       bottom: false,
       child: Scaffold(
-        backgroundColor: const Color(MyColors.cardGrayColor100),
+        backgroundColor: Get.context!.appColors.cardGrayColor100,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -116,8 +118,9 @@ class SupportCentre extends GetView<SupportCentreController> {
                             onPressed: controller.getSupportCentreInfo,
                             child: Text(
                               Strings.retryText(context),
-                              style: const TextStyle(
-                                  color: Colors.white, fontFamily: 'Poppins'),
+                              style: TextStyle(
+                                  color: Get.context!.appColors.whiteColor,
+                                  fontFamily: 'Poppins'),
                             ),
                           ),
                         ],
@@ -165,7 +168,7 @@ class _ContactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: Get.context!.appColors.whiteColor,
       borderRadius: BorderRadius.circular(12.r),
       child: InkWell(
         borderRadius: BorderRadius.circular(12.r),

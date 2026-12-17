@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 
 class KeyboardDismissOverlay extends StatelessWidget {
@@ -38,7 +41,7 @@ class _DismissButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.black.withValues(alpha: 0.78),
+      color: Get.context!.appColors.blackColor.withValues(alpha: 0.78),
       shape: const CircleBorder(),
       elevation: 3,
       child: InkWell(
@@ -52,7 +55,7 @@ class _DismissButton extends StatelessWidget {
           padding: EdgeInsets.all(11.r),
           child: Icon(
             Icons.keyboard_hide_outlined,
-            color: Colors.white,
+            color: Get.context!.appColors.whiteColor,
             size: 22.sp,
           ),
         ),

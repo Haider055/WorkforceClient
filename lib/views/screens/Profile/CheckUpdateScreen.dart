@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class CheckUpdateScreen extends StatefulWidget {
   const CheckUpdateScreen({super.key});
@@ -58,19 +59,21 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Get.context!.appColors.whiteColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
+        surfaceTintColor: Get.context!.appColors.whiteColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        shape: const Border(
-          bottom: BorderSide(color: Color(0xFFEDEDEF)),
+        shape: Border(
+          bottom: BorderSide(
+              color: Get.context!.appColors.blackColor.withOpacity(0.5),
+              width: 0.2),
         ),
         leading: IconButton(
-          icon:
-              Icon(Icons.arrow_back_ios_new, size: 18.sp, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new,
+              size: 18.sp, color: Get.context!.appColors.blackColor),
           onPressed: Get.back,
         ),
         title: Text(
@@ -79,7 +82,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
             fontSize: 17.sp,
             fontWeight: FontWeight.w600,
             fontFamily: 'Poppins',
-            color: Colors.black,
+            color: Get.context!.appColors.blackColor,
           ),
         ),
       ),
@@ -101,7 +104,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
             style: TextStyle(
               fontSize: 14.sp,
               fontFamily: 'Poppins',
-              color: const Color(MyColors.darkGrayColor),
+              color: Get.context!.appColors.darkGrayColor,
             ),
           ),
         ],
@@ -150,7 +153,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
                 fontSize: 22.sp,
                 fontWeight: FontWeight.w700,
                 fontFamily: 'Poppins',
-                color: Colors.black,
+                color: Get.context!.appColors.blackColor,
               ),
             ),
             SizedBox(height: 10.h),
@@ -165,7 +168,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontFamily: 'Poppins',
-                color: const Color(MyColors.darkGrayColor),
+                color: Get.context!.appColors.darkGrayColor,
                 height: 1.5,
               ),
             ),
@@ -175,7 +178,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
               decoration: BoxDecoration(
-                color: const Color(0xFFF7F7F8),
+                color: Get.context!.appColors.appbackgroundColor,
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Row(
@@ -184,10 +187,10 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
                   Text(
                     'v$_currentVersion',
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                       fontFamily: 'Poppins',
-                      color: Colors.black,
+                      color: Get.context!.appColors.blackColor,
                     ),
                   ),
                   if (_updateAvailable) ...[
@@ -221,7 +224,7 @@ class _CheckUpdateScreenState extends State<CheckUpdateScreen> {
                   onPressed: () => _upgrader.sendUserToAppStore(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(MyColors.themeRedColor),
-                    foregroundColor: Colors.white,
+                    foregroundColor: Get.context!.appColors.whiteColor,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),

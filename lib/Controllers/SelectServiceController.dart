@@ -68,17 +68,11 @@ class SelectServiceController extends GetxController
       isLoggedIn.value = _prefs.getString("isLogin") ?? "loggedOut";
       print(isLoggedIn.value);
       isEnabled.value = true;
-      if (isLoggedIn.value != "loggedOut") {
-        // The raw WebSocket has no reliable "still alive?" check, and
-        // mobile networks/OSes routinely kill it while backgrounded, so
-        // always tear down and reconnect fresh instead of trusting it.
-        // Reverb doesn't replay events sent while disconnected, so also
-        // re-sync unread count / chat list via REST to catch anything
-        // missed while backgrounded.
-        _reconnectAndResync();
-      }
+      if (isLoggedIn.value != "loggedOut") {}
+      getUnredMessagesCount();
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
+      startChatListener();
       // _reverbWatchdogTimer?.cancel();
 
       // try {
@@ -673,6 +667,7 @@ class SelectServiceController extends GetxController
 
   void startChatListener() async {
     try {
+      Commons.showProgressDialog(Get.context!);
       _prefs = await SharedPreferences.getInstance();
       int clientId = _prefs.getInt('id')!;
       _currentClientId = clientId;
@@ -692,10 +687,11 @@ class SelectServiceController extends GetxController
       final token = await Commons.getUserToken();
       final options = SimpleFlutterReverbOptions(
         scheme: "wss",
-        host: "auftragnow.com",
+        host: "staging.auftragnow.de", //auftragnow.com
         port: "443",
-        appKey: Constants.pusherAPIkey,
-        authUrl: "${Constants.baseUrl}/broadcasting/auth",
+        appKey: "4ff6d12d375da4d98e3b", //Constants.pusherAPIkey,
+        authUrl:
+            "https://staging.auftragnow.de/api/broadcasting/auth", //"${Constants.baseUrl}/broadcasting/auth",
         authToken: token,
         privatePrefix: "private-",
         usePrefix: true,
@@ -739,8 +735,10 @@ class SelectServiceController extends GetxController
 
       print("Reverb connected & subscribed successfully");
       chatLinstenerRetryCount = 0;
+      Commons.hideProgressDialog();
       _startWatchdog();
     } catch (e) {
+      Commons.hideProgressDialog();
       print('Failed to initialize Reverb: $e');
       _retryConnection();
     }

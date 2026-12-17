@@ -8,6 +8,7 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class LegalGuidesScreen extends GetView<LegalGuidesController> {
   const LegalGuidesScreen({super.key});
@@ -18,15 +19,16 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
       top: false,
       bottom: false,
       child: Scaffold(
-        backgroundColor: const Color(MyColors.lightSilverColor),
+        backgroundColor: Get.context!.appColors.lightSilverColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -100,8 +102,9 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
                             onPressed: controller.loadGuides,
                             child: Text(
                               Strings.retryText(context),
-                              style: const TextStyle(
-                                  color: Colors.white, fontFamily: 'Poppins'),
+                              style: TextStyle(
+                                  color: Get.context!.appColors.whiteColor,
+                                  fontFamily: 'Poppins'),
                             ),
                           ),
                         ],
@@ -132,9 +135,9 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
                 child: Card(
                   elevation: 0,
                   margin: EdgeInsets.zero,
-                  color: Colors.white,
+                  color: Get.context!.appColors.whiteColor,
                   shape: RoundedRectangleBorder(
-                    side: const BorderSide(color: Colors.white),
+                    side: BorderSide(color: Get.context!.appColors.whiteColor),
                     borderRadius: BorderRadius.circular(9.r),
                   ),
                   child: Padding(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 /// Shimmering placeholder bubbles shown while a conversation loads.
 /// No extra package — the sweep is an AnimationController driving a
@@ -93,7 +95,7 @@ class _ChatLoadingSkeletonState extends State<ChatLoadingSkeleton>
         width: 86.w,
         height: 20.h,
         decoration: BoxDecoration(
-          color: const Color(MyColors.cardGrayColor100),
+          color: Get.context!.appColors.cardGrayColor100,
           borderRadius: BorderRadius.circular(20.r),
         ),
       ),
@@ -112,7 +114,7 @@ class _ChatLoadingSkeletonState extends State<ChatLoadingSkeleton>
         margin: EdgeInsets.symmetric(vertical: 4.r),
         padding: EdgeInsets.symmetric(vertical: 10.r, horizontal: 14.r),
         decoration: BoxDecoration(
-          color: const Color(MyColors.cardGrayColor100),
+          color: Get.context!.appColors.cardGrayColor100,
           // Matches the real bubbles: square corner on the sender's side.
           borderRadius: mine
               ? BorderRadius.only(
@@ -138,7 +140,7 @@ class _ChatLoadingSkeletonState extends State<ChatLoadingSkeleton>
                 // Last line stops short, the way real text wraps.
                 width: i == lines - 1 ? width * 0.45 : double.infinity,
                 decoration: BoxDecoration(
-                  color: const Color(MyColors.silverColor),
+                  color: Get.context!.appColors.silverColor,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
@@ -148,7 +150,7 @@ class _ChatLoadingSkeletonState extends State<ChatLoadingSkeleton>
               height: 7.h,
               width: 34.w,
               decoration: BoxDecoration(
-                color: const Color(MyColors.silverColor),
+                color: Get.context!.appColors.silverColor,
                 borderRadius: BorderRadius.circular(4.r),
               ),
             ),

@@ -11,6 +11,7 @@ import 'package:workforceclientapp/views/widgets/CommonTextFieldWhite.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ContactInformationScreen extends StatefulWidget {
   const ContactInformationScreen({super.key});
@@ -54,10 +55,11 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
             leadingWidth: MediaQuery.of(context).size.width.w,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                      width: 0.2),
                 ),
               ),
               child: Center(
@@ -86,7 +88,7 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
               ),
             ),
           ),
-          backgroundColor: const Color(MyColors.whiteColor),
+          backgroundColor: Get.context!.appColors.whiteColor,
           body: GestureDetector(
             onTap: () {
               FocusScope.of(Get.context!).unfocus();
@@ -97,14 +99,15 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
                   padding: EdgeInsets.all(12.0.r),
                   child: Card(
                     elevation: 0,
-                    color: const Color(MyColors.cardGrayColor100),
+                    color: Get.context!.appColors.cardGrayColor100,
                     child: Column(
                       children: [
                         Padding(
-                          padding: EdgeInsets.only(left: 10.0.w, top: 12.h),
+                          padding: EdgeInsets.only(
+                              left: 18.0.w, top: 12.h, right: 18.0.w),
                           child: Align(
                             alignment: Alignment.topLeft,
-                            child: HeadingTextW500(
+                            child: HeadingTextW600(
                                 text: Strings.fullNameAddressText(context),
                                 centerAlign: false,
                                 size: 16,
@@ -128,10 +131,11 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
                               }),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(left: 10.0.w, top: 12.h),
+                          padding: EdgeInsets.only(
+                              left: 18.0.w, top: 12.h, right: 18.0.w),
                           child: Align(
                             alignment: Alignment.topLeft,
-                            child: HeadingTextW500(
+                            child: HeadingTextW600(
                                 text: Strings.phoneText(context),
                                 centerAlign: false,
                                 size: 16,
@@ -170,8 +174,8 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
                                     borderSide: BorderSide(
                                       width: 2.w,
                                       color: phoneErrorText.isEmpty
-                                          ? const Color(
-                                              MyColors.fieldBorderColor)
+                                          ? Get.context!.appColors
+                                              .fieldBorderColor
                                           : Colors.red.withValues(alpha: 0.7),
                                     ),
                                   ),
@@ -180,15 +184,15 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
                                     borderSide: BorderSide(
                                       width: 2.w,
                                       color: phoneErrorText.isEmpty
-                                          ? const Color(
-                                              MyColors.fieldBorderColor)
+                                          ? Get.context!.appColors
+                                              .fieldBorderColor
                                           : Colors.red.withValues(alpha: 0.7),
                                     ),
                                   ),
 
                                   filled: true,
                                   fillColor: phoneErrorText.isEmpty
-                                      ? const Color(MyColors.whiteColor)
+                                      ? Get.context!.appColors.whiteColor
                                       : Colors.red.withValues(alpha: 0.12),
 
                                   hintStyle: TextStyle(
@@ -215,24 +219,24 @@ class _ContactInformationScreenState extends State<ContactInformationScreen> {
                                     borderRadius: BorderRadius.circular(10.r),
                                     borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor),
+                                      color: Get
+                                          .context!.appColors.fieldBorderColor,
                                     ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10.r),
                                     borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor),
+                                      color: Get
+                                          .context!.appColors.fieldBorderColor,
                                     ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10.r),
                                     borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor),
+                                      color: Get
+                                          .context!.appColors.fieldBorderColor,
                                     ),
                                   ),
                                 ),

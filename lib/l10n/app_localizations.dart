@@ -204,6 +204,24 @@ abstract class AppLocalizations {
   /// **'CANCELLED'**
   String get cancelledText;
 
+  /// No description provided for @lightText.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lightText;
+
+  /// No description provided for @darkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get darkText;
+
+  /// No description provided for @selectThemeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Theme'**
+  String get selectThemeText;
+
   /// No description provided for @loginText.
   ///
   /// In en, this message translates to:
@@ -227,6 +245,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Register'**
   String get registerText;
+
+  /// No description provided for @themeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeText;
 
   /// No description provided for @agreeText.
   ///

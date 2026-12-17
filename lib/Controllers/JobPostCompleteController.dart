@@ -10,6 +10,7 @@ import 'package:workforceclientapp/Controllers/NetworkController.dart';
 import 'package:workforceclientapp/Models/CheckBoxQuestion.dart';
 import 'package:workforceclientapp/Models/RadioQuestion.dart';
 import 'package:workforceclientapp/Models/TextQuestion.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'dart:convert';
@@ -256,7 +257,7 @@ class JobPostCompleteController extends GetxController {
                     fontSize: 17.5.sp,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'Poppins',
-                    color: const Color(MyColors.blackColor),
+                    color: Get.context!.appColors.blackColor,
                   ),
                 ),
                 SizedBox(height: 8.h),
@@ -267,7 +268,7 @@ class JobPostCompleteController extends GetxController {
                     fontSize: 13.5.sp,
                     height: 1.45,
                     fontFamily: 'Poppins',
-                    color: const Color(MyColors.darkGrayColor),
+                    color: Get.context!.appColors.darkGrayColor,
                   ),
                 ),
                 SizedBox(height: 22.h),
@@ -310,8 +311,8 @@ class JobPostCompleteController extends GetxController {
                       Get.offAllNamed(AppLinks.select_service_screen);
                     },
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(
-                          color: Color(MyColors.lightSilverColor)),
+                      side: BorderSide(
+                          color: Get.context!.appColors.lightSilverColor),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),
                       ),
@@ -323,7 +324,7 @@ class JobPostCompleteController extends GetxController {
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w600,
                         fontFamily: 'Poppins',
-                        color: const Color(MyColors.darkGrayColor),
+                        color: Get.context!.appColors.darkGrayColor,
                       ),
                     ),
                   ),
@@ -352,98 +353,94 @@ class JobPostCompleteController extends GetxController {
           ),
           child: Padding(
             padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 18.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  dialogIconsUrl.value,
-                  fit: BoxFit.contain,
-                  height: 112.h,
-                  width: 102.w,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Image.asset(
+                dialogIconsUrl.value,
+                fit: BoxFit.contain,
+                height: 112.h,
+                width: 102.w,
+              ),
+              SizedBox(height: 18.h),
+              Text(
+                Strings.failedText(Get.context!),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Poppins',
+                  color: Get.context!.appColors.blackColor,
                 ),
-                SizedBox(height: 18.h),
-                Text(
-                  Strings.failedText(Get.context!),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Poppins',
-                    color: const Color(MyColors.blackColor),
-                  ),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                res,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.5.sp,
+                  height: 1.45,
+                  fontFamily: 'Poppins',
+                  color: Get.context!.appColors.darkGrayColor,
                 ),
-                SizedBox(height: 8.h),
-                Text(
-                  res,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13.5.sp,
-                    height: 1.45,
-                    fontFamily: 'Poppins',
-                    color: const Color(MyColors.darkGrayColor),
-                  ),
-                ),
-                SizedBox(height: 22.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          side: const BorderSide(
-                              color: Color(MyColors.lightSilverColor)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          padding: EdgeInsets.symmetric(vertical: 13.h),
+              ),
+              SizedBox(height: 22.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(
+                            color: Get.context!.appColors.lightSilverColor),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
-                        onPressed: () {
-                          Get.back();
-                          Get.offAllNamed(AppLinks.select_service_screen);
-                        },
-                        child: Text(
-                          Strings.cancelText(Get.context!),
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontFamily: 'Poppins',
-                            color: const Color(MyColors.darkGrayColor),
-                          ),
+                        padding: EdgeInsets.symmetric(vertical: 13.h),
+                      ),
+                      onPressed: () {
+                        Get.back();
+                        Get.offAllNamed(AppLinks.select_service_screen);
+                      },
+                      child: Text(
+                        Strings.cancelText(Get.context!),
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontFamily: 'Poppins',
+                          color: Get.context!.appColors.darkGrayColor,
                         ),
                       ),
                     ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(MyColors.themeRedColor),
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12.r),
-                          ),
-                          padding: EdgeInsets.symmetric(vertical: 13.h),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(MyColors.themeRedColor),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
-                        onPressed: () async {
-                          // Close FIRST — otherwise postJob's progress dialog
-                          // opens on top of this one and they stack.
-                          Get.back();
-                          await Future.delayed(
-                              const Duration(milliseconds: 150));
-                          postJob();
-                        },
-                        child: Text(
-                          Strings.tryAgain(Get.context!),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontFamily: 'Poppins',
-                            color: Colors.white,
-                          ),
+                        padding: EdgeInsets.symmetric(vertical: 13.h),
+                      ),
+                      onPressed: () async {
+                        // Close FIRST — otherwise postJob's progress dialog
+                        // opens on top of this one and they stack.
+                        Get.back();
+                        await Future.delayed(const Duration(milliseconds: 150));
+                        postJob();
+                      },
+                      child: Text(
+                        Strings.tryAgain(Get.context!),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontFamily: 'Poppins',
+                          color: Colors.white,
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+            ]),
           ),
         ),
       ),
@@ -503,62 +500,59 @@ class JobPostCompleteController extends GetxController {
                 ),
               ),
               SizedBox(height: 20.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                            color: Color(MyColors.lightSilverColor)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                          color: Get.context!.appColors.lightSilverColor),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.r),
                       ),
-                      onPressed: () {
-                        Get.back();
-                        Get.back();
-                      },
-                      child: Text(
-                        Strings.cancelText(Get.context!),
-                        style: TextStyle(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                    ),
+                    onPressed: () {
+                      Get.back();
+                      Get.back();
+                    },
+                    child: Text(
+                      Strings.cancelText(Get.context!),
+                      style: TextStyle(
                           fontSize: 14.sp,
                           fontFamily: 'Poppins',
-                          color: const Color(MyColors.darkGrayColor),
-                        ),
-                      ),
+                          color: Get.context!.appColors.darkGrayColor),
                     ),
                   ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(MyColors.themeRedColor),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                      ),
-                      onPressed: () async {
-                        // Close first so a progress dialog opened by the
-                        // retry cannot collide with this one.
-                        Get.back();
-                        await Future.delayed(const Duration(milliseconds: 100));
-                        postJob();
-                      },
-                      child: Text(
-                        Strings.tryAgain(Get.context!),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: 'Poppins',
-                          color: Colors.white,
-                        ),
-                      ),
+                ),
+              ]),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(MyColors.themeRedColor),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                  ),
+                  onPressed: () async {
+                    // Close first so a progress dialog opened by the
+                    // retry cannot collide with this one.
+                    Get.back();
+                    await Future.delayed(const Duration(milliseconds: 100));
+                    postJob();
+                  },
+                  child: Text(
+                    Strings.tryAgain(Get.context!),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      fontFamily: 'Poppins',
+                      color: Colors.white,
                     ),
                   ),
-                ],
+                ),
               ),
             ],
           ),

@@ -4,6 +4,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 /// iOS 26 "Liquid Glass" style floating tab bar.
 ///
@@ -134,7 +137,7 @@ class _LiquidGlassNavBarState extends State<LiquidGlassNavBar>
                             borderRadius: BorderRadius.circular(radius),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black
+                                color: Get.context!.appColors.blackColor
                                     .withValues(alpha: isDark ? 0.14 : 0.055),
                                 blurRadius: 24,
                                 offset: const Offset(0, 7),
@@ -152,13 +155,17 @@ class _LiquidGlassNavBarState extends State<LiquidGlassNavBar>
                                   color: isDark
                                       ? const Color(0xFF202020).withValues(
                                           alpha: _NavTuning.barOpacityDark)
-                                      : Colors.white.withValues(
-                                          alpha: _NavTuning.barOpacityLight),
+                                      : Get.context!.appColors.whiteColor
+                                          .withValues(
+                                              alpha:
+                                                  _NavTuning.barOpacityLight),
                                   borderRadius: BorderRadius.circular(radius),
                                   border: Border.all(
                                     color: isDark
-                                        ? Colors.white.withValues(alpha: 0.12)
-                                        : Colors.white.withValues(alpha: 0.42),
+                                        ? Get.context!.appColors.whiteColor
+                                            .withValues(alpha: 0.12)
+                                        : Get.context!.appColors.whiteColor
+                                            .withValues(alpha: 0.42),
                                     width: 0.8,
                                   ),
                                 ),
@@ -228,8 +235,9 @@ class _GlassNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base =
-        isDark ? Colors.white.withValues(alpha: 0.78) : unselectedColor;
+    final base = isDark
+        ? Get.context!.appColors.whiteColor.withValues(alpha: 0.78)
+        : unselectedColor;
     final iconColor = selected ? selectedColor : base;
     final textColor = selected ? selectedColor.withValues(alpha: .8) : base;
 
@@ -399,8 +407,8 @@ class _LiquidPillState extends State<_LiquidPill>
               pinch: pinch,
               color: widget.color.withValues(
                   alpha: base + _NavTuning.pillHoldExtraOpacity * p),
-              borderColor:
-                  Colors.white.withValues(alpha: _NavTuning.pillHoldBorder * p),
+              borderColor: Get.context!.appColors.whiteColor
+                  .withValues(alpha: _NavTuning.pillHoldBorder * p),
             ),
           );
         },

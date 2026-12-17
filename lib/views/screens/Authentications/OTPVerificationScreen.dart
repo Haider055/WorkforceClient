@@ -15,6 +15,7 @@ import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:workforceclientapp/views/widgets/RedClickableText.dart';
 import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class OTPVerificationScreen extends GetView<OTPVerificationController> {
   const OTPVerificationScreen({super.key});
@@ -48,7 +49,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
         return false;
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: Column(
           children: [
             SizedBox(
@@ -67,7 +68,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                     padding: EdgeInsets.only(
                         left: 5.w, right: 5.w, top: 2.5.w, bottom: 2.5.w),
                     decoration: BoxDecoration(
-                      color: const Color(MyColors.lightSilverColor)
+                      color: Get.context!.appColors.lightSilverColor
                           .withOpacity(0.9),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
@@ -347,7 +348,8 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                                           decoration: defaultPinTheme
                                               .decoration!
                                               .copyWith(
-                                            color: Colors.white,
+                                            color: Get
+                                                .context!.appColors.whiteColor,
                                             borderRadius:
                                                 BorderRadius.circular(15.r),
                                             border: Border.all(
@@ -447,7 +449,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
     controller.pinCode.value = '';
     Get.dialog(
       Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
@@ -470,8 +472,8 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                 Text(
                   Strings.failedText(Get.context!),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(MyColors.blackColor),
+                  style: TextStyle(
+                    color: Get.context!.appColors.blackColor,
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'Poppins',
@@ -485,7 +487,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                   maxLines: 6,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: const Color(MyColors.blackColor).withOpacity(0.7),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.7),
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins',
@@ -499,7 +501,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(MyColors.themeRedColor),
-                      foregroundColor: Colors.white,
+                      foregroundColor: Get.context!.appColors.whiteColor,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -522,7 +524,7 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
         ),
       ),
       barrierDismissible: true,
-      barrierColor: Colors.black.withValues(alpha: 0.45),
+      barrierColor: Get.context!.appColors.blackColor.withOpacity(0.50),
     );
   }
 }

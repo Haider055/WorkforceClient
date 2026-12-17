@@ -1,6 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class FullWidthButton extends StatelessWidget {
   final String text;
@@ -39,8 +41,8 @@ class FullWidthButton extends StatelessWidget {
             maxFontSize: 18,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: Colors.white,
+            style: TextStyle(
+                color: Get.context!.appColors.whiteColor,
                 fontSize: 18,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w500),

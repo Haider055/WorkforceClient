@@ -30,6 +30,7 @@ import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW700.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:lottie/lottie.dart' as lottie;
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
   const OrdersDetailsScreen({super.key});
@@ -45,15 +46,16 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
       },
       child: Obx(() {
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width.w,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                      width: 0.2),
                 ),
               ),
               child: Center(
@@ -91,7 +93,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                   right: 0,
                                   child: PopupMenuButton<int>(
                                     color:
-                                        const Color(MyColors.cardBlueColor50),
+                                        Get.context!.appColors.cardBlueColor50,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12.r),
                                     ),
@@ -255,7 +257,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                     horizontal: 14.w, vertical: 8.h),
                                 padding: EdgeInsets.all(4.r),
                                 decoration: BoxDecoration(
-                                  color: const Color(MyColors.cardGrayColor100),
+                                  color:
+                                      Get.context!.appColors.cardGrayColor100,
                                   borderRadius: BorderRadius.circular(14.r),
                                 ),
                                 child: TabBar(
@@ -274,9 +277,9 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                   ),
                                   indicatorSize: TabBarIndicatorSize.tab,
                                   dividerColor: Colors.transparent,
-                                  labelColor: Colors.white,
+                                  labelColor: Get.context!.appColors.whiteColor,
                                   unselectedLabelColor:
-                                      const Color(MyColors.darkGrayColor),
+                                      Get.context!.appColors.darkGrayColor,
                                   labelStyle: TextStyle(
                                     fontSize: 13.5.sp,
                                     fontWeight: FontWeight.w600,
@@ -373,7 +376,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             ? const SizedBox()
             : Container(
                 height: 0.5.h,
-                color: const Color(MyColors.lightGrayColor),
+                color: Get.context!.appColors.lightGrayColor,
               )
       ],
     );
@@ -438,7 +441,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0.r),
           ),
-          color: const Color(MyColors.cardGrayColor100),
+          color: Get.context!.appColors.cardGrayColor200,
           child: Padding(
             padding: EdgeInsets.all(16.0.r),
             child: Column(
@@ -465,12 +468,13 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   children: [
                     CircleAvatar(
                       radius: 24.r,
-                      backgroundColor: const Color(MyColors.silverColor),
+                      backgroundColor: Get.context!.appColors.silverColor,
                       backgroundImage: tradesman.profileImg != null
                           ? NetworkImage(tradesman.profileImg!)
                           : null,
                       child: tradesman.profileImg == null
-                          ? const Icon(Icons.person, color: Colors.white)
+                          ? Icon(Icons.person,
+                              color: Get.context!.appColors.whiteColor)
                           : null,
                     ),
                     SizedBox(width: 12.w),
@@ -504,7 +508,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
                                       fontFamily: 'Poppins',
-                                      color: Colors.black,
+                                      color: Get.context!.appColors.blackColor,
                                     ),
                                   ),
                                 ),
@@ -517,7 +521,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 fontFamily: 'Poppins',
-                                color: const Color(MyColors.darkGrayColor),
+                                color: Get.context!.appColors.darkGrayColor,
                               ),
                             ),
                         ],
@@ -528,8 +532,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                 if (review != null) ...[
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 12.h),
-                    child: const Divider(
-                        height: 1, color: Color(MyColors.silverColor)),
+                    child: Divider(
+                        height: 1, color: Get.context!.appColors.silverColor),
                   ),
                   HeadingTextW500(
                     text: Strings.reviews(Get.context!),
@@ -558,7 +562,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                           style: TextStyle(
                             fontSize: 11.5.sp,
                             fontFamily: 'Poppins',
-                            color: const Color(MyColors.darkGrayColor),
+                            color: Get.context!.appColors.darkGrayColor,
                           ),
                         ),
                       ),
@@ -572,7 +576,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         fontSize: 13.sp,
                         height: 1.5,
                         fontFamily: 'Poppins',
-                        color: Colors.black,
+                        color: Get.context!.appColors.blackColor,
                       ),
                     ),
                   ],
@@ -799,13 +803,13 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               child: Card(
                 elevation: 0,
                 color: controller.postedJobDetail.status!.value == "open"
-                    ? const Color(MyColors.cardColorSky200)
+                    ? Get.context!.appColors.cardColorSky200
                     : controller.postedJobDetail.status!.value == "in_progress"
-                        ? const Color(MyColors.cardColorGreenLight)
+                        ? Get.context!.appColors.cardColorGreenLight
                         : controller.postedJobDetail.status!.value ==
                                 "cancelled"
-                            ? const Color(MyColors.cardcolorOrange200)
-                            : const Color(MyColors.cardColorGreen200),
+                            ? Get.context!.appColors.cardcolorOrange200
+                            : Get.context!.appColors.cardColorGreen200,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6.r)),
                 child: Padding(
@@ -902,7 +906,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   maxFontSize: 12,
                   minFontSize: 10,
                   style: TextStyle(
-                    color: const Color(MyColors.blackColor80),
+                    color: Get.context!.appColors.blackColor80,
                     fontSize: 12.sp, // responsive font size
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins',
@@ -964,7 +968,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                         child: Container(
                           width: 14.w,
                           height: 2,
-                          color: Colors.black38,
+                          color: Get.context!.appColors.blackColor
+                              .withOpacity(0.38),
                         ),
                       ),
                       AutoSizeText(
@@ -1024,7 +1029,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8.0.r),
                           ),
-                          color: const Color(MyColors.cardGrayColor100),
+                          color: Get.context!.appColors.cardGrayColor100,
                           child: Padding(
                             padding: EdgeInsets.all(8.0.r),
                             child: Column(
@@ -1062,7 +1067,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                         text: Strings.youGot(Get.context!),
                                         style: TextStyle(
                                           fontFamily: 'Poppins',
-                                          color: Colors.black,
+                                          color:
+                                              Get.context!.appColors.blackColor,
                                           fontSize: 14.sp,
                                         ),
                                         children: [
@@ -1082,8 +1088,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                                 Strings.pickTheBestAndStartWork(
                                                     Get.context!),
                                             style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.blackColor),
+                                              color: Get.context!.appColors
+                                                  .blackColor,
                                               fontFamily: 'Poppins',
                                               fontSize: 14.sp,
                                             ),
@@ -1217,7 +1223,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             padding: EdgeInsets.only(left: 14.0.w, right: 14.0.w, top: 10.0.h),
             child: Card(
               elevation: 0,
-              color: const Color(MyColors.cardGrayColor50),
+              color: Get.context!.appColors.cardGrayColor50,
               child: Padding(
                 padding: EdgeInsets.all(4.0.r),
                 child: Column(
@@ -1291,7 +1297,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             padding: EdgeInsets.all(14.0.r),
             child: Card(
               elevation: 0,
-              color: const Color(MyColors.cardGrayColor50),
+              color: Get.context!.appColors.cardGrayColor50,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -1336,7 +1342,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               width: MediaQuery.of(Get.context!).size.width.w,
               child: Card(
                 elevation: 0,
-                color: const Color(MyColors.cardGrayColor50),
+                color: Get.context!.appColors.cardGrayColor50,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1417,7 +1423,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
               height: MediaQuery.of(Get.context!).size.height.h / 2,
               child: Card(
                 elevation: 0,
-                color: const Color(MyColors.lightSilverColor),
+                color: Get.context!.appColors.lightSilverColor,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1434,7 +1440,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                       padding: EdgeInsets.all(6.0.r),
                       child: Card(
                         elevation: 0,
-                        color: Colors.white,
+                        color: Get.context!.appColors.whiteColor,
                         child: Padding(
                           padding: EdgeInsets.all(7.0.r),
                           child: Column(
@@ -1449,7 +1455,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       overflow: TextOverflow.visible,
                                       text: TextSpan(
                                         style: TextStyle(
-                                          color: Colors.black,
+                                          color:
+                                              Get.context!.appColors.blackColor,
                                           fontSize: 13.sp,
                                         ),
                                         children: [
@@ -1457,8 +1464,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                             text:
                                                 "${Strings.addressText(Get.context!)}: ",
                                             style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.blackColor),
+                                              color: Get.context!.appColors
+                                                  .blackColor,
                                               fontFamily: 'Poppins',
                                               fontSize: 14.sp,
                                               fontWeight: FontWeight.w500,
@@ -1469,8 +1476,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                                     .postedJobDetail.location ??
                                                 "N/A",
                                             style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.blackColor),
+                                              color: Get.context!.appColors
+                                                  .blackColor,
                                               fontFamily: 'Poppins',
                                               fontSize: 14.sp,
                                             ),
@@ -1487,7 +1494,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
                                   style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontSize: 13.sp,
                                   ),
                                   children: [
@@ -1495,7 +1502,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       text:
                                           "${Strings.postcodeText(Get.context!)}: ",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w500,
@@ -1506,7 +1514,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                           controller.postedJobDetail.postcode ??
                                               "N/A",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                       ),
@@ -1520,7 +1529,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
                                   style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontSize: 13.sp,
                                   ),
                                   children: [
@@ -1528,7 +1537,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       text:
                                           "${Strings.cityText(Get.context!)}: ",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w500,
@@ -1538,7 +1548,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       text: controller.postedJobDetail.city ??
                                           "N/A",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                       ),
@@ -1552,7 +1563,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
                                   style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontSize: 13.sp,
                                   ),
                                   children: [
@@ -1560,7 +1571,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       text:
                                           "${Strings.countryText(Get.context!)}: ",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w500,
@@ -1571,7 +1583,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                           controller.postedJobDetail.country ??
                                               "N/A",
                                       style: TextStyle(
-                                        color: const Color(MyColors.blackColor),
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontFamily: 'Poppins',
                                         fontSize: 14.sp,
                                       ),
@@ -1662,7 +1675,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
       context: Get.context!,
       barrierDismissible: true,
       builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.blackColor,
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -1673,8 +1686,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             children: [
               Container(
                 padding: EdgeInsets.all(14.r),
-                decoration: const BoxDecoration(
-                  color: Color(MyColors.cardColorGreen200),
+                decoration: BoxDecoration(
+                  color: Get.context!.appColors.cardColorGreen200,
                   shape: BoxShape.circle,
                 ),
                 child: SvgPicture.asset(
@@ -1691,7 +1704,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   fontSize: 17.sp,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.blackColor),
+                  color: Get.context!.appColors.blackColor,
                 ),
               ),
               SizedBox(height: 10.h),
@@ -1701,7 +1714,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.darkGrayColor),
+                  color: Get.context!.appColors.darkGrayColor,
                   height: 1.4,
                 ),
               ),
@@ -1741,7 +1754,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
       context: Get.context!,
       barrierDismissible: true,
       builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -1752,8 +1765,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
             children: [
               Container(
                 padding: EdgeInsets.all(14.r),
-                decoration: const BoxDecoration(
-                  color: Color(MyColors.cardColorGreen200),
+                decoration: BoxDecoration(
+                  color: Get.context!.appColors.cardColorGreen200,
                   shape: BoxShape.circle,
                 ),
                 child: SvgPicture.asset(
@@ -1770,7 +1783,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                   fontSize: 17.sp,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.blackColor),
+                  color: Get.context!.appColors.blackColor,
                 ),
               ),
               SizedBox(height: 10.h),
@@ -1780,7 +1793,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.darkGrayColor),
+                  color: Get.context!.appColors.darkGrayColor,
                   height: 1.4,
                 ),
               ),
@@ -2082,7 +2095,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10)),
-                color: const Color(MyColors.colorNeutral100),
+                color: Get.context!.appColors.colorNeutral100,
                 child: Column(children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2100,8 +2113,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                             padding:
                                                 EdgeInsets.only(left: 12.0.w),
                                             child: Card(
-                                              color: const Color(
-                                                  MyColors.infoYellowColor),
+                                              color: Get.context!.appColors
+                                                  .infoYellowColor,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.only(
                                                     bottomLeft:
@@ -2150,8 +2163,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 child: Padding(
                                   padding: EdgeInsets.only(left: 12.0.w),
                                   child: Card(
-                                    color:
-                                        const Color(MyColors.cardColorGreen200),
+                                    color: Get
+                                        .context!.appColors.cardColorGreen200,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.only(
                                           bottomLeft: Radius.circular(9.r),
@@ -2246,7 +2259,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                               maxLines: 1,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w600,
-                                                  color: Colors.black,
+                                                  color: Get.context!.appColors
+                                                      .blackColor,
                                                   fontSize: 14.0.sp),
                                             ),
                                           ),
@@ -2269,7 +2283,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                               overflow: TextOverflow.ellipsis,
                                               text: TextSpan(
                                                 style: TextStyle(
-                                                  color: Colors.black,
+                                                  color: Get.context!.appColors
+                                                      .blackColor,
                                                   fontSize: 13.sp,
                                                 ),
                                                 children: [
@@ -2314,8 +2329,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                           child: Text(
                                             "${tradesmen.reviewsCount ?? 0} ${Strings.reviews(Get.context!)}",
                                             style: TextStyle(
-                                                color: const Color(
-                                                    MyColors.midGrayColor),
+                                                color: Get.context!.appColors
+                                                    .midGrayColor,
                                                 fontSize: 12.8.sp),
                                           ),
                                         ),
@@ -2377,7 +2392,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                     fontFamily: 'Poppins',
                                     fontSize: 12.0.sp),
                                 style: TextStyle(
-                                    color: Colors.black,
+                                    color: Get.context!.appColors.blackColor,
                                     fontFamily: 'Poppins',
                                     fontSize: 14.0.sp))),
                       ),
@@ -2393,19 +2408,19 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                 color: controller
                                             .postedJobDetail.status!.value ==
                                         "open"
-                                    ? const Color(MyColors.cardColorSky200)
+                                    ? Get.context!.appColors.cardColorSky200
                                     : controller.postedJobDetail.status!
                                                 .value ==
                                             "in_progress"
-                                        ? const Color(
-                                            MyColors.cardColorGreenLight)
+                                        ? Get.context!.appColors
+                                            .cardColorGreenLight
                                         : controller.postedJobDetail.status!
                                                     .value ==
                                                 "cancelled"
-                                            ? const Color(
-                                                MyColors.cardcolorOrange200)
-                                            : const Color(
-                                                MyColors.cardColorGreen200),
+                                            ? Get.context!.appColors
+                                                .cardcolorOrange200
+                                            : Get.context!.appColors
+                                                .cardColorGreen200,
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(6.r)),
                                 child: Padding(
@@ -2680,7 +2695,8 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       ? 14.w
                                       : 0.w,
                                   height: 2,
-                                  color: Colors.black38,
+                                  color: Get.context!.appColors.blackColor
+                                      .withOpacity(0.38),
                                 ),
                               ),
                               controller.postedJobDetail.status!.value ==
@@ -2703,7 +2719,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                       "completed"
                                   ? HeadingTextW500(
                                       text: Commons.formatDate(controller
-                                              .postedJobDetail.startedAt ??
+                                              .postedJobDetail.completedAt ??
                                           ''),
                                       centerAlign: true,
                                       size: 13,
@@ -2767,10 +2783,10 @@ class _ImageGalleryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Get.context!.appColors.blackColor,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: Get.context!.appColors.blackColor,
+        iconTheme: IconThemeData(color: Get.context!.appColors.whiteColor),
       ),
       body: PhotoViewGallery.builder(
         scrollPhysics: const BouncingScrollPhysics(),
@@ -2783,8 +2799,9 @@ class _ImageGalleryScreen extends StatelessWidget {
             maxScale: PhotoViewComputedScale.covered * 2,
           );
         },
-        loadingBuilder: (context, event) => const Center(
-          child: CircularProgressIndicator(color: Colors.white),
+        loadingBuilder: (context, event) => Center(
+          child: CircularProgressIndicator(
+              color: Get.context!.appColors.whiteColor),
         ),
       ),
     );
@@ -2859,11 +2876,12 @@ class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
                 child: Container(
                   padding: EdgeInsets.all(4.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Get.context!.appColors.whiteColor,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: Get.context!.appColors.blackColor
+                            .withValues(alpha: 0.2),
                         blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/route_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class HeadingText extends StatelessWidget {
   final String text;
@@ -19,7 +21,7 @@ class HeadingText extends StatelessWidget {
         text,
         textAlign: centerAlign ? TextAlign.center : TextAlign.start,
         style: TextStyle(
-          color: Colors.black,
+          color: Get.context!.appColors.blackColor,
           fontSize: 22.sp, // responsive font
           fontWeight: FontWeight.w600,
           fontFamily: 'Poppins',

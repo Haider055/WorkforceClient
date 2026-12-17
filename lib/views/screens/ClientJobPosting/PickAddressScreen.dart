@@ -18,6 +18,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class PickAddressScreen extends GetView<PickAddressController> {
   const PickAddressScreen({super.key});
@@ -34,15 +35,16 @@ class PickAddressScreen extends GetView<PickAddressController> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Stack(
@@ -109,7 +111,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
               currentStep: Constants.currentJobPostingStep.value,
               selectedColor: const Color(MyColors.themeRedColor),
               unselectedColor:
-                  const Color(MyColors.silverColor).withOpacity(0.8),
+                  Get.context!.appColors.silverColor.withOpacity(0.8),
             );
           }),
           Align(
@@ -122,7 +124,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                   "${Strings.step(Get.context!)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
                   style: TextStyle(
                       fontSize: 13.5.sp,
-                      color: const Color(MyColors.midGrayColor)),
+                      color: Get.context!.appColors.midGrayColor),
                 );
               }),
             ),
@@ -187,13 +189,13 @@ class PickAddressScreen extends GetView<PickAddressController> {
     return Material(
       elevation: 4,
       borderRadius: BorderRadius.circular(12.r),
-      color: Colors.white,
+      color: Get.context!.appColors.whiteColor,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),
         child: Row(
           children: [
             Icon(Icons.search,
-                size: 20.sp, color: const Color(MyColors.midGrayColor)),
+                size: 20.sp, color: Get.context!.appColors.midGrayColor),
             SizedBox(width: 8.w),
             Expanded(
               child: PlaceSearchField(
@@ -219,7 +221,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                   return Material(
                     type: MaterialType.card,
                     elevation: 4,
-                    color: Colors.white,
+                    color: Get.context!.appColors.whiteColor,
                     borderRadius: BorderRadius.circular(8),
                     child: child,
                   );
@@ -250,7 +252,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                     child: Icon(
                       Icons.close,
                       size: 18.sp,
-                      color: const Color(MyColors.midGrayColor),
+                      color: Get.context!.appColors.midGrayColor,
                     ),
                   ),
                 );
@@ -268,7 +270,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
         decoration: BoxDecoration(
-          color: const Color(MyColors.blackColor80),
+          color: Get.context!.appColors.blackColor80,
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: Row(
@@ -284,8 +286,8 @@ class PickAddressScreen extends GetView<PickAddressController> {
                 maxFontSize: 12,
                 textAlign: TextAlign.center,
                 maxLines: 2,
-                style: const TextStyle(
-                    color: Colors.white,
+                style: TextStyle(
+                    color: Get.context!.appColors.whiteColor,
                     fontSize: 11,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins'),
@@ -299,7 +301,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
 
   Widget _buildRecenterButton() {
     return Material(
-      color: Colors.white,
+      color: Get.context!.appColors.whiteColor,
       elevation: 3,
       shape: const CircleBorder(),
       child: InkWell(
@@ -319,11 +321,11 @@ class PickAddressScreen extends GetView<PickAddressController> {
   Widget _buildBottomPanel(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Get.context!.appColors.whiteColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
+            color: Get.context!.appColors.blackColor.withValues(alpha: 0.10),
             blurRadius: 12,
             offset: const Offset(0, -3),
           ),
@@ -341,14 +343,15 @@ class PickAddressScreen extends GetView<PickAddressController> {
                 width: 38.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: const Color(MyColors.lightSilverColor),
+                  color: Get.context!.appColors.lightSilverColor,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
             ),
 
             _buildSelectedRow(context),
-            Divider(height: 1.h, color: const Color(MyColors.cardGrayColor100)),
+            Divider(
+                height: 1.h, color: Get.context!.appColors.cardGrayColor100),
             _buildCurrentLocationRow(context),
             Obx(() {
               final saved = controller.savedLocation.value;
@@ -357,7 +360,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                 children: [
                   Divider(
                       height: 1.h,
-                      color: const Color(MyColors.cardGrayColor100)),
+                      color: Get.context!.appColors.cardGrayColor100),
                   _buildSavedRow(context, saved),
                 ],
               );
@@ -426,7 +429,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                     Strings.findYourAddress(context),
                     style: TextStyle(
                       fontSize: 12.5.sp,
-                      color: const Color(MyColors.midGrayColor),
+                      color: Get.context!.appColors.midGrayColor,
                       fontFamily: 'Poppins',
                     ),
                   ),
@@ -438,7 +441,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                     style: TextStyle(
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                      color: Get.context!.appColors.blackColor,
                       fontFamily: 'Poppins',
                     ),
                   ),
@@ -448,7 +451,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
                       city,
                       style: TextStyle(
                         fontSize: 13.sp,
-                        color: const Color(MyColors.midGrayColor),
+                        color: Get.context!.appColors.midGrayColor,
                         fontFamily: 'Poppins',
                       ),
                     ),
@@ -504,10 +507,10 @@ class PickAddressScreen extends GetView<PickAddressController> {
                         maxLines: 1,
                         minFontSize: 9,
                         maxFontSize: 15,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Colors.black,
+                          color: Get.context!.appColors.blackColor,
                           fontFamily: 'Poppins',
                         )),
                     SizedBox(height: 1.h),
@@ -550,8 +553,8 @@ class PickAddressScreen extends GetView<PickAddressController> {
           children: [
             _iconBox(
               icon: Icons.history,
-              background: const Color(MyColors.cardGrayColor100),
-              iconColor: const Color(MyColors.darkGrayColor),
+              background: Get.context!.appColors.cardGrayColor100,
+              iconColor: Get.context!.appColors.darkGrayColor,
             ),
             SizedBox(width: 12.w),
             Expanded(
@@ -562,10 +565,10 @@ class PickAddressScreen extends GetView<PickAddressController> {
                       maxLines: 1,
                       minFontSize: 9,
                       maxFontSize: 14,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: Get.context!.appColors.blackColor,
                         fontFamily: 'Poppins',
                       )),
                   SizedBox(height: 1.h),
@@ -573,10 +576,10 @@ class PickAddressScreen extends GetView<PickAddressController> {
                       maxLines: 3,
                       minFontSize: 7,
                       maxFontSize: 13,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
-                        color: Color(MyColors.midGrayColor),
+                        color: Get.context!.appColors.midGrayColor,
                         fontFamily: 'Poppins',
                       )),
                 ],
@@ -588,7 +591,7 @@ class PickAddressScreen extends GetView<PickAddressController> {
               child: Padding(
                 padding: EdgeInsets.only(left: 8.w),
                 child: Icon(Icons.delete_outline,
-                    size: 20.sp, color: const Color(MyColors.midGrayColor)),
+                    size: 20.sp, color: Get.context!.appColors.midGrayColor),
               ),
             ),
           ],
@@ -621,7 +624,8 @@ class PickAddressScreen extends GetView<PickAddressController> {
         color: Color(MyColors.themeRedColor),
         shape: BoxShape.circle,
       ),
-      child: Icon(Icons.check, size: 14.sp, color: Colors.white),
+      child: Icon(Icons.check,
+          size: 14.sp, color: Get.context!.appColors.whiteColor),
     );
   }
 

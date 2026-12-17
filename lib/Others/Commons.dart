@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workforceclientapp/Controllers/NetworkController.dart';
 import 'package:workforceclientapp/Controllers/ProfileController.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/CupertinoProgressDialog.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -99,7 +100,7 @@ class Commons {
       builder: (context) => Dialog(
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-        backgroundColor: const Color(MyColors.colorRed200),
+        backgroundColor: Get.context!.appColors.colorRed200,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
           child: Column(
@@ -226,6 +227,24 @@ class Commons {
       return dateStr;
     }
   }
+
+  static String formatTime(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return '';
+    try {
+      final d = DateTime.parse(dateStr);
+      final hour = d.hour > 12 ? d.hour - 12 : (d.hour == 0 ? 12 : d.hour);
+      final period = d.hour >= 12 ? 'PM' : 'AM';
+      return '${hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')} $period';
+    } catch (_) {
+      return dateStr;
+    }
+  }
+
+  static String getCurrentDateTime() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')} '
+        '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}';
+  }
 }
 
 class _TooManyAttemptsDialog extends StatefulWidget {
@@ -306,8 +325,8 @@ class _TooManyAttemptsDialogState extends State<_TooManyAttemptsDialog> {
                 Text(
                   Strings.tooManyAttemptsText(context),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(MyColors.blackColor),
+                  style: TextStyle(
+                    color: Get.context!.appColors.blackColor,
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'Poppins',
@@ -321,8 +340,8 @@ class _TooManyAttemptsDialogState extends State<_TooManyAttemptsDialog> {
                       : Strings.tooManyAttemptsDescriptionText(context),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color:
-                        const Color(MyColors.blackColor).withValues(alpha: 0.7),
+                    color: Get.context!.appColors.blackColor
+                        .withValues(alpha: 0.7),
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Poppins',

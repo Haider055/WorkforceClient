@@ -60,6 +60,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancelledText => 'İPTAL EDİLDİ';
 
   @override
+  String get lightText => 'Işık';
+
+  @override
+  String get darkText => 'Karanlık';
+
+  @override
+  String get selectThemeText => 'Tema seçin';
+
+  @override
   String get loginText => 'Giriş Yap';
 
   @override
@@ -70,6 +79,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get registerText => 'Kayıt Ol';
+
+  @override
+  String get themeText => 'tema';
 
   @override
   String get agreeText => 'kabul etmek';

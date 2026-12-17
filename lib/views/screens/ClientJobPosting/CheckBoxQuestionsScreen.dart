@@ -22,6 +22,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class CheckBoxQuestionsScreen extends StatefulWidget {
   const CheckBoxQuestionsScreen({super.key});
@@ -171,15 +172,16 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
         },
         child: Scaffold(
           resizeToAvoidBottomInset: true,
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                      width: 0.2),
                 ),
               ),
               child: Center(
@@ -226,7 +228,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                           totalSteps: Constants.jobPostingSteps,
                           currentStep: Constants.currentJobPostingStep.value,
                           selectedColor: const Color(MyColors.themeRedColor),
-                          unselectedColor: const Color(MyColors.silverColor)
+                          unselectedColor: Get.context!.appColors.blackColor
                               .withOpacity(0.8),
                         ),
                       );
@@ -240,7 +242,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                             "${Strings.step(Get.context!)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
                             style: TextStyle(
                                 fontSize: 14.5.sp,
-                                color: const Color(MyColors.midGrayColor)),
+                                color: Get.context!.appColors.midGrayColor),
                           ),
                         ),
                       );
@@ -496,11 +498,11 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
       child: GestureDetector(
         onTap: () => _setCheckboxOption(question, option, !option.selected),
         child: Card(
-          color: Colors.white,
+          color: Get.context!.appColors.whiteColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10.0.r),
-            side: const BorderSide(
-              color: Color(MyColors.silverColor),
+            side: BorderSide(
+              color: Get.context!.appColors.silverColor,
               width: 1,
             ),
           ),
@@ -567,13 +569,13 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
           elevation: 0,
           color: selectAnswer == option.optionText
               ? Colors.red.shade50
-              : const Color(MyColors.whiteColor),
+              : Get.context!.appColors.whiteColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0.r),
             side: BorderSide(
               color: selectAnswer == option.optionText
                   ? const Color(MyColors.themeRedColor)
-                  : const Color(MyColors.silverColor),
+                  : Get.context!.appColors.silverColor,
             ),
           ),
           child: RadioListTile(
@@ -601,7 +603,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
     return Expanded(
       child: Card(
         elevation: 0,
-        color: const Color(MyColors.cardGrayColor50),
+        color: Get.context!.appColors.cardGrayColor50,
         child: Padding(
           padding: EdgeInsets.only(bottom: 8.0.h),
           child: Column(
@@ -652,7 +654,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
     return Expanded(
       child: Card(
         elevation: 0,
-        color: const Color(MyColors.cardGrayColor50),
+        color: Get.context!.appColors.cardGrayColor50,
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -700,7 +702,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                   },
                   cursorColor: const Color(MyColors.themeRedColor),
                   decoration: InputDecoration(
-                      fillColor: const Color(MyColors.whiteColor),
+                      fillColor: Get.context!.appColors.whiteColor,
                       filled: true,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(9.0.r),

@@ -13,6 +13,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class JobTitleScreen extends GetView<JobTitleController> {
   const JobTitleScreen({super.key});
@@ -28,15 +29,16 @@ class JobTitleScreen extends GetView<JobTitleController> {
         },
         child: Scaffold(
           resizeToAvoidBottomInset: false,
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           appBar: AppBar(
             leadingWidth: MediaQuery.of(context).size.width,
             leading: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Get.context!.appColors.whiteColor,
                 border: Border(
                   bottom: BorderSide(
-                      color: Colors.black.withOpacity(0.5), width: 0.2),
+                      color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                      width: 0.2),
                 ),
               ),
               child: Center(
@@ -73,7 +75,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                             totalSteps: Constants.jobPostingSteps,
                             currentStep: Constants.currentJobPostingStep.value,
                             selectedColor: const Color(MyColors.themeRedColor),
-                            unselectedColor: const Color(MyColors.silverColor)
+                            unselectedColor: Get.context!.appColors.silverColor
                                 .withOpacity(0.8),
                           ),
                         );
@@ -89,7 +91,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                               "${Strings.step(context)} ${Constants.currentJobPostingStep.value}/${Constants.jobPostingSteps}",
                               style: TextStyle(
                                 fontSize: 14.5.sp,
-                                color: const Color(MyColors.midGrayColor),
+                                color: Get.context!.appColors.midGrayColor,
                               ),
                             );
                           }),
@@ -105,7 +107,7 @@ class JobTitleScreen extends GetView<JobTitleController> {
                     child: Column(
                       children: [
                         Card(
-                          color: const Color(MyColors.cardGrayColor50),
+                          color: Get.context!.appColors.cardGrayColor50,
                           elevation: 0,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -157,21 +159,20 @@ class JobTitleScreen extends GetView<JobTitleController> {
                                     hintText: Strings.jobTitleHint(context),
                                     hintStyle: TextStyle(
                                       fontSize: 15.sp,
-                                      color: const Color(
-                                        MyColors.darkGrayColor,
-                                      ),
+                                      color:
+                                          Get.context!.appColors.darkGrayColor,
                                       fontWeight: FontWeight.w400,
                                     ),
-                                    fillColor: const Color(
-                                      MyColors.whiteColor,
-                                    ),
+                                    fillColor:
+                                        Get.context!.appColors.whiteColor,
                                     filled: true,
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(
                                         9.0.r,
                                       ),
-                                      borderSide: const BorderSide(
-                                        color: Color(MyColors.lightGrayColor),
+                                      borderSide: BorderSide(
+                                        color: Get
+                                            .context!.appColors.lightGrayColor,
                                       ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
@@ -186,8 +187,9 @@ class JobTitleScreen extends GetView<JobTitleController> {
                                       borderRadius: BorderRadius.circular(
                                         9.0.r,
                                       ),
-                                      borderSide: const BorderSide(
-                                        color: Color(MyColors.lightGrayColor),
+                                      borderSide: BorderSide(
+                                        color: Get
+                                            .context!.appColors.lightGrayColor,
                                       ),
                                     ),
                                   ),

@@ -8,6 +8,7 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class DeleteAccountScreen extends GetView<ProfileController> {
   const DeleteAccountScreen({super.key});
@@ -19,10 +20,11 @@ class DeleteAccountScreen extends GetView<ProfileController> {
         leadingWidth: MediaQuery.of(context).size.width.w,
         leading: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Get.context!.appColors.whiteColor,
             border: Border(
-              bottom:
-                  BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+              bottom: BorderSide(
+                  color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                  width: 0.2),
             ),
           ),
           child: Center(
@@ -51,14 +53,14 @@ class DeleteAccountScreen extends GetView<ProfileController> {
           ),
         ),
       ),
-      backgroundColor: const Color(MyColors.whiteColor),
+      backgroundColor: Get.context!.appColors.whiteColor,
       body: Column(
         children: [
           Padding(
             padding: EdgeInsets.all(12.0.r),
             child: Card(
               elevation: 0,
-              color: const Color(MyColors.cardGrayColor100),
+              color: Get.context!.appColors.cardGrayColor100,
               child: Column(
                 children: [
                   Padding(

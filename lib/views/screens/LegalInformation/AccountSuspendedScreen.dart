@@ -7,6 +7,7 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class AccountSuspendedScreen extends GetView<AccountSuspendedController> {
   const AccountSuspendedScreen({super.key});
@@ -19,7 +20,7 @@ class AccountSuspendedScreen extends GetView<AccountSuspendedController> {
         // Block system back — user must use the Login button.
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.0.w),

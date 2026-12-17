@@ -10,6 +10,7 @@ import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/screens/Profile/EnterPreviousPassword.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ManageAccountScreen extends GetView<ManageAccountController> {
   const ManageAccountScreen({super.key});
@@ -20,10 +21,11 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
         leadingWidth: MediaQuery.of(context).size.width.w,
         leading: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Get.context!.appColors.whiteColor,
             border: Border(
-              bottom:
-                  BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+              bottom: BorderSide(
+                  color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                  width: 0.2),
             ),
           ),
           child: Center(
@@ -52,7 +54,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
           ),
         ),
       ),
-      backgroundColor: const Color(MyColors.whiteColor),
+      backgroundColor: Get.context!.appColors.whiteColor,
       body: Obx(() {
         return GestureDetector(
           onTap: () {
@@ -65,7 +67,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                     left: 16.0.w, right: 16.0.w, bottom: 16.0.h, top: 16.0.h),
                 child: Card(
                   elevation: 0,
-                  color: const Color(MyColors.cardGrayColor100),
+                  color: Get.context!.appColors.cardGrayColor200,
                   child: Column(
                     children: [
                       // Manage Password
@@ -85,16 +87,15 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                           },
                           child: Card(
                             elevation: 0,
-                            color: const Color(MyColors.whiteColor),
+                            color: Get.context!.appColors.appbackgroundColor,
                             child: Padding(
                               padding: EdgeInsets.all(14.0.r),
                               child: Row(
                                 children: [
-                                  SvgPicture.asset(
-                                    "lib/assets/icons/keyIcon.svg",
-                                    height: 18,
-                                    width: 18,
-                                    fit: BoxFit.contain,
+                                  Icon(
+                                    Icons.system_update_outlined,
+                                    size: 18.sp,
+                                    color: Get.context!.appColors.blackColor80,
                                   ),
                                   Padding(
                                     padding: EdgeInsets.only(left: 8.0.w),
@@ -103,9 +104,10 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                                       maxFontSize: 16,
                                       Strings.updatePassword(context),
                                       textAlign: TextAlign.start,
-                                      style: const TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 16, // responsive font size
+                                      style: TextStyle(
+                                        color:
+                                            Get.context!.appColors.blackColor,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w400,
                                         fontFamily: 'Poppins',
                                       ),
@@ -117,7 +119,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                                       child: Icon(
                                         Icons.arrow_forward_ios,
                                         color:
-                                            const Color(MyColors.blackColor80),
+                                            Get.context!.appColors.blackColor80,
                                         size: 16.sp,
                                       ),
                                     ),
@@ -137,7 +139,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                             top: 8.0.h),
                         child: Card(
                           elevation: 0,
-                          color: const Color(MyColors.whiteColor),
+                          color: Get.context!.appColors.appbackgroundColor,
                           child: Padding(
                             padding: EdgeInsets.only(
                                 left: 14.0.r,
@@ -149,7 +151,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                                 Icon(
                                   Icons.verified_user_outlined,
                                   size: 18.sp,
-                                  color: const Color(MyColors.blackColor80),
+                                  color: Get.context!.appColors.blackColor80,
                                 ),
                                 Expanded(
                                   flex: 7,
@@ -161,7 +163,10 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                                       maxLines: 2,
                                       minFontSize: 10,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 15),
+                                      style: TextStyle(
+                                          fontSize: 15,
+                                          color: Get
+                                              .context!.appColors.blackColor),
                                     ),
                                   ),
                                 ),
@@ -257,7 +262,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
           }
 
           return Dialog(
-            backgroundColor: Colors.white,
+            backgroundColor: Get.context!.appColors.whiteColor,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14.r)),
             insetPadding:
@@ -291,7 +296,7 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
                         fontFamily: 'Poppins',
-                        color: Colors.black,
+                        color: Get.context!.appColors.blackColor,
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -326,33 +331,34 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                         errorText: error.isEmpty ? null : error,
                         isDense: true,
                         filled: true,
-                        fillColor: const Color(MyColors.lightSilverColor),
+                        fillColor: Get.context!.appColors.lightSilverColor,
                         hintStyle: TextStyle(
                           fontSize: 14.sp,
                           fontFamily: 'Poppins',
-                          color: const Color(0x66000000),
+                          color: Get.context!.appColors.blackColor80,
                         ),
                         prefixIcon: Icon(Icons.lock_outline, size: 19.sp),
-                        prefixIconColor: const Color(0x66000000),
+                        prefixIconColor: Get.context!.appColors.blackColor80,
                         suffixIcon: IconButton(
                           icon: Icon(
                             obscure
                                 ? Icons.visibility_off_outlined
                                 : Icons.visibility_outlined,
+                            color: Get.context!.appColors.blackColor80,
                             size: 19.sp,
                           ),
                           onPressed: () =>
                               setLocalState(() => obscure = !obscure),
                         ),
-                        suffixIconColor: const Color(0x66000000),
+                        suffixIconColor: Get.context!.appColors.blackColor80,
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 14.w,
                           vertical: 14.h,
                         ),
                         border: passwordDialogBorder(
-                            const Color(MyColors.fieldBorderColor)),
+                            Get.context!.appColors.fieldBorderColor),
                         enabledBorder: passwordDialogBorder(
-                            const Color(MyColors.fieldBorderColor)),
+                            Get.context!.appColors.fieldBorderColor),
                         focusedBorder: passwordDialogBorder(
                             const Color(MyColors.themeRedColor)),
                         errorBorder: passwordDialogBorder(
@@ -367,8 +373,9 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                         Expanded(
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                  color: Color(MyColors.lightSilverColor)),
+                              side: BorderSide(
+                                  color:
+                                      Get.context!.appColors.lightSilverColor),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10.r),
                               ),
@@ -380,10 +387,10 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                                 minFontSize: 8,
                                 maxLines: 1,
                                 Strings.cancelText(context),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontFamily: 'Poppins',
-                                  color: Color(MyColors.darkGrayColor),
+                                  color: Get.context!.appColors.darkGrayColor,
                                 )),
                           ),
                         ),
@@ -406,10 +413,10 @@ class ManageAccountScreen extends GetView<ManageAccountController> {
                               maxLines: 1,
                               Strings.continueText(context),
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'Poppins',
-                                color: Colors.white,
+                                color: Get.context!.appColors.whiteColor,
                               ),
                             ),
                           ),

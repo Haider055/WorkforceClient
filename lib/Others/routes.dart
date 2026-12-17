@@ -23,6 +23,7 @@ import 'package:workforceclientapp/views/screens/LegalInformation/EulaScreen.dar
 import 'package:workforceclientapp/views/screens/LegalInformation/LegalDetailScreen.dart';
 import 'package:workforceclientapp/views/screens/LegalInformation/LegalGuidesScreen.dart';
 import 'package:workforceclientapp/views/screens/Chat/ReportScreen.dart';
+import 'package:workforceclientapp/views/screens/Profile/ChangeThemeScreen.dart';
 import 'package:workforceclientapp/views/screens/Profile/SupportCentre.dart';
 import 'package:workforceclientapp/views/screens/Notifications/NotificationSettingScreen.dart';
 import 'package:workforceclientapp/views/screens/PostedOrders/OrdersDetailsScreen.dart';
@@ -201,6 +202,11 @@ class AppRoutes {
       page: () => const LegalDetailScreen(),
       binding: LegalDetailBinding(),
     ),
+    GetPage(
+      name: AppLinks.change_theme_screen,
+      page: () => const ChangeThemeScreen(),
+      binding: ThemeBinding(),
+    ),
   ];
 }
 
@@ -208,6 +214,7 @@ class AppLinks {
   static const splash_screen = '/splash';
   static const eula_screen = '/eula_screen';
   static const select_language_screen = '/select_language';
+  static const change_theme_screen = '/change_theme_screen';
   static const change_language_screen = '/change_language';
   static const onboard_screen = '/onboard_screen';
   static const report_screen = '/report_screen';

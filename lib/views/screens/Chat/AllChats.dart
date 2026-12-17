@@ -14,6 +14,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class AllChats extends StatefulWidget {
   const AllChats({super.key});
@@ -31,7 +32,7 @@ class _AllChatsState extends State<AllChats> {
         controller.refreshData();
       },
       child: Scaffold(
-        backgroundColor: const Color(MyColors.whiteColor),
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: Obx(() {
           return !controller.isLoggedIn.value
               ? _buildNoLoginView()
@@ -307,12 +308,12 @@ class _AllChatsState extends State<AllChats> {
           clipBehavior: Clip.none,
           children: [
             Card(
-              color: Colors.white38,
+              color: Get.context!.appColors.whiteColor.withOpacity(0.38),
               elevation: 0,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.0.r),
-                  side: const BorderSide(
-                      color: Color(MyColors.cardGrayColor300))),
+                  side: BorderSide(
+                      color: Get.context!.appColors.cardGrayColor300)),
               child: Column(
                 children: [
                   Row(
@@ -341,10 +342,12 @@ class _AllChatsState extends State<AllChats> {
                                       child: Container(
                                         padding: EdgeInsets.all(3.0.r),
                                         decoration: BoxDecoration(
-                                          color: Colors.white,
+                                          color:
+                                              Get.context!.appColors.whiteColor,
                                           shape: BoxShape.circle,
                                           border: Border.all(
-                                              color: Colors.white,
+                                              color: Get.context!.appColors
+                                                  .whiteColor,
                                               width: 1.5.w),
                                         ),
                                         child: Icon(
@@ -375,7 +378,8 @@ class _AllChatsState extends State<AllChats> {
                                     text: chat.tradesmenName ?? "N/A",
                                     style: TextStyle(
                                         fontSize: 14.0.sp,
-                                        color: Colors.black,
+                                        color:
+                                            Get.context!.appColors.blackColor,
                                         fontWeight: FontWeight.w600),
                                     children: const [],
                                   ))),
@@ -417,7 +421,8 @@ class _AllChatsState extends State<AllChats> {
                                     color: const Color(MyColors.themeRedColor)
                                         .withValues(alpha: 0.06),
                                     border: Border.all(
-                                      color: Colors.white70,
+                                      color: Get.context!.appColors.whiteColor
+                                          .withOpacity(0.70),
                                       width: 1,
                                     ),
                                     borderRadius: BorderRadius.circular(6),
@@ -450,7 +455,8 @@ class _AllChatsState extends State<AllChats> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                          color: Colors.black,
+                                          color:
+                                              Get.context!.appColors.blackColor,
                                           fontSize: 12.5.sp,
                                           fontWeight:
                                               chat.unreadCount.value == 0
@@ -486,7 +492,7 @@ class _AllChatsState extends State<AllChats> {
                         child: Text(
                           '${chat.unreadCount.value} ${Strings.newText(context)} ',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Get.context!.appColors.whiteColor,
                             fontSize: 12.0.sp,
                           ),
                           textAlign: TextAlign.center,

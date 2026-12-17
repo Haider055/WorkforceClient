@@ -18,6 +18,7 @@ import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
   const TradesmenDetailScreen({super.key});
@@ -25,11 +26,11 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
   // ---------------------------------------------------------- design tokens
   // One place for the surface colours so every card on the screen matches.
   static const Color _red = Color(MyColors.themeRedColor);
-  static const Color _surface = Colors.white;
+  static Color _surface = Get.context!.appColors.whiteColor;
   static const Color _canvas = Color(0xFFF6F6F8); // page background
   static const Color _border = Color(0xFFEDEDEF); // hairline card border
   static const Color _muted = Color(0xFF8A8A8E); // secondary labels
-  static const Color _body = Color(MyColors.darkGrayColor);
+  static Color _body = Get.context!.appColors.darkGrayColor;
 
   String _shortRating(String? rating) {
     final r = rating ?? "0";
@@ -51,8 +52,8 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
         centerTitle: true,
         shape: const Border(bottom: BorderSide(color: _border)),
         leading: IconButton(
-          icon:
-              Icon(Icons.arrow_back_ios_new, size: 18.sp, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new,
+              size: 18.sp, color: Get.context!.appColors.blackColor),
           onPressed: Get.back,
         ),
         title: Text(
@@ -61,13 +62,14 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             fontSize: 17.sp,
             fontWeight: FontWeight.w600,
             fontFamily: 'Poppins',
-            color: Colors.black,
+            color: Get.context!.appColors.blackColor,
           ),
         ),
         actions: [
           PopupMenuButton<String>(
-            color: Colors.white,
-            icon: const Icon(Icons.more_vert, color: Colors.black),
+            color: Get.context!.appColors.whiteColor,
+            icon:
+                Icon(Icons.more_vert, color: Get.context!.appColors.blackColor),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.r),
             ),
@@ -88,7 +90,9 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                 child: Row(
                   children: [
                     Icon(Icons.flag_outlined,
-                        size: 17.r, color: Colors.black87),
+                        size: 17.r,
+                        color: Get.context!.appColors.blackColor
+                            .withOpacity(0.87)),
                     SizedBox(width: 8.w),
                     // Plain Text, not Headingdescription: the popup menu sizes
                     // itself with IntrinsicWidth, which AutoSizeText's
@@ -99,7 +103,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w400,
                         fontFamily: 'Poppins',
-                        color: Colors.black,
+                        color: Get.context!.appColors.blackColor,
                       ),
                     ),
                   ],
@@ -173,7 +177,8 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
               border: Border.all(color: _border, width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.07),
+                  color:
+                      Get.context!.appColors.blackColor.withValues(alpha: 0.07),
                   blurRadius: 14,
                   offset: const Offset(0, 5),
                 ),
@@ -203,7 +208,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w700,
                     fontFamily: 'Poppins',
-                    color: Colors.black,
+                    color: Get.context!.appColors.blackColor,
                     height: 1.2,
                   ),
                 ),
@@ -242,7 +247,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
                     fontFamily: 'Poppins',
-                    color: Colors.black,
+                    color: Get.context!.appColors.blackColor,
                   ),
                 ),
                 SizedBox(width: 4.w),
@@ -338,11 +343,11 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             maxLines: 1,
             minFontSize: 11,
             maxFontSize: 17,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,
               fontFamily: 'Poppins',
-              color: Colors.black,
+              color: Get.context!.appColors.blackColor,
               height: 1.1,
             ),
           ),
@@ -423,7 +428,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             fontSize: 15.5.sp,
             fontWeight: FontWeight.w600,
             fontFamily: 'Poppins',
-            color: Colors.black,
+            color: Get.context!.appColors.blackColor,
           ),
         ),
       ],
@@ -472,8 +477,8 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                       Container(
                         width: 24.r,
                         height: 24.r,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: Get.context!.appColors.whiteColor,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -498,7 +503,8 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                           fontSize: 12.5.sp,
                           fontWeight: FontWeight.w500,
                           fontFamily: 'Poppins',
-                          color: Colors.black87,
+                          color: Get.context!.appColors.blackColor
+                              .withOpacity(0.87),
                         ),
                       ),
                     ],
@@ -547,7 +553,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
       child: Container(
         padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
-          color: const Color(MyColors.cardGrayColor100),
+          color: Get.context!.appColors.cardGrayColor100,
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Row(
@@ -619,7 +625,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
             fontSize: 13,
             fontWeight: FontWeight.w600,
             fontFamily: 'Poppins',
-            color: active ? Colors.white : _body,
+            color: active ? Get.context!.appColors.whiteColor : _body,
           ),
         ),
       ),
@@ -725,7 +731,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
                 fontFamily: 'Poppins',
-                color: Colors.black,
+                color: Get.context!.appColors.blackColor,
               ),
             ),
             SizedBox(height: 4.h),
@@ -893,7 +899,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                           fontSize: 13.5.sp,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Poppins',
-                          color: Colors.black,
+                          color: Get.context!.appColors.blackColor,
                         ),
                       ),
                       SizedBox(height: 4.h),
@@ -938,7 +944,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
               Text(
                 review.title!,
                 style: TextStyle(
-                  color: Colors.black,
+                  color: Get.context!.appColors.blackColor,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Poppins',
@@ -1079,10 +1085,10 @@ class _ImageGalleryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Get.context!.appColors.blackColor,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: Get.context!.appColors.blackColor,
+        iconTheme: IconThemeData(color: Get.context!.appColors.whiteColor),
       ),
       body: PhotoViewGallery.builder(
         scrollPhysics: const BouncingScrollPhysics(),
@@ -1095,8 +1101,9 @@ class _ImageGalleryScreen extends StatelessWidget {
             maxScale: PhotoViewComputedScale.covered * 2,
           );
         },
-        loadingBuilder: (context, event) => const Center(
-          child: CircularProgressIndicator(color: Colors.white),
+        loadingBuilder: (context, event) => Center(
+          child: CircularProgressIndicator(
+              color: Get.context!.appColors.blackColor),
         ),
       ),
     );
@@ -1171,11 +1178,12 @@ class _HorizontalScrollArrowState extends State<_HorizontalScrollArrow> {
                 child: Container(
                   padding: EdgeInsets.all(4.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Get.context!.appColors.whiteColor,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: Get.context!.appColors.blackColor
+                            .withValues(alpha: 0.2),
                         blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),

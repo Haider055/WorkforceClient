@@ -16,6 +16,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class JobRecommendations extends GetView<JobRecommendationController> {
   const JobRecommendations({super.key});
@@ -43,15 +44,16 @@ class JobRecommendations extends GetView<JobRecommendationController> {
         });
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Get.context!.appColors.whiteColor,
               border: Border(
                 bottom: BorderSide(
-                    color: Colors.black.withOpacity(0.5), width: 0.2),
+                    color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                    width: 0.2),
               ),
             ),
             child: Center(
@@ -363,11 +365,11 @@ class JobRecommendations extends GetView<JobRecommendationController> {
           }
         },
         child: Card(
-          color: const Color(MyColors.cardGrayColor100),
+          color: Get.context!.appColors.cardGrayColor100,
           elevation: 0,
           shape: RoundedRectangleBorder(
             side: BorderSide(
-                color: const Color(MyColors.cardGrayColor300)
+                color: Get.context!.appColors.cardGrayColor300
                     .withValues(alpha: 0.4),
                 width: 1.0.w),
             borderRadius: BorderRadius.circular(12.r),
@@ -387,8 +389,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                   child: Padding(
                                     padding: EdgeInsets.only(left: 12.0.w),
                                     child: Card(
-                                      color:
-                                          const Color(MyColors.infoYellowColor),
+                                      color: Get
+                                          .context!.appColors.infoYellowColor,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.only(
                                             bottomLeft: Radius.circular(9.r),
@@ -428,7 +430,7 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                     padding: EdgeInsets.only(top: 8.0.h, right: 8.0.w),
                     child: Icon(
                       Icons.arrow_forward_ios,
-                      color: const Color(MyColors.blackColor80),
+                      color: Get.context!.appColors.blackColor80,
                       size: 16.sp,
                     ),
                   )
@@ -479,7 +481,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                         maxLines: 1,
                                         style: TextStyle(
                                             fontWeight: FontWeight.w600,
-                                            color: Colors.black,
+                                            color: Get
+                                                .context!.appColors.blackColor,
                                             fontSize: 14.0.sp),
                                       ),
                                     ),
@@ -500,7 +503,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                           overflow: TextOverflow.ellipsis,
                                           text: TextSpan(
                                             style: TextStyle(
-                                              color: Colors.black,
+                                              color: Get.context!.appColors
+                                                  .blackColor,
                                               fontSize: 13.sp,
                                             ),
                                             children: [
@@ -543,8 +547,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                         child: Text(
                                           "${tradesmen.reviewsCount ?? "0"} ${Strings.reviews(Get.context!)}",
                                           style: TextStyle(
-                                              color: const Color(
-                                                  MyColors.midGrayColor),
+                                              color: Get.context!.appColors
+                                                  .midGrayColor,
                                               fontSize: 14.0.sp),
                                         ),
                                       ),
@@ -604,7 +608,7 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                       style: ElevatedButton.styleFrom(
                         elevation: 0,
                         backgroundColor: tradesmen.status.value == "sent"
-                            ? const Color(MyColors.infoPinkColor)
+                            ? Get.context!.appColors.infoPinkColor
                             : const Color(MyColors.themeRedColor),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.r),
@@ -658,8 +662,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                   child: SizedBox(
                                     height: 14.h,
                                     width: 14.w,
-                                    child: const CircularProgressIndicator(
-                                      color: Color(MyColors.whiteColor),
+                                    child: CircularProgressIndicator(
+                                      color: Get.context!.appColors.whiteColor,
                                     ),
                                   ),
                                 )
@@ -675,7 +679,8 @@ class JobRecommendations extends GetView<JobRecommendationController> {
                                               tradesmen.status.value == "sent"
                                                   ? const Color(
                                                       MyColors.themeRedColor)
-                                                  : Colors.white,
+                                                  : Get.context!.appColors
+                                                      .whiteColor,
                                           fontFamily: 'Poppins',
                                           fontSize: 13.sp),
                                     ),

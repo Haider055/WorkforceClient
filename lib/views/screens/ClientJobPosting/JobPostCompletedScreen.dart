@@ -10,6 +10,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class JobPostCompletedScreen extends GetView<JobPostCompleteController> {
   const JobPostCompletedScreen({super.key});
@@ -25,7 +26,7 @@ class JobPostCompletedScreen extends GetView<JobPostCompleteController> {
       },
       child: Obx(() {
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           body: !controller.isLoading.value
               ? controller.jobPostingFailed.value
                   ? const SizedBox()

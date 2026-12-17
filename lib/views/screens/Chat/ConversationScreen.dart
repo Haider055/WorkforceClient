@@ -29,6 +29,7 @@ import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthOutlineButton.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({super.key});
@@ -140,15 +141,6 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
     if (state == AppLifecycleState.detached ||
         state == AppLifecycleState.paused) {
       await conversationContoller.pleaseMarkAllasRead(context, chatId);
-    } else if (state == AppLifecycleState.resumed) {
-      Constants.inConversationScreen.value = true;
-      // The chat websocket reconnects on resume but doesn't replay events
-      // missed while backgrounded, so re-fetch the latest messages.
-      if (chat != null) {
-        messagesList.clear();
-        getLastMessages("");
-        await conversationContoller.pleaseMarkAllasRead(context, chatId);
-      }
     }
   }
 
@@ -191,7 +183,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       },
       child: chat == null
           ? Container(
-              color: const Color(MyColors.whiteColor),
+              color: Get.context!.appColors.whiteColor,
               height: MediaQuery.of(context).size.height.h,
               width: MediaQuery.of(context).size.width.w,
               child: const Center(
@@ -205,7 +197,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                 FocusScope.of(Get.context!).unfocus();
               },
               child: Scaffold(
-                backgroundColor: Colors.white,
+                backgroundColor: Get.context!.appColors.whiteColor,
                 resizeToAvoidBottomInset: true,
                 appBar: appBarWidget(),
                 body: isLoading.value || chat == null
@@ -229,9 +221,9 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                       return Obx(() {
                                         return Center(
                                           child: isLoadMoreEnable.value
-                                              ? const CircularProgressIndicator(
-                                                  color: Color(
-                                                      MyColors.grayColor300),
+                                              ? CircularProgressIndicator(
+                                                  color: Get.context!.appColors
+                                                      .grayColor300,
                                                 )
                                               : DialogButton(
                                                   text: Strings.loadMoreText(
@@ -273,8 +265,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                         decoration: BoxDecoration(
                                           color: message.senderId == clientId
                                               ? Colors.red[700]
-                                              : const Color(
-                                                  MyColors.cardGrayColor100),
+                                              : context
+                                                  .appColors.cardGrayColor200,
                                           borderRadius: message.senderId ==
                                                   clientId
                                               ? BorderRadius.only(
@@ -307,7 +299,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                   color: message.senderId ==
                                                           clientId
                                                       ? Colors.white
-                                                      : Colors.black),
+                                                      : Get.context!.appColors
+                                                          .blackColor),
                                             ),
                                             Row(
                                               mainAxisSize: MainAxisSize.min,
@@ -316,29 +309,21 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                   alignment:
                                                       Alignment.bottomRight,
                                                   child: Text(
-                                                    message.humanReadableCreatedAt ==
-                                                            null
-                                                        ? ""
-                                                        : (message
-                                                                        .humanReadableCreatedAt ==
-                                                                    "0s ago" ||
-                                                                message.humanReadableCreatedAt ==
-                                                                    "1s ago" ||
-                                                                message.humanReadableCreatedAt ==
-                                                                    "vor 0 Sek." ||
-                                                                message.humanReadableCreatedAt ==
-                                                                    "vor 1 Sek.")
-                                                            ? Strings.nowText(
-                                                                Get.context!)
-                                                            : message
-                                                                .humanReadableCreatedAt!,
+                                                    Commons.formatTime(
+                                                        message.createdAtTime ??
+                                                            ''),
                                                     style: TextStyle(
                                                         fontSize: 11,
                                                         color: message
                                                                     .senderId ==
                                                                 clientId
                                                             ? Colors.white70
-                                                            : Colors.black54),
+                                                            : Get
+                                                                .context!
+                                                                .appColors
+                                                                .blackColor
+                                                                .withOpacity(
+                                                                    0.55)),
                                                   ),
                                                 ),
                                                 const SizedBox(width: 2),
@@ -350,7 +335,12 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                                     .senderId ==
                                                                 clientId
                                                             ? Colors.white70
-                                                            : Colors.black54,
+                                                            : Get
+                                                                .context!
+                                                                .appColors
+                                                                .blackColor
+                                                                .withOpacity(
+                                                                    0.55),
                                                       )
                                                     : const SizedBox(width: 7)
                                               ],
@@ -375,8 +365,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                                             TextAlign.start,
                                                         style: TextStyle(
                                                           color: Colors.white70,
-                                                          fontSize: 11
-                                                              .sp, // responsive font size
+                                                          fontSize: 11.sp,
                                                           fontWeight:
                                                               FontWeight.w400,
                                                           fontFamily: 'Poppins',
@@ -405,61 +394,107 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                 );
                               }),
                             ),
-                            (!hiredTradesman &&
-                                        jobStatus.value == "in_progress") ||
-                                    jobStatus.value == "cancelled" ||
-                                    (hiredTradesman &&
-                                        jobStatus.value == "completed") ||
-                                    (!hiredTradesman &&
-                                        jobStatus.value == "completed")
-                                ? const SizedBox()
-                                : Row(
-                                    children: [
-                                      Expanded(
-                                          flex: 10, child: textfieldWidget()),
-                                      chat!.canSendMessage
-                                          ? Expanded(
-                                              flex: 2,
-                                              child: GestureDetector(
-                                                onTap: () {
-                                                  try {
-                                                    if (conversationContoller
-                                                        .messageTextField
-                                                        .value
-                                                        .text
-                                                        .isNotEmpty) {
-                                                      sendMessage(
-                                                        conversationContoller
-                                                            .messageTextField
-                                                            .value
-                                                            .text,
-                                                      );
-                                                    }
-                                                  } catch (e) {
-                                                    throw Exception(e);
-                                                  }
-                                                },
-                                                child: Center(
-                                                  child: SvgPicture.asset(
-                                                    "lib/assets/icons/sendButton.svg",
-                                                    fit: BoxFit.cover,
-                                                    height:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .height /
-                                                            10,
-                                                    width:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .width /
-                                                            8,
-                                                  ),
-                                                ),
-                                              ),
-                                            )
-                                          : const SizedBox(),
-                                    ],
+                            chat!.blockedByMe
+                                ? Center(
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                            Strings.youhaveBlockedTheUser(
+                                                context),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                                color: Colors.grey,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                fontFamily: 'Poppins')),
+                                        GestureDetector(
+                                          onTap: () {
+                                            _showUnblockDialog(context, chat!);
+                                          },
+                                          child: Text(
+                                              Strings.tapToUnblock(context),
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                  color: Colors.red,
+                                                  fontSize: 13.5,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: 'Poppins')),
+                                        ),
+                                      ],
+                                    ),
                                   )
+                                : chat!.isBlocked
+                                    ? Center(
+                                        child: Text(
+                                            Strings.youhavebeenblockedby(
+                                                context),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                                color: Colors.red,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Poppins')),
+                                      )
+                                    : (!hiredTradesman &&
+                                                jobStatus.value ==
+                                                    "in_progress") ||
+                                            jobStatus.value == "cancelled" ||
+                                            (hiredTradesman &&
+                                                jobStatus.value ==
+                                                    "completed") ||
+                                            (!hiredTradesman &&
+                                                jobStatus.value == "completed")
+                                        ? const SizedBox()
+                                        : Row(
+                                            children: [
+                                              Expanded(
+                                                  flex: 10,
+                                                  child: textfieldWidget()),
+                                              chat!.canSendMessage
+                                                  ? Expanded(
+                                                      flex: 2,
+                                                      child: GestureDetector(
+                                                        onTap: () {
+                                                          try {
+                                                            if (conversationContoller
+                                                                .messageTextField
+                                                                .value
+                                                                .text
+                                                                .trim()
+                                                                .isNotEmpty) {
+                                                              sendMessage(
+                                                                conversationContoller
+                                                                    .messageTextField
+                                                                    .value
+                                                                    .text,
+                                                              );
+                                                            }
+                                                          } catch (e) {
+                                                            throw Exception(e);
+                                                          }
+                                                        },
+                                                        child: Center(
+                                                          child:
+                                                              SvgPicture.asset(
+                                                            "lib/assets/icons/sendButton.svg",
+                                                            fit: BoxFit.cover,
+                                                            height: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .height /
+                                                                10,
+                                                            width: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .width /
+                                                                8,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    )
+                                                  : const SizedBox(),
+                                            ],
+                                          )
                           ],
                         ),
                       ),
@@ -540,7 +575,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
           senderId: clientId,
           receiverId: null,
           humanReadableCreatedAt: Strings.nowText(Get.context!),
-          message: msg);
+          message: msg,
+          createdAtTime: Commons.getCurrentDateTime());
       message.sent = false;
       messagesList.insert(0, message);
       Message? messageObj = await conversationContoller.sendMessage(
@@ -567,124 +603,87 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
     return Padding(
       padding: EdgeInsets.only(
           bottom: 14.0.h, right: 6.0.w, left: 14.0.w, top: 8.0.h),
-      child: chat!.blockedByMe
-          ? Center(
-              child: Column(
-                children: [
-                  Text(Strings.youhaveBlockedTheUser(context),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          fontFamily: 'Poppins')),
-                  GestureDetector(
-                    onTap: () {
-                      _showUnblockDialog(context, chat!);
-                    },
-                    child: Text(Strings.tapToUnblock(context),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: Colors.red,
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'Poppins')),
-                  ),
-                ],
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: 150.0.h,
+        ),
+        child: TextFormField(
+          controller: conversationContoller.messageTextField(),
+          keyboardType: TextInputType.multiline,
+          minLines: 1,
+          maxLines: null, // Keeps the inner text multi-line scrollable
+          scrollPhysics:
+              const BouncingScrollPhysics(), // 🛠️ FIX 2: Ensures text scrolls inside the constrained area
+          enabled: chat!.canSendMessage,
+          onChanged: (value) {},
+          obscuringCharacter: "*",
+          validator: (value) {
+            return null;
+          },
+          decoration: InputDecoration(
+            hintText: Strings.typeaMessageText(Get.context!),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.0.r),
+              borderSide: BorderSide(
+                width: 2.0.w,
+                color: Colors.red.withValues(alpha: 0.7),
               ),
-            )
-          : chat!.isBlocked
-              ? Center(
-                  child: Text(Strings.youhavebeenblockedby(context),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Colors.red,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'Poppins')),
-                )
-              : ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: 150.0.h,
-                  ),
-                  child: TextFormField(
-                    controller: conversationContoller.messageTextField(),
-                    keyboardType: TextInputType.multiline,
-                    minLines: 1,
-                    maxLines:
-                        null, // Keeps the inner text multi-line scrollable
-                    scrollPhysics:
-                        const BouncingScrollPhysics(), // 🛠️ FIX 2: Ensures text scrolls inside the constrained area
-                    enabled: chat!.canSendMessage,
-                    onChanged: (value) {},
-                    obscuringCharacter: "*",
-                    validator: (value) {
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      hintText: Strings.typeaMessageText(Get.context!),
-                      errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10.0.r),
-                        borderSide: BorderSide(
-                          width: 2.0.w,
-                          color: Colors.red.withValues(alpha: 0.7),
-                        ),
-                      ),
-                      focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10.0.r),
-                        borderSide: BorderSide(
-                          width: 2.0.w,
-                          color: Colors.red.withValues(alpha: 0.7),
-                        ),
-                      ),
-                      filled: true,
-                      fillColor: const Color(MyColors.lightSilverColor)
-                          .withValues(alpha: 0.8),
-                      hintStyle: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 14.0.sp,
-                        color: const Color(0x66000000),
-                        fontWeight: FontWeight.w400,
-                      ),
-                      prefixIcon: null,
-                      prefixIconColor: const Color(0x66000000),
-                      suffixIcon: null,
-                      suffixIconColor: const Color(0x66000000),
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 16.0.w,
-                        vertical: 14.0.h,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(26.0.r),
-                        borderSide: BorderSide(
-                          width: 1.5.w,
-                          color: const Color(MyColors.fieldBorderColor),
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(26.0.r),
-                        borderSide: BorderSide(
-                          width: 1.5.w,
-                          color: const Color(MyColors.themeRedColor),
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(26.0.r),
-                        borderSide: BorderSide(
-                          width: 1.5.w,
-                          color: const Color(MyColors.fieldBorderColor),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.0.r),
+              borderSide: BorderSide(
+                width: 2.0.w,
+                color: Colors.red.withValues(alpha: 0.7),
+              ),
+            ),
+            filled: true,
+            fillColor:
+                context.appColors.lightSilverColor.withValues(alpha: 0.8),
+            hintStyle: TextStyle(
+              fontFamily: 'Poppins',
+              fontSize: 14.0.sp,
+              color: Get.context!.appColors.blackColor80,
+              fontWeight: FontWeight.w400,
+            ),
+            prefixIcon: null,
+            prefixIconColor: Get.context!.appColors.blackColor80,
+            suffixIcon: null,
+            suffixIconColor: Get.context!.appColors.blackColor80,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.0.w,
+              vertical: 14.0.h,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(26.0.r),
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: context.appColors.fieldBorderColor,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(26.0.r),
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: const Color(MyColors.themeRedColor),
+              ),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(26.0.r),
+              borderSide: BorderSide(
+                width: 1.5.w,
+                color: context.appColors.fieldBorderColor,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
   void _showUnblockDialog(BuildContext context, Chat? chat) {
     Get.dialog(
       Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
@@ -752,7 +751,9 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                       },
                       child: Text(
                         Strings.unblockText(context),
-                        style: TextStyle(fontSize: 14.sp, color: Colors.white),
+                        style: TextStyle(
+                            fontSize: 14.sp,
+                            color: Get.context!.appColors.whiteColor),
                       ),
                     ),
                   ),
@@ -833,10 +834,11 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       toolbarHeight: 170.h,
       leading: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Get.context!.appColors.whiteColor,
           border: Border(
-            bottom:
-                BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+            bottom: BorderSide(
+                color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                width: 0.2),
           ),
         ),
         child: Column(
@@ -928,7 +930,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: Colors.black,
+                                  color: Get.context!.appColors.blackColor,
                                   fontSize: 16.0.sp,
                                   fontWeight: FontWeight.w500,
                                   fontFamily: 'Poppins',
@@ -940,7 +942,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: Colors.black,
+                                  color: Get.context!.appColors.blackColor,
                                   fontSize: 12.0.sp,
                                   fontWeight: FontWeight.w500,
                                   fontFamily: 'Poppins',
@@ -955,9 +957,9 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: PopupMenuButton<String>(
-                              color: Colors.white,
-                              icon: const Icon(Icons.more_vert,
-                                  color: Colors.black),
+                              color: Get.context!.appColors.whiteColor,
+                              icon: Icon(Icons.more_vert,
+                                  color: Get.context!.appColors.blackColor),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12.r),
                               ),
@@ -1000,13 +1002,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   value: "job",
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.remove_red_eye_outlined,
-                                          size: 18, color: Colors.black87),
+                                      Icon(Icons.remove_red_eye_outlined,
+                                          size: 18,
+                                          color: Get
+                                              .context!.appColors.blackColor80),
                                       const SizedBox(width: 8),
                                       Text(
                                         Strings.jobText(Get.context!),
                                         style: TextStyle(
-                                          color: Colors.black,
+                                          color:
+                                              Get.context!.appColors.blackColor,
                                           fontSize: 13.sp,
                                           fontWeight: FontWeight.w400,
                                           fontFamily: 'Poppins',
@@ -1019,13 +1024,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   value: "report",
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.flag_outlined,
-                                          size: 18, color: Colors.black87),
+                                      Icon(Icons.flag_outlined,
+                                          size: 18,
+                                          color: Get
+                                              .context!.appColors.blackColor80),
                                       const SizedBox(width: 8),
                                       Text(
                                         Strings.reportText(Get.context!),
                                         style: TextStyle(
-                                          color: Colors.black,
+                                          color:
+                                              Get.context!.appColors.blackColor,
                                           fontSize: 13.sp,
                                           fontWeight: FontWeight.w400,
                                           fontFamily: 'Poppins',
@@ -1039,14 +1047,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                         value: "block",
                                         child: Row(
                                           children: [
-                                            const Icon(Icons.block,
+                                            Icon(Icons.block,
                                                 size: 18,
-                                                color: Colors.black87),
+                                                color: Get.context!.appColors
+                                                    .blackColor80),
                                             const SizedBox(width: 8),
                                             Text(
                                               Strings.blockText(Get.context!),
                                               style: TextStyle(
-                                                color: Colors.black,
+                                                color: Get.context!.appColors
+                                                    .blackColor,
                                                 fontSize: 13.sp,
                                                 fontWeight: FontWeight.w400,
                                                 fontFamily: 'Poppins',
@@ -1059,14 +1069,16 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                         value: "unblock",
                                         child: Row(
                                           children: [
-                                            const Icon(Icons.block,
+                                            Icon(Icons.block,
                                                 size: 18,
-                                                color: Colors.black87),
+                                                color: Get.context!.appColors
+                                                    .blackColor80),
                                             const SizedBox(width: 8),
                                             Text(
                                               Strings.unblockText(Get.context!),
                                               style: TextStyle(
-                                                color: Colors.black,
+                                                color: Get.context!.appColors
+                                                    .blackColor,
                                                 fontSize: 13.sp,
                                                 fontWeight: FontWeight.w400,
                                                 fontFamily: 'Poppins',
@@ -1088,7 +1100,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
             isLoading.value || chat == null
                 ? const SizedBox()
                 : Container(
-                    color: const Color(MyColors.cardGrayColor100),
+                    color: context.appColors.cardGrayColor100,
                     child: Padding(
                       padding: EdgeInsets.only(
                           left: 6.0.w, right: 6.0.w, top: 6.0.h),
@@ -1115,31 +1127,29 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   color: option ==
                                           Strings.markAsCompleteText(
                                               Get.context!)
-                                      ? const Color(
-                                          MyColors.cardColorGreenLight)
+                                      ? context.appColors.cardColorGreenLight
                                       : option ==
                                               Strings.chatIsClosedText(
                                                   Get.context!)
-                                          ? const Color(
-                                              MyColors.cardcolorOrange200)
+                                          ? context.appColors.cardcolorOrange200
                                           : option ==
                                                   Strings.startContractNowText(
                                                       Get.context!)
-                                              ? const Color(
-                                                  MyColors.cardColorSky200)
+                                              ? context
+                                                  .appColors.cardColorSky200
                                               : option ==
                                                       Strings
                                                           .jobHasBeenDoneText(
                                                               Get.context!)
-                                                  ? const Color(MyColors
-                                                      .cardColorGreen200)
+                                                  ? context.appColors
+                                                      .cardColorGreen200
                                                   : (!hiredTradesman &&
                                                           jobStatus.value ==
                                                               "in_progress")
-                                                      ? const Color(MyColors
-                                                          .cardColorGreenLight)
-                                                      : const Color(MyColors
-                                                          .cardcolorOrange200),
+                                                      ? context.appColors
+                                                          .cardColorGreenLight
+                                                      : context.appColors
+                                                          .cardcolorOrange200,
                                   shape: RoundedRectangleBorder(
                                       borderRadius:
                                           BorderRadius.circular(6.0.r)),
@@ -1267,7 +1277,13 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                                   ),
                                 ),
                               )),
-                          !chat!.canSendMessage
+                          (chat!.isBlocked || chat!.blockedByMe) &&
+                                  (option ==
+                                          Strings.startContractNowText(
+                                              Get.context!) ||
+                                      option ==
+                                          Strings.markAsCompleteText(
+                                              Get.context!))
                               ? const SizedBox()
                               : jobStatus.value == "cancelled"
                                   ? Padding(
@@ -1350,7 +1366,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       context: Get.context!,
       barrierDismissible: true,
       builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -1361,8 +1377,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
             children: [
               Container(
                 padding: EdgeInsets.all(14.r),
-                decoration: const BoxDecoration(
-                  color: Color(MyColors.cardColorGreen200),
+                decoration: BoxDecoration(
+                  color: Get.context!.appColors.cardColorGreen200,
                   shape: BoxShape.circle,
                 ),
                 child: SvgPicture.asset(
@@ -1379,7 +1395,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                   fontSize: 17.sp,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.blackColor),
+                  color: Get.context!.appColors.blackColor,
                 ),
               ),
               SizedBox(height: 10.h),
@@ -1389,7 +1405,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.darkGrayColor),
+                  color: Get.context!.appColors.darkGrayColor,
                   height: 1.4,
                 ),
               ),
@@ -1430,7 +1446,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
       context: context,
       barrierDismissible: true,
       builder: (dialogContext) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -1441,8 +1457,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
             children: [
               Container(
                 padding: EdgeInsets.all(14.r),
-                decoration: const BoxDecoration(
-                  color: Color(MyColors.cardColorGreen200),
+                decoration: BoxDecoration(
+                  color: Get.context!.appColors.cardColorGreen200,
                   shape: BoxShape.circle,
                 ),
                 child: SvgPicture.asset(
@@ -1459,7 +1475,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                   fontSize: 17.sp,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.blackColor),
+                  color: Get.context!.appColors.blackColor,
                 ),
               ),
               SizedBox(height: 10.h),
@@ -1469,7 +1485,7 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontFamily: 'Poppins',
-                  color: const Color(MyColors.darkGrayColor),
+                  color: Get.context!.appColors.darkGrayColor,
                   height: 1.4,
                 ),
               ),
@@ -1582,6 +1598,8 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
     } else if (jobStatus.value == "in_progress" &&
         status.value == "in_progress") {
       option = Strings.markAsCompleteText(Get.context!);
+    } else if (jobStatus.value == "cancelled") {
+      option = Strings.cancelledText(Get.context!);
     } else if (status.value == "rejected") {
       option = Strings.completed(Get.context!);
     } else {
@@ -1627,32 +1645,33 @@ class _DateSeparator extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          const Expanded(
+          Expanded(
               child: Divider(
-                  color: Color(MyColors.appbackgroundColor), thickness: 1)),
+                  color: Get.context!.appColors.appbackgroundColor,
+                  thickness: 1)),
           const SizedBox(width: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(MyColors.colorNeutral100),
+              color: Get.context!.appColors.colorNeutral100,
               borderRadius: BorderRadius.circular(20),
               border:
-                  Border.all(color: const Color(MyColors.appbackgroundColor)),
+                  Border.all(color: Get.context!.appColors.appbackgroundColor),
             ),
             child: Text(
               label,
-              style: const TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 11,
-                fontWeight: FontWeight.w500,
-                color: Color(MyColors.grey600),
-              ),
+              style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Get.context!.appColors.grey600),
             ),
           ),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
               child: Divider(
-                  color: Color(MyColors.appbackgroundColor), thickness: 1)),
+                  color: Get.context!.appColors.appbackgroundColor,
+                  thickness: 1)),
         ],
       ),
     );

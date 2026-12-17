@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -21,7 +23,7 @@ class ProfileInfoCard extends StatelessWidget {
       onTap: onPressed,
       child: Card(
         elevation: 0,
-        color: const Color(MyColors.whiteColor),
+        color: Get.context!.appColors.whiteColor,
         child: Padding(
           padding: EdgeInsets.all(12.0.r),
           child: Center(

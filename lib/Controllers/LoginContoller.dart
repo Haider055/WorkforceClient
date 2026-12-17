@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:pinput/pinput.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
@@ -355,8 +356,8 @@ class LoginContoller extends GetxController {
                       Text(
                         Strings.failedText(Get.context!),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Color(MyColors.blackColor),
+                        style: TextStyle(
+                          color: Get.context!.appColors.blackColor,
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Poppins',
@@ -370,8 +371,8 @@ class LoginContoller extends GetxController {
                         maxLines: 6,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color:
-                              const Color(MyColors.blackColor).withOpacity(0.7),
+                          color: Get.context!.appColors.darkGrayColor
+                              .withOpacity(0.7),
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins',

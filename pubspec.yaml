@@ -1,7 +1,7 @@
 name: workforceclientapp
 description: "A new Flutter project."
 publish_to: 'none'
-version: 4.0.9+82
+version: 4.0.12+85
 
 environment:
   sdk: ^3.5.3

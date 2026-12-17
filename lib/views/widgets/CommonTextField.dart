@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:flutter/material.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,19 +92,19 @@ class _CommonTextFieldState extends State<CommonTextField> {
           ),
           filled: true,
           fillColor: widget.errorText.isEmpty
-              ? const Color(MyColors.lightSilverColor)
+              ? Get.context!.appColors.lightSilverColor
               : Colors.red.withValues(alpha: 0.12),
 
           // Font
           hintStyle: TextStyle(
             fontFamily: 'Poppins',
             fontSize: 14.sp,
-            color: const Color(0x66000000),
+            color: Get.context!.appColors.blackColor80,
             fontWeight: FontWeight.w400,
           ),
 
           prefixIcon: widget.needprefixIcon ? widget.prefixIcon : null,
-          prefixIconColor: const Color(0x66000000),
+          prefixIconColor: Get.context!.appColors.blackColor80,
 
           suffixIcon: widget.needPasswordSuffixIcon
               ? IconButton(
@@ -117,7 +119,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
                   },
                 )
               : null,
-          suffixIconColor: const Color(0x66000000),
+          suffixIconColor: Get.context!.appColors.blackColor80,
 
           // Padding inside textfield
           contentPadding: EdgeInsets.symmetric(
@@ -129,21 +131,21 @@ class _CommonTextFieldState extends State<CommonTextField> {
             borderRadius: BorderRadius.circular(10.r),
             borderSide: BorderSide(
               width: 2.w,
-              color: const Color(MyColors.fieldBorderColor),
+              color: Get.context!.appColors.fieldBorderColor,
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.r),
             borderSide: BorderSide(
               width: 2.w,
-              color: const Color(MyColors.fieldBorderColor),
+              color: Get.context!.appColors.fieldBorderColor,
             ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.r),
             borderSide: BorderSide(
               width: 2.w,
-              color: const Color(MyColors.fieldBorderColor),
+              color: Get.context!.appColors.fieldBorderColor,
             ),
           ),
         ),

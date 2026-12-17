@@ -16,6 +16,7 @@ import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/routes.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/CheckBoxQuestionsScreen.dart';
 import 'package:workforceclientapp/views/screens/ClientJobPosting/JobTitleScreen.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 /// Where CheckBoxQuestionsScreen should open on a resume, plus the
 /// sub-question bookkeeping it would have built up had the user tapped

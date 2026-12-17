@@ -17,6 +17,7 @@ import 'package:workforceclientapp/views/widgets/CommonTextField.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/RedClickableText.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButton.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class SignupScreen extends GetView<SignUpContoller> {
   const SignupScreen({super.key});
@@ -31,7 +32,7 @@ class SignupScreen extends GetView<SignUpContoller> {
         bottom: Platform.isAndroid ? true : false,
         top: false,
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           body: Column(
             children: [
               SizedBox(
@@ -50,7 +51,7 @@ class SignupScreen extends GetView<SignUpContoller> {
                       padding: EdgeInsets.only(
                           left: 5.w, right: 5.w, top: 2.5.w, bottom: 2.5.w),
                       decoration: BoxDecoration(
-                        color: const Color(MyColors.lightSilverColor)
+                        color: Get.context!.appColors.lightSilverColor
                             .withOpacity(0.9),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
@@ -160,11 +161,11 @@ class SignupScreen extends GetView<SignUpContoller> {
                                 fillColor: controller
                                         .phoneErrorText.value.isNotEmpty
                                     ? Colors.red.withValues(alpha: 0.12)
-                                    : const Color(MyColors.lightSilverColor),
+                                    : Get.context!.appColors.lightSilverColor,
                                 hintStyle: TextStyle(
                                   fontFamily: 'Poppins',
                                   fontSize: 14.sp,
-                                  color: const Color(0x66000000),
+                                  color: Get.context!.appColors.blackColor80,
                                   fontWeight: FontWeight.w400,
                                 ),
 
@@ -189,7 +190,8 @@ class SignupScreen extends GetView<SignUpContoller> {
                                             style: TextStyle(
                                               fontFamily: 'Poppins',
                                               fontSize: 14.sp,
-                                              color: Colors.black,
+                                              color: Get.context!.appColors
+                                                  .blackColor,
                                             ),
                                           ),
                                         ],
@@ -198,7 +200,8 @@ class SignupScreen extends GetView<SignUpContoller> {
                                     Container(
                                       height: 24.h,
                                       width: 1,
-                                      color: const Color(0x33000000),
+                                      color:
+                                          Get.context!.appColors.blackColor80,
                                     ),
                                     SizedBox(width: 8.w),
                                   ],
@@ -212,22 +215,22 @@ class SignupScreen extends GetView<SignUpContoller> {
                                   borderRadius: BorderRadius.circular(10.r),
                                   borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor)),
+                                      color: Get
+                                          .context!.appColors.fieldBorderColor),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10.r),
                                   borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor)),
+                                      color:
+                                          Get.context!.appColors.darkGrayColor),
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10.r),
                                   borderSide: BorderSide(
                                       width: 2.w,
-                                      color: const Color(
-                                          MyColors.fieldBorderColor)),
+                                      color:
+                                          Get.context!.appColors.darkGrayColor),
                                 ),
                               ),
                             ),
@@ -656,7 +659,7 @@ class SignupScreen extends GetView<SignUpContoller> {
           // dialog and made the screen look frozen.
           Get.dialog(
             Dialog(
-              backgroundColor: Colors.white,
+              backgroundColor: Get.context!.appColors.whiteColor,
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               insetPadding:
@@ -680,8 +683,8 @@ class SignupScreen extends GetView<SignUpContoller> {
                       Text(
                         Strings.failedText(Get.context!),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Color(MyColors.blackColor),
+                        style: TextStyle(
+                          color: Get.context!.appColors.blackColor,
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Poppins',
@@ -695,8 +698,8 @@ class SignupScreen extends GetView<SignUpContoller> {
                         maxLines: 6,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color:
-                              const Color(MyColors.blackColor).withOpacity(0.7),
+                          color: Get.context!.appColors.blackColor
+                              .withOpacity(0.7),
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
                           fontFamily: 'Poppins',
@@ -711,7 +714,7 @@ class SignupScreen extends GetView<SignUpContoller> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 const Color(MyColors.themeRedColor),
-                            foregroundColor: Colors.white,
+                            foregroundColor: Get.context!.appColors.whiteColor,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),

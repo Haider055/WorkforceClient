@@ -9,21 +9,23 @@ import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class NotificationSettingScreen extends GetView<NotificationsContoller> {
   const NotificationSettingScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(MyColors.cardGrayColor100),
+      backgroundColor: Get.context!.appColors.cardGrayColor100,
       appBar: AppBar(
         leadingWidth: MediaQuery.of(context).size.width.w,
         leading: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Get.context!.appColors.whiteColor,
             border: Border(
-              bottom:
-                  BorderSide(color: Colors.black.withOpacity(0.5), width: 0.2),
+              bottom: BorderSide(
+                  color: Get.context!.appColors.blackColor.withOpacity(0.5),
+                  width: 0.2),
             ),
           ),
           child: Center(
@@ -79,8 +81,9 @@ class NotificationSettingScreen extends GetView<NotificationsContoller> {
                     onPressed: controller.getPreferencesOptions,
                     child: Text(
                       Strings.retryText(context),
-                      style: const TextStyle(
-                          color: Colors.white, fontFamily: 'Poppins'),
+                      style: TextStyle(
+                          color: Get.context!.appColors.whiteColor,
+                          fontFamily: 'Poppins'),
                     ),
                   ),
                 ],
@@ -104,7 +107,7 @@ class NotificationSettingScreen extends GetView<NotificationsContoller> {
                           text:
                               "${Strings.youCanAdjustYourNotificationSettingText(Get.context!)} ",
                           style: TextStyle(
-                            color: Colors.black,
+                            color: Get.context!.appColors.blackColor,
                             fontSize: 14.5.sp,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w400,
@@ -166,7 +169,7 @@ class NotificationSettingScreen extends GetView<NotificationsContoller> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.r),
             ),
-            color: const Color(MyColors.whiteColor),
+            color: Get.context!.appColors.appbackgroundColor,
             child: Padding(
               padding: EdgeInsets.all(9.0.r),
               child: Column(
@@ -185,14 +188,14 @@ class NotificationSettingScreen extends GetView<NotificationsContoller> {
                         child: Obx(() {
                           return Switch(
                             value: preference.emailEnabled.value,
-                            trackOutlineColor: const WidgetStatePropertyAll(
-                                Color(MyColors.whiteColor)),
+                            trackOutlineColor: WidgetStatePropertyAll(
+                                Get.context!.appColors.whiteColor),
                             activeTrackColor:
                                 const Color(MyColors.themeRedColor),
                             inactiveTrackColor:
-                                const Color(MyColors.lightSilverColor),
-                            thumbColor: const WidgetStatePropertyAll(
-                                Color(MyColors.whiteColor)),
+                                Get.context!.appColors.lightSilverColor,
+                            thumbColor: WidgetStatePropertyAll(
+                                Get.context!.appColors.whiteColor),
                             onChanged: (value) async {
                               try {
                                 Commons.showProgressDialog(Get.context!);
@@ -225,14 +228,14 @@ class NotificationSettingScreen extends GetView<NotificationsContoller> {
                         child: Obx(() {
                           return Switch(
                             value: preference.pushEnabled.value,
-                            trackOutlineColor: const WidgetStatePropertyAll(
-                                Color(MyColors.whiteColor)),
+                            trackOutlineColor: WidgetStatePropertyAll(
+                                Get.context!.appColors.whiteColor),
                             activeTrackColor:
                                 const Color(MyColors.themeRedColor),
                             inactiveTrackColor:
-                                const Color(MyColors.lightSilverColor),
-                            thumbColor: const WidgetStatePropertyAll(
-                                Color(MyColors.whiteColor)),
+                                Get.context!.appColors.lightSilverColor,
+                            thumbColor: WidgetStatePropertyAll(
+                                Get.context!.appColors.whiteColor),
                             onChanged: (value) async {
                               try {
                                 Commons.showProgressDialog(Get.context!);
