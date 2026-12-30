@@ -23,7 +23,7 @@ class ProfileInfoCard extends StatelessWidget {
       onTap: onPressed,
       child: Card(
         elevation: 0,
-        color: Get.context!.appColors.whiteColor,
+        color: Get.context!.appColors.silverColor.withOpacity(0.5),
         child: Padding(
           padding: EdgeInsets.all(12.0.r),
           child: Center(
@@ -33,6 +33,7 @@ class ProfileInfoCard extends StatelessWidget {
                 icon,
                 height: 20.h,
                 width: 20.w,
+                color: Get.context!.appColors.blackColor,
                 fit: BoxFit.contain,
               ),
               Expanded(

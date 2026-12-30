@@ -114,7 +114,9 @@ class Commons {
               const SizedBox(height: 16),
               Text(
                 Strings.areYouSureToEndJobPostingProcess(context),
-                style: TextStyle(fontSize: 15.5.sp, color: Colors.black),
+                style: TextStyle(
+                    fontSize: 15.5.sp,
+                    color: Get.context!.appColors.blackColor),
               ),
               const SizedBox(height: 24),
               Row(
@@ -127,7 +129,7 @@ class Commons {
                         text: Strings.noText(context),
                         fontsize: 15.0,
                         color: MyColors.themeRedColor,
-                        onPressed: () => Get.back(), // close dialog only
+                        onPressed: () => Get.back(),
                       ),
                     ),
                   ),
@@ -295,7 +297,7 @@ class _TooManyAttemptsDialogState extends State<_TooManyAttemptsDialog> {
     return PopScope(
       canPop: false,
       child: Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
@@ -369,7 +371,7 @@ class _TooManyAttemptsDialogState extends State<_TooManyAttemptsDialog> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(MyColors.themeRedColor),
-                        foregroundColor: Colors.white,
+                        foregroundColor: Get.context!.appColors.whiteColor,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),

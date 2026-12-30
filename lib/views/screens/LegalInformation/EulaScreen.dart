@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:workforceclientapp/Controllers/EulaController.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
@@ -236,16 +237,14 @@ class EulaScreen extends GetView<EulaController> {
   }
 
   Future<void> _openLink(String? href) async {
-    if (href == null || href.trim().isEmpty) return;
-    final uri = Uri.tryParse(href.trim());
-    if (uri == null) return;
-
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (e) {
-      debugPrint('could not open $href: $e');
+    if (href == null || href.isEmpty) return;
+    Uri uri = Uri.parse(href);
+    // Plain emails get auto-linked without a scheme.
+    if (href.contains('@')) {
+      uri = Uri(scheme: 'mailto', path: href);
+    } else {
+      uri = Uri.parse("${Constants.baseUrl}$href");
     }
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }

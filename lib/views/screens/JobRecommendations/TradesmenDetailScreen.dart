@@ -26,11 +26,11 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
   // ---------------------------------------------------------- design tokens
   // One place for the surface colours so every card on the screen matches.
   static const Color _red = Color(MyColors.themeRedColor);
-  static Color _surface = Get.context!.appColors.whiteColor;
+  static final Color _surface = Get.context!.appColors.whiteColor;
   static const Color _canvas = Color(0xFFF6F6F8); // page background
   static const Color _border = Color(0xFFEDEDEF); // hairline card border
   static const Color _muted = Color(0xFF8A8A8E); // secondary labels
-  static Color _body = Get.context!.appColors.darkGrayColor;
+  static final Color _body = Get.context!.appColors.darkGrayColor;
 
   String _shortRating(String? rating) {
     final r = rating ?? "0";
@@ -40,7 +40,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _canvas,
+      backgroundColor: Get.context!.appColors.whiteColor,
       // Was a Card stuffed into `leading` with leadingWidth set to the full
       // screen width. A plain AppBar gives the same look, centres the title
       // properly and keeps the back button / menu hit areas correct.
@@ -328,7 +328,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 6.w),
       decoration: BoxDecoration(
-        color: _canvas,
+        color: Get.context!.appColors.whiteColor,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: _border),
       ),
@@ -467,7 +467,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                 return Container(
                   padding: EdgeInsets.fromLTRB(7.w, 6.h, 12.w, 6.h),
                   decoration: BoxDecoration(
-                    color: _red.withValues(alpha: 0.055),
+                    color: _red.withValues(alpha: 0.250),
                     borderRadius: BorderRadius.circular(30.r),
                     border: Border.all(color: _red.withValues(alpha: 0.16)),
                   ),
@@ -485,6 +485,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
                           child: profession.icon?.url != null
                               ? SvgPicture.network(
                                   profession.icon!.url!,
+                                  color: Get.context!.appColors.blackColor,
                                   height: 14.r,
                                   width: 14.r,
                                   fit: BoxFit.contain,
@@ -956,7 +957,7 @@ class TradesmenDetailScreen extends GetView<TradesmenDetailController> {
               width: double.infinity,
               padding: EdgeInsets.all(11.r),
               decoration: BoxDecoration(
-                color: _canvas,
+                color: Get.context!.appColors.appbackgroundColor,
                 borderRadius: BorderRadius.circular(10.r),
                 border: Border(
                   left: BorderSide(

@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 import 'package:flutter/material.dart';
-import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CommonTextFieldWhite extends StatefulWidget {

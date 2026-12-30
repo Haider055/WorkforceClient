@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/state_manager.dart';
+import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 /// Network SVG that is cached on disk (survives app restarts).
 /// Shows [placeholderAsset] while loading, on network error, or if the
@@ -59,6 +62,7 @@ class _CachedSvgImageState extends State<CachedSvgImage> {
         if (!snap.hasData) return _placeholder();
         return SvgPicture.file(
           snap.data!,
+          color: Get.context!.appColors.blackColor,
           height: widget.height,
           width: widget.width,
           fit: widget.fit,

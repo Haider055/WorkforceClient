@@ -226,7 +226,7 @@ class JobPostCompleteController extends GetxController {
       PopScope(
         canPop: false,
         child: Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18.r),
@@ -346,7 +346,7 @@ class JobPostCompleteController extends GetxController {
       PopScope(
         canPop: false, // still blocking, but Cancel is now a real exit
         child: Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: Get.context!.appColors.whiteColor,
           insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18.r),

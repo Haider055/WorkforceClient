@@ -19,7 +19,7 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
       top: false,
       bottom: false,
       child: Scaffold(
-        backgroundColor: Get.context!.appColors.lightSilverColor,
+        backgroundColor: Get.context!.appColors.whiteColor,
         appBar: AppBar(
           leadingWidth: MediaQuery.of(context).size.width.w,
           leading: Container(
@@ -135,7 +135,7 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
                 child: Card(
                   elevation: 0,
                   margin: EdgeInsets.zero,
-                  color: Get.context!.appColors.whiteColor,
+                  color: Get.context!.appColors.colorNeutral200,
                   shape: RoundedRectangleBorder(
                     side: BorderSide(color: Get.context!.appColors.whiteColor),
                     borderRadius: BorderRadius.circular(9.r),
@@ -152,15 +152,16 @@ class LegalGuidesScreen extends GetView<LegalGuidesController> {
                             maxLines: 1,
                             maxFontSize: 16,
                             guide.title ?? "",
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
+                              color: Get.context!.appColors.blackColor,
                               fontWeight: FontWeight.w500,
                               fontFamily: 'Poppins',
                             ),
                           ),
                         ),
-                        const Icon(Icons.chevron_right,
-                            color: Color(0x9C000000)),
+                        Icon(Icons.chevron_right,
+                            color: Get.context!.appColors.blackColor),
                       ],
                     ),
                   ),

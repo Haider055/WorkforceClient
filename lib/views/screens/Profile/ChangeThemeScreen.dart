@@ -19,7 +19,7 @@ class _ThemeOption {
 class ChangeThemeScreen extends GetView<ThemeController> {
   const ChangeThemeScreen({super.key});
 
-  static List<_ThemeOption> _themes = [
+  static final List<_ThemeOption> _themes = [
     _ThemeOption(
         Strings.lightText(Get.context!), "light", Icons.light_mode_rounded),
     _ThemeOption(

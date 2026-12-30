@@ -46,7 +46,6 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
   late SharedPreferences prefs;
   bool preventNav = false;
 
-  /// Text answers are saved once typing pauses, not on every keystroke.
   Timer? _textDraftTimer;
 
   void _nextPage() async {
@@ -228,7 +227,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                           totalSteps: Constants.jobPostingSteps,
                           currentStep: Constants.currentJobPostingStep.value,
                           selectedColor: const Color(MyColors.themeRedColor),
-                          unselectedColor: Get.context!.appColors.blackColor
+                          unselectedColor: Get.context!.appColors.silverColor
                               .withOpacity(0.8),
                         ),
                       );
@@ -517,6 +516,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                             option.icon!.url != null
                         ? SvgPicture.network(
                             option.icon!.url!,
+                            color: Get.context!.appColors.blackColor,
                             width: 40.w,
                             height: 40.h,
                           )
@@ -542,6 +542,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                 alignment: Alignment.topRight,
                 child: Checkbox(
                   side: BorderSide(
+                    color: Get.context!.appColors.blackColor,
                     width: 2.0.w,
                   ),
                   value: selectAnswer,
@@ -568,7 +569,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
         child: Card(
           elevation: 0,
           color: selectAnswer == option.optionText
-              ? Colors.red.shade50
+              ? Get.context!.appColors.colorRed200
               : Get.context!.appColors.whiteColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0.r),
@@ -589,6 +590,7 @@ class _CheckBoxQuestionsScreenState extends State<CheckBoxQuestionsScreen> {
                 ? SvgPicture.network(
                     option.icon!.url!,
                     width: 28.w,
+                    color: Get.context!.appColors.blackColor,
                     height: 28.h,
                   )
                 : const SizedBox(),

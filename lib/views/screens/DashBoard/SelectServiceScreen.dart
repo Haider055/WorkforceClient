@@ -97,7 +97,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         ? SvgPicture.asset(
                             "lib/assets/icons/postjobRedIcon.svg")
                         : SvgPicture.asset(
-                            "lib/assets/icons/postjobBlackIcon.svg"),
+                            "lib/assets/icons/postjobBlackIcon.svg",
+                            color: Get.context!.appColors.blackColor),
                     label: Strings.postJob(context),
                     backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
@@ -105,7 +106,9 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         ? SvgPicture.asset(
                             "lib/assets/icons/myordersRedIcon.svg")
                         : SvgPicture.asset(
-                            "lib/assets/icons/myordersBlackIcon.svg"),
+                            "lib/assets/icons/myordersBlackIcon.svg",
+                            color: Get.context!.appColors.blackColor,
+                          ),
                     label: Strings.myJobsText(context),
                     backgroundColor: Get.context!.appColors.whiteColor),
                 BottomNavigationBarItem(
@@ -117,7 +120,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                               ? SvgPicture.asset(
                                   "lib/assets/icons/chatRedIcon.svg")
                               : SvgPicture.asset(
-                                  "lib/assets/icons/chatBlackIcon.svg"),
+                                  "lib/assets/icons/chatBlackIcon.svg",
+                                  color: Get.context!.appColors.blackColor),
                           if (controller.unreadMessagesCount.value > 0)
                             Positioned(
                               right: -6,
@@ -156,7 +160,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                               ? SvgPicture.asset(
                                   "lib/assets/icons/notificationRedIcon.svg")
                               : SvgPicture.asset(
-                                  "lib/assets/icons/bellblackIcon.svg"),
+                                  "lib/assets/icons/bellblackIcon.svg",
+                                  color: Get.context!.appColors.blackColor),
                           if (Constants.unreadNotificationsCount.value > 0)
                             Positioned(
                               right: -6,
@@ -191,7 +196,8 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                         ? SvgPicture.asset(
                             "lib/assets/icons/profileRedicon.svg")
                         : SvgPicture.asset(
-                            "lib/assets/icons/profileBlackicon.svg"),
+                            "lib/assets/icons/profileBlackicon.svg",
+                            color: Get.context!.appColors.blackColor),
                     label: Strings.profile(context),
                     backgroundColor: Get.context!.appColors.whiteColor),
               ],
@@ -350,7 +356,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                                     left: 15.0.w, right: 15.0.w),
                                 child: Card(
                                   elevation: 0,
-                                  color: Colors.red.shade50,
+                                  color: Get.context!.appColors.colorRed200,
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -427,8 +433,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                                               Strings.loginText(Get.context!),
                                               style: TextStyle(
                                                 fontSize: 13.sp,
-                                                color: Get.context!.appColors
-                                                    .whiteColor,
+                                                color: Colors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
@@ -665,7 +670,7 @@ class SelectServiceScreen extends GetView<SelectServiceController> {
                             : "${controller.filteredOptions.toList().length} ${Strings.resultsFoundText(Get.context!)}",
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                            color: const Color(0x9C000000),
+                            color: Get.context!.appColors.blackColor,
                             fontSize: 12.5.sp,
                             fontFamily: 'Poppins')),
                   ),
@@ -776,7 +781,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                       height: 20,
                                       child: controller.sort.value ==
                                               'recently_updated'
-                                          ? Icon(
+                                          ? const Icon(
                                               Icons.check,
                                               size: 20,
                                             )
@@ -802,7 +807,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                       height: 20,
                                       child: controller.sort.value ==
                                               'recently_posted'
-                                          ? Icon(Icons.check, size: 20)
+                                          ? const Icon(Icons.check, size: 20)
                                           : null,
                                     ),
                                     Padding(
@@ -824,7 +829,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                                       height: 20,
                                       child: controller.sort.value ==
                                               'oldest_posted'
-                                          ? Icon(Icons.check, size: 20)
+                                          ? const Icon(Icons.check, size: 20)
                                           : null,
                                     ),
                                     Padding(
@@ -1301,7 +1306,9 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
             borderRadius: BorderRadius.circular(12.r),
             border: job.isSelected.value
                 ? Border.all(color: const Color(MyColors.themeRedColor))
-                : Border.all(color: const Color.fromARGB(255, 230, 228, 226)),
+                : Border.all(
+                    color: const Color(MyColors.darkMidGrayColor)
+                        .withOpacity(0.5)),
             boxShadow: [
               BoxShadow(
                 color:
@@ -1321,7 +1328,7 @@ class _PostedOrdersSectionState extends State<PostedOrdersSection> {
                   padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 4.h),
                   decoration: BoxDecoration(
                     color: Get.context!.appColors.blackColor
-                        .withValues(alpha: 0.04),
+                        .withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(9.r),
                   ),
                   child: Text(
@@ -1737,7 +1744,7 @@ class _ProfileSectionState extends State<ProfileSection> {
       bottom: false,
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: Get.context!.appColors.lightSilverColor,
+        backgroundColor: Get.context!.appColors.whiteColor,
         body: Padding(
           padding: EdgeInsets.all(8.0.r),
           child: SingleChildScrollView(
@@ -1880,20 +1887,20 @@ class _ProfileSectionState extends State<ProfileSection> {
                         ),
                       )
                     : const SizedBox(),
-                // Padding(
-                //   padding: EdgeInsets.only(left: 8.0.r, right: 8.0.r),
-                //   child: ProfileInfoCard(
-                //     icon: "lib/assets/icons/languageIcon.svg",
-                //     text: Strings.themeText(context),
-                //     onPressed: () {
-                //       try {
-                //         Get.toNamed(AppLinks.change_theme_screen);
-                //       } catch (e) {
-                //         throw Exception(e);
-                //       }
-                //     },
-                //   ),
-                // ),
+                Padding(
+                  padding: EdgeInsets.only(left: 8.0.r, right: 8.0.r),
+                  child: ProfileInfoCard(
+                    icon: "lib/assets/icons/languageIcon.svg",
+                    text: Strings.themeText(context),
+                    onPressed: () {
+                      try {
+                        Get.toNamed(AppLinks.change_theme_screen);
+                      } catch (e) {
+                        throw Exception(e);
+                      }
+                    },
+                  ),
+                ),
                 Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
@@ -1998,8 +2005,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                                     style: TextStyle(
                                       fontSize: 16
                                           .sp, // Adjust font size to fit inside
-                                      color: Get.context!.appColors
-                                          .whiteColor, // Text color
+                                      color: Colors.white, // Text color
                                     ),
                                     textAlign: TextAlign.center,
                                   ),

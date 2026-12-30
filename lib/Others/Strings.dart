@@ -36,8 +36,6 @@ class Strings {
   static String oldest(BuildContext context) =>
       AppLocalizations.of(context)!.oldest;
 
-  static String noText(BuildContext context) =>
-      AppLocalizations.of(context)!.noText;
   static String legalText(BuildContext context) =>
       AppLocalizations.of(context)!.legalText;
   static String retryText(BuildContext context) =>
@@ -323,6 +321,8 @@ class Strings {
       AppLocalizations.of(context)!.noCompleteJobsText;
   static String jobCompletedText(BuildContext context) =>
       AppLocalizations.of(context)!.jobCompletedText;
+  static String noText(BuildContext context) =>
+      AppLocalizations.of(context)!.noText;
 
   static String noCancelJobsText(BuildContext context) =>
       AppLocalizations.of(context)!.noCancelJobsText;

@@ -7,6 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:workforceclientapp/Controllers/CreateNewPasswordController.dart';
 import 'package:workforceclientapp/Controllers/OPTVerificationController.dart';
 import 'package:workforceclientapp/Others/Commons.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/CommonTextField.dart';
@@ -61,23 +62,31 @@ class CreateNewPassword extends GetView<CreateNewPasswordController> {
                             .withOpacity(0.9),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
-                      child: SvgPicture.asset(
-                        "lib/assets/icons/goback_button.svg",
-                        height: 19.h,
-                        width: 30.w,
-                        fit: BoxFit.contain,
-                      ),
+                      child: Obx(() {
+                        return SvgPicture.asset(
+                          Constants.isDarkMode.value
+                              ? "lib/assets/icons/gobackButtonDark.svg"
+                              : "lib/assets/icons/goback_button.svg",
+                          height: 19.h,
+                          width: 30.w,
+                          fit: BoxFit.contain,
+                        );
+                      }),
                     ),
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.only(top: 32.0.h),
-                child: SvgPicture.asset(
-                  "lib/assets/icons/auftragnowRedBalck.svg",
-                  fit: BoxFit.contain,
-                ),
-              ),
+              Obx(() {
+                return Padding(
+                  padding: EdgeInsets.only(top: 32.0.h),
+                  child: SvgPicture.asset(
+                    Constants.isDarkMode.value
+                        ? "lib/assets/icons/auftragnowIconWhiteRed.svg"
+                        : "lib/assets/icons/auftragnowRedBalck.svg",
+                    fit: BoxFit.contain,
+                  ),
+                );
+              }),
               Expanded(
                 child: Center(
                   child: SingleChildScrollView(

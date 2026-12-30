@@ -24,6 +24,7 @@
   "cancelledText": "ABGESAGT",
   "lightText": "Licht",
   "darkText": "Dunkel",
+  "noText": "NEIN",
   "selectThemeText": "Thema auswählen",
   "loginText": "Anmelden",
   "leftText": "übrig",

@@ -72,23 +72,31 @@ class OTPVerificationScreen extends GetView<OTPVerificationController> {
                           .withOpacity(0.9),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: SvgPicture.asset(
-                      "lib/assets/icons/goback_button.svg",
-                      height: 19.h,
-                      width: 30.w,
-                      fit: BoxFit.contain,
-                    ),
+                    child: Obx(() {
+                      return SvgPicture.asset(
+                        Constants.isDarkMode.value
+                            ? "lib/assets/icons/gobackButtonDark.svg"
+                            : "lib/assets/icons/goback_button.svg",
+                        height: 19.h,
+                        width: 30.w,
+                        fit: BoxFit.contain,
+                      );
+                    }),
                   ),
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.only(top: 32.0.h),
-              child: SvgPicture.asset(
-                "lib/assets/icons/auftragnowRedBalck.svg",
-                fit: BoxFit.contain,
-              ),
-            ),
+            Obx(() {
+              return Padding(
+                padding: EdgeInsets.only(top: 32.0.h),
+                child: SvgPicture.asset(
+                  Constants.isDarkMode.value
+                      ? "lib/assets/icons/auftragnowIconWhiteRed.svg"
+                      : "lib/assets/icons/auftragnowRedBalck.svg",
+                  fit: BoxFit.contain,
+                ),
+              );
+            }),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(

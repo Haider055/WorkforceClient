@@ -18,7 +18,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yesText => 'Evet';
 
   @override
-  String get noText => 'Hayır';
+  String get noText => 'HAYIR';
 
   @override
   String get continueText => 'Devam Et';

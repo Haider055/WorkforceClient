@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:workforceclientapp/Controllers/SplashController.dart';
-import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class SplashScreen extends GetView<SplashController> {
   const SplashScreen({super.key});
@@ -12,7 +11,7 @@ class SplashScreen extends GetView<SplashController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: Get.context!.appColors.blackColor,
+        color: Colors.black,
         child: SafeArea(
           child: Center(
             child: Column(

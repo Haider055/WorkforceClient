@@ -289,7 +289,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                         }),
 
                         // "No / maybe later"
-                        _buildRadioOption(Strings.noMaybeLater(context), _no),
+                        _buildRadioOption(Strings.noText(context), _no),
                         SizedBox(height: 16.h),
                       ],
                     ),
@@ -376,7 +376,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
             padding: EdgeInsets.all(2.0.r),
             decoration: BoxDecoration(
               color: isSelected
-                  ? const Color(0xFFFFEBEE)
+                  ? Get.context!.appColors.colorRed200
                   : Get.context!.appColors.whiteColor,
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
@@ -456,6 +456,7 @@ class UploadJobImageScreen extends GetView<UploadJobImagesController> {
                       width: double.infinity,
                       height: 70.0.h,
                       fit: BoxFit.fill,
+                      color: Get.context!.appColors.whiteColor,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

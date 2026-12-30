@@ -342,7 +342,7 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
   void locationPermissionDialog() async {
     return Get.dialog(
       Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -355,7 +355,7 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
                 padding: EdgeInsets.all(12.r),
                 decoration: BoxDecoration(
                   color: const Color(MyColors.themeRedColor)
-                      .withValues(alpha: 0.10),
+                      .withValues(alpha: 0.20),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -370,11 +370,11 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
                 maxFontSize: 16,
                 minFontSize: 12,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                   fontFamily: 'Poppins',
-                  color: Colors.black,
+                  color: Get.context!.appColors.blackColor,
                 ),
               ),
               SizedBox(height: 8.h),
@@ -383,10 +383,10 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
                 maxFontSize: 13,
                 minFontSize: 9,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontFamily: 'Poppins',
-                  color: Colors.grey,
+                  color: Get.context!.appColors.blackColor80,
                 ),
               ),
               SizedBox(height: 20.h),
@@ -408,10 +408,10 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
                         maxFontSize: 14,
                         minFontSize: 11,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontFamily: 'Poppins',
-                          color: Colors.black,
+                          color: Get.context!.appColors.blackColor,
                         ),
                       ),
                     ),
@@ -438,10 +438,10 @@ class PickAddressController extends GetxController with WidgetsBindingObserver {
                         minFontSize: 9,
                         maxLines: 1,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontFamily: 'Poppins',
-                          color: Colors.white,
+                          color: Get.context!.appColors.whiteColor,
                         ),
                       ),
                     ),

@@ -2,8 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:workforceclientapp/Controllers/OnboardingScreenController.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthButtonPrimary.dart';
@@ -69,20 +71,23 @@ class OnBoardScreen1 extends GetView<OnboardingScreenController> {
                     Obx(() {
                       return Column(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(3, (index) {
-                              // Rectangleindicator applies .w itself, so the
-                              // size is passed unscaled (it was scaled twice).
-                              return Rectangleindicator(
-                                size: controller.currentIndex.value == index
-                                    ? 40.0
-                                    : 20.0,
-                                color: controller.currentIndex.value == index
-                                    ? 0xFFD60107
-                                    : 0x7F900B09,
-                              );
-                            }),
+                          Padding(
+                            padding: EdgeInsets.only(top: 8.0.h),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(3, (index) {
+                                // Rectangleindicator applies .w itself, so the
+                                // size is passed unscaled (it was scaled twice).
+                                return Rectangleindicator(
+                                  size: controller.currentIndex.value == index
+                                      ? 40.0.w
+                                      : 20.0.w,
+                                  color: controller.currentIndex.value == index
+                                      ? 0xFFD60107
+                                      : 0x7F900B09,
+                                );
+                              }),
+                            ),
                           ),
                           Padding(
                             padding: EdgeInsets.only(
@@ -126,9 +131,14 @@ class OnBoardScreen1 extends GetView<OnboardingScreenController> {
   static const double _maxContentWidth = 500;
 
   static const List<String> _images = [
-    "lib/assets/images/splashscreenimage1.png",
-    "lib/assets/images/splashscreenimage2.png",
-    "lib/assets/images/splashscreenimage3.png",
+    "lib/assets/icons/onBoardScreenImage1.svg",
+    "lib/assets/icons/onBoardScreenImage2.svg",
+    "lib/assets/icons/onBoardScreenImage3.svg",
+  ];
+  static const List<String> _imagesDark = [
+    "lib/assets/icons/onBoardScreenImage1Dark.svg",
+    "lib/assets/icons/onBoardScreenImage2Dark.svg",
+    "lib/assets/icons/onBoardScreenImage3Dark.svg",
   ];
 
   Widget _sliderPage(BuildContext context, int page) {
@@ -158,15 +168,17 @@ class OnBoardScreen1 extends GetView<OnboardingScreenController> {
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 18.0.w),
-              child: Image.asset(_images[page], fit: BoxFit.contain),
+              child: SvgPicture.asset(
+                  Constants.isDarkMode.value
+                      ? _imagesDark[page]
+                      : _images[page],
+                  fit: BoxFit.contain),
             ),
           ),
           SizedBox(height: 16.0.h),
           HeadingTextW600(
               text: titles[page], centerAlign: true, size: 22, minSize: 18),
           SizedBox(height: 12.0.h),
-          HeadingTextW500(
-              text: headings[page], centerAlign: true, size: 18, minSize: 15),
           Headingdescription(
             text: descriptions[page],
             centerAlign: true,

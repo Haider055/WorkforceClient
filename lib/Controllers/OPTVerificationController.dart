@@ -283,7 +283,7 @@ class OTPVerificationController extends GetxController
 
     Get.dialog(
       Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Get.context!.appColors.whiteColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
@@ -351,7 +351,7 @@ class OTPVerificationController extends GetxController
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(MyColors.themeRedColor),
-                      foregroundColor: Colors.white,
+                      foregroundColor: Get.context!.appColors.whiteColor,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

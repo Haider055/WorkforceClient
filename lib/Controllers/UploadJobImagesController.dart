@@ -37,11 +37,6 @@ class UploadJobImagesController extends GetxController {
     _restoreImages();
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
   /// Saves the draft with only the photos the user agreed to share — the
   /// same rule as stashImages — without touching Constants.selectedImages.
   void saveDraft() {

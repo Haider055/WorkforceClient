@@ -33,7 +33,7 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
         padding: EdgeInsets.only(left: 15.0.w, right: 15.0.w, top: 8.0.h),
         child: Card(
           elevation: 0,
-          color: Colors.red.shade50,
+          color: Get.context!.appColors.colorRed200,
           child: Stack(
             children: [
               Padding(
@@ -73,8 +73,7 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AutoSizeText(
-                                  Strings.unFinishedJobText(
-                                      context), //Unfinished job,
+                                  Strings.unFinishedJobText(context),
                                   maxFontSize: 15,
                                   minFontSize: 9,
                                   maxLines: 1,
@@ -112,7 +111,7 @@ class _ContinueLastJobCardState extends State<ContinueLastJobCard> {
                               },
                               style: ButtonStyle(
                                 backgroundColor: WidgetStateProperty.all<Color>(
-                                    Colors.red.shade50),
+                                    Get.context!.appColors.colorRed200),
                                 side: WidgetStateProperty.all(
                                   BorderSide(
                                     color: const Color(MyColors.themeRedColor),

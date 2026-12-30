@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 /// iOS 26 "Liquid Glass" style floating tab bar.
@@ -287,7 +286,9 @@ class _GlassNavItem extends StatelessWidget {
                     fontFamily: 'Poppins',
                     fontSize: _NavTuning.labelFontSize.sp,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                    color: textColor,
+                    color: selected
+                        ? selectedColor
+                        : Get.context!.appColors.blackColor,
                     height: 1.15,
                   ),
                 ),

@@ -7,7 +7,6 @@ import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
-import 'package:workforceclientapp/views/widgets/Headingdescription.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 
 class ChangeLanguageScreen extends GetView<ChangeLanguageController> {

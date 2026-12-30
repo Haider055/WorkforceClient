@@ -181,325 +181,277 @@ class _TradesmenChatScreenState extends State<ConversationScreen>
           }
         }
       },
-      child: chat == null
-          ? Container(
-              color: Get.context!.appColors.whiteColor,
-              height: MediaQuery.of(context).size.height.h,
-              width: MediaQuery.of(context).size.width.w,
-              child: const Center(
-                child: CircularProgressIndicator(
-                  color: Color(MyColors.themeRedColor),
-                ),
-              ),
-            )
-          : GestureDetector(
-              onTap: () {
-                FocusScope.of(Get.context!).unfocus();
-              },
-              child: Scaffold(
-                backgroundColor: Get.context!.appColors.whiteColor,
-                resizeToAvoidBottomInset: true,
-                appBar: appBarWidget(),
-                body: isLoading.value || chat == null
-                    ? const ChatLoadingSkeleton() // was CircularProgressIndicator
-                    : SafeArea(
-                        child: Column(
-                          children: [
-                            Expanded(
-                              flex: 8,
-                              child: Obx(() {
-                                return ListView.builder(
-                                  controller: _scrollController,
-                                  reverse: true,
-                                  padding: EdgeInsets.only(
-                                      left: 10.w, right: 10.w, bottom: 10.h),
-                                  itemCount: chatObj!.pagination!.hasMore!
-                                      ? messagesList.length + 1
-                                      : messagesList.length,
-                                  itemBuilder: (context, index) {
-                                    if (index == messagesList.length) {
-                                      return Obx(() {
-                                        return Center(
-                                          child: isLoadMoreEnable.value
-                                              ? CircularProgressIndicator(
-                                                  color: Get.context!.appColors
-                                                      .grayColor300,
-                                                )
-                                              : DialogButton(
-                                                  text: Strings.loadMoreText(
-                                                      Get.context!),
-                                                  color: MyColors.midGrayColor,
-                                                  onPressed: () {
-                                                    isLoadMoreEnable.value =
-                                                        true;
-                                                    getLastMessages(chatObj!
-                                                        .pagination!
-                                                        .nextCursor!);
-                                                  },
-                                                ),
-                                        );
-                                      });
-                                    }
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(Get.context!).unfocus();
+        },
+        child: Scaffold(
+          backgroundColor: Get.context!.appColors.whiteColor,
+          resizeToAvoidBottomInset: true,
+          appBar: chat == null ? AppBar() : appBarWidget(),
+          body: isLoading.value || chat == null
+              ? const ChatLoadingSkeleton()
+              : SafeArea(
+                  child: Column(
+                    children: [
+                      Expanded(
+                        flex: 8,
+                        child: Obx(() {
+                          return ListView.builder(
+                            controller: _scrollController,
+                            reverse: true,
+                            padding: EdgeInsets.only(
+                                left: 10.w, right: 10.w, bottom: 10.h),
+                            itemCount: chatObj!.pagination!.hasMore!
+                                ? messagesList.length + 1
+                                : messagesList.length,
+                            itemBuilder: (context, index) {
+                              if (index == messagesList.length) {
+                                return Obx(() {
+                                  return Center(
+                                    child: isLoadMoreEnable.value
+                                        ? CircularProgressIndicator(
+                                            color: Get.context!.appColors
+                                                .grayColor300,
+                                          )
+                                        : DialogButton(
+                                            text: Strings.loadMoreText(
+                                                Get.context!),
+                                            color: MyColors.midGrayColor,
+                                            onPressed: () {
+                                              isLoadMoreEnable.value = true;
+                                              getLastMessages(chatObj!
+                                                  .pagination!.nextCursor!);
+                                            },
+                                          ),
+                                  );
+                                });
+                              }
 
-                                    final message = messagesList[index];
-                                    final showSeparator =
-                                        shouldShowDateSeparator(
-                                            index); // ✅ store result
+                              final message = messagesList[index];
+                              final showSeparator = shouldShowDateSeparator(
+                                  index); // ✅ store result
 
-                                    final messageBubble = Align(
-                                      alignment: message.senderId == clientId
-                                          ? Alignment.centerRight
-                                          : Alignment.centerLeft,
-                                      child: Container(
-                                        margin:
-                                            EdgeInsets.symmetric(vertical: 4.r),
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: 10.r, horizontal: 14.r),
-                                        constraints: BoxConstraints(
-                                          maxWidth: MediaQuery.of(context)
-                                                  .size
-                                                  .width
-                                                  .w *
-                                              0.75,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: message.senderId == clientId
-                                              ? Colors.red[700]
-                                              : context
-                                                  .appColors.cardGrayColor200,
-                                          borderRadius: message.senderId ==
-                                                  clientId
-                                              ? BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(8.r),
-                                                  topRight:
-                                                      Radius.circular(8.r),
-                                                  topLeft: Radius.circular(8.r),
-                                                  bottomRight:
-                                                      Radius.circular(0.r))
-                                              : BorderRadius.only(
-                                                  bottomLeft:
-                                                      Radius.circular(0.r),
-                                                  topRight:
-                                                      Radius.circular(8.r),
-                                                  topLeft: Radius.circular(8.r),
-                                                  bottomRight:
-                                                      Radius.circular(8.r)),
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              message.senderId == clientId
-                                                  ? CrossAxisAlignment.end
-                                                  : CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              message.message ?? "",
+                              final messageBubble = Align(
+                                alignment: message.senderId == clientId
+                                    ? Alignment.centerRight
+                                    : Alignment.centerLeft,
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(vertical: 4.r),
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 10.r, horizontal: 14.r),
+                                  constraints: BoxConstraints(
+                                    maxWidth:
+                                        MediaQuery.of(context).size.width.w *
+                                            0.75,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: message.senderId == clientId
+                                        ? Colors.red[700]
+                                        : context.appColors.cardGrayColor200,
+                                    borderRadius: message.senderId == clientId
+                                        ? BorderRadius.only(
+                                            bottomLeft: Radius.circular(8.r),
+                                            topRight: Radius.circular(8.r),
+                                            topLeft: Radius.circular(8.r),
+                                            bottomRight: Radius.circular(0.r))
+                                        : BorderRadius.only(
+                                            bottomLeft: Radius.circular(0.r),
+                                            topRight: Radius.circular(8.r),
+                                            topLeft: Radius.circular(8.r),
+                                            bottomRight: Radius.circular(8.r)),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        message.senderId == clientId
+                                            ? CrossAxisAlignment.end
+                                            : CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        message.message ?? "",
+                                        style: TextStyle(
+                                            fontSize: 13.8,
+                                            color: message.senderId == clientId
+                                                ? Colors.white
+                                                : Get.context!.appColors
+                                                    .blackColor),
+                                      ),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Align(
+                                            alignment: Alignment.bottomRight,
+                                            child: Text(
+                                              Commons.formatTime(
+                                                  message.createdAtTime ?? ''),
                                               style: TextStyle(
-                                                  fontSize: 13.8,
+                                                  fontSize: 11,
                                                   color: message.senderId ==
                                                           clientId
-                                                      ? Colors.white
+                                                      ? Colors.white70
                                                       : Get.context!.appColors
-                                                          .blackColor),
+                                                          .blackColor
+                                                          .withOpacity(0.55)),
                                             ),
-                                            Row(
+                                          ),
+                                          const SizedBox(width: 2),
+                                          message.sent
+                                              ? Icon(
+                                                  Icons.done,
+                                                  size: 14,
+                                                  color: message.senderId ==
+                                                          clientId
+                                                      ? Colors.white70
+                                                      : Get.context!.appColors
+                                                          .blackColor
+                                                          .withOpacity(0.55),
+                                                )
+                                              : const SizedBox(width: 7)
+                                        ],
+                                      ),
+                                      message.failed
+                                          ? Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Align(
-                                                  alignment:
-                                                      Alignment.bottomRight,
-                                                  child: Text(
-                                                    Commons.formatTime(
-                                                        message.createdAtTime ??
-                                                            ''),
-                                                    style: TextStyle(
-                                                        fontSize: 11,
-                                                        color: message
-                                                                    .senderId ==
-                                                                clientId
-                                                            ? Colors.white70
-                                                            : Get
-                                                                .context!
-                                                                .appColors
-                                                                .blackColor
-                                                                .withOpacity(
-                                                                    0.55)),
+                                                const Icon(
+                                                  Icons.error,
+                                                  size: 14,
+                                                  color: Colors.white70,
+                                                ),
+                                                SizedBox(
+                                                  width: 3.w,
+                                                ),
+                                                Text(
+                                                  Strings.failedText(
+                                                      Get.context!),
+                                                  textAlign: TextAlign.start,
+                                                  style: TextStyle(
+                                                    color: Colors.white70,
+                                                    fontSize: 11.sp,
+                                                    fontWeight: FontWeight.w400,
+                                                    fontFamily: 'Poppins',
                                                   ),
                                                 ),
-                                                const SizedBox(width: 2),
-                                                message.sent
-                                                    ? Icon(
-                                                        Icons.done,
-                                                        size: 14,
-                                                        color: message
-                                                                    .senderId ==
-                                                                clientId
-                                                            ? Colors.white70
-                                                            : Get
-                                                                .context!
-                                                                .appColors
-                                                                .blackColor
-                                                                .withOpacity(
-                                                                    0.55),
-                                                      )
-                                                    : const SizedBox(width: 7)
                                               ],
-                                            ),
-                                            message.failed
-                                                ? Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      const Icon(
-                                                        Icons.error,
-                                                        size: 14,
-                                                        color: Colors.white70,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 3.w,
-                                                      ),
-                                                      Text(
-                                                        Strings.failedText(
-                                                            Get.context!),
-                                                        textAlign:
-                                                            TextAlign.start,
-                                                        style: TextStyle(
-                                                          color: Colors.white70,
-                                                          fontSize: 11.sp,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          fontFamily: 'Poppins',
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                : const SizedBox(),
-                                          ],
-                                        ),
-                                      ),
-                                    );
+                                            )
+                                          : const SizedBox(),
+                                    ],
+                                  ),
+                                ),
+                              );
 
-                                    if (showSeparator) {
-                                      return Column(
-                                        children: [
-                                          _DateSeparator(
-                                              label: dateLabelFor(index)),
-                                          messageBubble,
-                                        ],
-                                      );
-                                    }
-
-                                    return messageBubble;
-                                  },
+                              if (showSeparator) {
+                                return Column(
+                                  children: [
+                                    _DateSeparator(label: dateLabelFor(index)),
+                                    messageBubble,
+                                  ],
                                 );
-                              }),
-                            ),
-                            chat!.blockedByMe
-                                ? Center(
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                            Strings.youhaveBlockedTheUser(
-                                                context),
-                                            textAlign: TextAlign.center,
-                                            style: const TextStyle(
-                                                color: Colors.grey,
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                                fontFamily: 'Poppins')),
-                                        GestureDetector(
-                                          onTap: () {
-                                            _showUnblockDialog(context, chat!);
-                                          },
-                                          child: Text(
-                                              Strings.tapToUnblock(context),
-                                              textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                  color: Colors.red,
-                                                  fontSize: 13.5,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: 'Poppins')),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                : chat!.isBlocked
-                                    ? Center(
-                                        child: Text(
-                                            Strings.youhavebeenblockedby(
-                                                context),
-                                            textAlign: TextAlign.center,
-                                            style: const TextStyle(
-                                                color: Colors.red,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w500,
-                                                fontFamily: 'Poppins')),
-                                      )
-                                    : (!hiredTradesman &&
-                                                jobStatus.value ==
-                                                    "in_progress") ||
-                                            jobStatus.value == "cancelled" ||
-                                            (hiredTradesman &&
-                                                jobStatus.value ==
-                                                    "completed") ||
-                                            (!hiredTradesman &&
-                                                jobStatus.value == "completed")
-                                        ? const SizedBox()
-                                        : Row(
-                                            children: [
-                                              Expanded(
-                                                  flex: 10,
-                                                  child: textfieldWidget()),
-                                              chat!.canSendMessage
-                                                  ? Expanded(
-                                                      flex: 2,
-                                                      child: GestureDetector(
-                                                        onTap: () {
-                                                          try {
-                                                            if (conversationContoller
-                                                                .messageTextField
-                                                                .value
-                                                                .text
-                                                                .trim()
-                                                                .isNotEmpty) {
-                                                              sendMessage(
-                                                                conversationContoller
-                                                                    .messageTextField
-                                                                    .value
-                                                                    .text,
-                                                              );
-                                                            }
-                                                          } catch (e) {
-                                                            throw Exception(e);
-                                                          }
-                                                        },
-                                                        child: Center(
-                                                          child:
-                                                              SvgPicture.asset(
-                                                            "lib/assets/icons/sendButton.svg",
-                                                            fit: BoxFit.cover,
-                                                            height: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .height /
-                                                                10,
-                                                            width: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .width /
-                                                                8,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    )
-                                                  : const SizedBox(),
-                                            ],
-                                          )
-                          ],
-                        ),
+                              }
+
+                              return messageBubble;
+                            },
+                          );
+                        }),
                       ),
-              ),
-            ),
+                      chat!.blockedByMe
+                          ? Center(
+                              child: Column(
+                                children: [
+                                  Text(Strings.youhaveBlockedTheUser(context),
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                          fontFamily: 'Poppins')),
+                                  GestureDetector(
+                                    onTap: () {
+                                      _showUnblockDialog(context, chat!);
+                                    },
+                                    child: Text(Strings.tapToUnblock(context),
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                            color: Colors.red,
+                                            fontSize: 13.5,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Poppins')),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : chat!.isBlocked
+                              ? Center(
+                                  child: Text(
+                                      Strings.youhavebeenblockedby(context),
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                          color: Colors.red,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: 'Poppins')),
+                                )
+                              : (!hiredTradesman &&
+                                          jobStatus.value == "in_progress") ||
+                                      jobStatus.value == "cancelled" ||
+                                      (hiredTradesman &&
+                                          jobStatus.value == "completed") ||
+                                      (!hiredTradesman &&
+                                          jobStatus.value == "completed")
+                                  ? const SizedBox()
+                                  : Row(
+                                      children: [
+                                        Expanded(
+                                            flex: 10, child: textfieldWidget()),
+                                        chat!.canSendMessage
+                                            ? Expanded(
+                                                flex: 2,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    try {
+                                                      if (conversationContoller
+                                                          .messageTextField
+                                                          .value
+                                                          .text
+                                                          .trim()
+                                                          .isNotEmpty) {
+                                                        sendMessage(
+                                                          conversationContoller
+                                                              .messageTextField
+                                                              .value
+                                                              .text,
+                                                        );
+                                                      }
+                                                    } catch (e) {
+                                                      throw Exception(e);
+                                                    }
+                                                  },
+                                                  child: Center(
+                                                    child: SvgPicture.asset(
+                                                      "lib/assets/icons/sendButton.svg",
+                                                      fit: BoxFit.cover,
+                                                      height:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .height /
+                                                              10,
+                                                      width:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .width /
+                                                              8,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )
+                                            : const SizedBox(),
+                                      ],
+                                    )
+                    ],
+                  ),
+                ),
+        ),
+      ),
     );
   }
 

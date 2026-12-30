@@ -21,6 +21,7 @@ class Constants {
   static String resendAvailableAt = "";
   static String selectedLang = "";
   static bool checkProfile = false;
+  static RxBool isDarkMode = false.obs;
   static List<Services> servicesList = [];
 
   static List<Map<String, dynamic>> questionsList = [];

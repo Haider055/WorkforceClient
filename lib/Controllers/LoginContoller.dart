@@ -332,7 +332,7 @@ class LoginContoller extends GetxController {
           // dialog and made the screen look frozen.
           Get.dialog(
             Dialog(
-              backgroundColor: Colors.white,
+              backgroundColor: Get.context!.appColors.whiteColor,
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               insetPadding:

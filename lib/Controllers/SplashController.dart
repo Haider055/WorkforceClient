@@ -2,6 +2,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:workforceclientapp/Controllers/ThemeController.dart';
 import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/NotificationNavigationService.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
@@ -14,7 +15,7 @@ class SplashController extends GetxController {
   void onInit() {
     super.onInit();
     Constants.checkProfile = true;
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 2), () {
       _loadSavedValue();
     });
 
@@ -31,7 +32,6 @@ class SplashController extends GetxController {
                 Strings.newNotificationText(Get.context!),
             data: message.data);
       }
-      // }
     });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       NotificationNavigationService.handleNotificationTap(message.data);
@@ -39,7 +39,13 @@ class SplashController extends GetxController {
   }
 
   Future<void> _loadSavedValue() async {
-    // EULA must be accepted before anything else, and only ever shown once.
+    if (Get.isRegistered<ThemeController>()) {
+      await Get.find<ThemeController>().applySystemTheme();
+    } else {
+      Get.put(ThemeController());
+      await Get.find<ThemeController>().applySystemTheme();
+    }
+    await Future.delayed(Duration(milliseconds: 300));
     _prefs = await SharedPreferences.getInstance();
     String lang = _prefs.getString('language') ?? "de";
     Constants.selectedLang = lang;

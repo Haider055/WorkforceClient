@@ -61,7 +61,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               }
                             },
                             child: Card(
-                              color: Get.context!.appColors.cardGrayColor50,
+                              color: Get.context!.appColors.cardGrayColor200,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                   borderRadius:
@@ -369,7 +369,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                    color: Get.context!.appColors.blackColor,
+                                    color: Get.context!.appColors.blackColor80,
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: 'Poppins')),
@@ -391,7 +391,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 Padding(
                   padding: EdgeInsets.all(4.0.r),
                   child: Container(
-                    color: const Color.fromARGB(255, 239, 237, 237),
+                    color: Get.context!.appColors.silverColor,
                     height: 1,
                   ),
                 )

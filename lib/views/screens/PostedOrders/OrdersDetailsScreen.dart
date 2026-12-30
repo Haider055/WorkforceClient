@@ -1184,7 +1184,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                       child: Card(
                         elevation: 0,
                         color: const Color(MyColors.themeRedColor)
-                            .withValues(alpha: 0.09),
+                            .withValues(alpha: 0.25),
                         child: Padding(
                           padding: EdgeInsets.all(11.0.r),
                           child: Center(
@@ -2095,7 +2095,7 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10)),
-                color: Get.context!.appColors.colorNeutral100,
+                color: Get.context!.appColors.lightSilverColor,
                 child: Column(children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2595,33 +2595,51 @@ class OrdersDetailsScreen extends GetView<PostedOrderDetailsController> {
                                               fontSize: 11.0.sp),
                                         ),
                                       )
-                                    : Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 13.0.w,
-                                            right: 13.0.w,
-                                            bottom: 0.0.h,
-                                            top: 5.0.h),
-                                        child: FullWidthElevatedButton(
-                                            onPressed: () async {
-                                              var result = await Get.to(
-                                                const ConversationScreen(),
-                                                arguments: {
-                                                  'hiredTradesman':
-                                                      hiredTradesman.value,
-                                                  'chat': null,
-                                                  'chatId': tradesmen.chatId,
-                                                  'fromWhere': 'OrderDetail'
+                                    : controller.postedJobDetail.status!
+                                                .value ==
+                                            'completed'
+                                        ? Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 13.0.w,
+                                                right: 13.0.w,
+                                                bottom: 0.0.h,
+                                                top: 5.0.h),
+                                            child: FullWidthElevatedButton(
+                                                onPressed: () {},
+                                                text:
+                                                    Strings.jobHasBeenDoneText(
+                                                        Get.context!),
+                                                color: MyColors.lightGrayColor,
+                                                textColor: MyColors.whiteColor),
+                                          )
+                                        : Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 13.0.w,
+                                                right: 13.0.w,
+                                                bottom: 0.0.h,
+                                                top: 5.0.h),
+                                            child: FullWidthElevatedButton(
+                                                onPressed: () async {
+                                                  var result = await Get.to(
+                                                    const ConversationScreen(),
+                                                    arguments: {
+                                                      'hiredTradesman':
+                                                          hiredTradesman.value,
+                                                      'chat': null,
+                                                      'chatId':
+                                                          tradesmen.chatId,
+                                                      'fromWhere': 'OrderDetail'
+                                                    },
+                                                  );
+                                                  if (result != null) {
+                                                    if (result == "update") {}
+                                                  }
                                                 },
-                                              );
-                                              if (result != null) {
-                                                if (result == "update") {}
-                                              }
-                                            },
-                                            text:
-                                                Strings.chatText(Get.context!),
-                                            color: MyColors.themeRedColor,
-                                            textColor: MyColors.whiteColor),
-                                      )
+                                                text: Strings.chatText(
+                                                    Get.context!),
+                                                color: MyColors.themeRedColor,
+                                                textColor: MyColors.whiteColor),
+                                          )
                         : Center(
                             child: Padding(
                               padding: EdgeInsets.all(4.0.r),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/route_manager.dart';
-import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
+import 'package:workforceclientapp/Others/MyColors.dart';
 
 /// Shimmering placeholder bubbles shown while a conversation loads.
 /// No extra package — the sweep is an AnimationController driving a
@@ -60,10 +61,16 @@ class _ChatLoadingSkeletonState extends State<ChatLoadingSkeleton>
             return LinearGradient(
               begin: Alignment(slide - 0.35, 0),
               end: Alignment(slide + 0.35, 0),
-              colors: const [
-                Color(0xFFEDEDED),
-                Color(0xFFFAFAFA),
-                Color(0xFFEDEDED),
+              colors: [
+                Constants.isDarkMode.value
+                    ? Get.context!.appColors.appbackgroundColor
+                    : Color(0xFFEDEDED),
+                Constants.isDarkMode.value
+                    ? Get.context!.appColors.cardGrayColor100
+                    : Color(0xFFFAFAFA),
+                Constants.isDarkMode.value
+                    ? Get.context!.appColors.appbackgroundColor
+                    : Color(0xFFEDEDED),
               ],
               stops: const [0.0, 0.5, 1.0],
             ).createShader(bounds);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:workforceclientapp/Controllers/LoginContoller.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/Others/routes.dart';
@@ -48,12 +49,16 @@ class LoginScreen extends GetView<LoginContoller> {
                               .withOpacity(0.9),
                           borderRadius: BorderRadius.circular(10.r),
                         ),
-                        child: SvgPicture.asset(
-                          "lib/assets/icons/goback_button.svg",
-                          height: 19.h,
-                          width: 30.w,
-                          fit: BoxFit.contain,
-                        ),
+                        child: Obx(() {
+                          return SvgPicture.asset(
+                            Constants.isDarkMode.value
+                                ? "lib/assets/icons/gobackButtonDark.svg"
+                                : "lib/assets/icons/goback_button.svg",
+                            height: 19.h,
+                            width: 30.w,
+                            fit: BoxFit.contain,
+                          );
+                        }),
                       ),
                     ),
                   ),
@@ -65,21 +70,29 @@ class LoginScreen extends GetView<LoginContoller> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            SvgPicture.asset(
-                              "lib/assets/icons/auftragnowRedBalck.svg",
-                              fit: BoxFit.contain,
-                            ),
+                            Obx(() {
+                              return SvgPicture.asset(
+                                Constants.isDarkMode.value
+                                    ? "lib/assets/icons/auftragnowIconWhiteRed.svg"
+                                    : "lib/assets/icons/auftragnowRedBalck.svg",
+                                fit: BoxFit.contain,
+                              );
+                            }),
                             SizedBox(
                               height: 40.h,
                             ),
-                            Center(
-                              child: SvgPicture.asset(
-                                "lib/assets/icons/Frame.svg",
-                                fit: BoxFit.contain,
-                                height: 140.0.h,
-                                width: 140.0.w,
-                              ),
-                            ),
+                            Obx(() {
+                              return Center(
+                                child: SvgPicture.asset(
+                                  !Constants.isDarkMode.value
+                                      ? "lib/assets/icons/Frame.svg"
+                                      : "lib/assets/icons/loginScreenImageDark.svg",
+                                  fit: BoxFit.contain,
+                                  height: 140.0.h,
+                                  width: 140.0.w,
+                                ),
+                              );
+                            }),
                             Align(
                                 alignment: Alignment.topLeft,
                                 child: Padding(

@@ -41,28 +41,36 @@ class SelectLanguage extends GetView<SelectLanguageController> {
       backgroundColor: Get.context!.appColors.appbackgroundColor,
       body: Stack(
         children: [
-          Padding(
-            padding: EdgeInsets.only(top: 50.0.h),
-            child: Align(
-                alignment: Alignment.topCenter,
-                child: SvgPicture.asset(
-                  "lib/assets/icons/auftragnowRedBalck.svg",
-                  fit: BoxFit.contain,
-                )),
-          ),
+          Obx(() {
+            return Padding(
+              padding: EdgeInsets.only(top: 50.0.h),
+              child: Align(
+                  alignment: Alignment.topCenter,
+                  child: SvgPicture.asset(
+                    Constants.isDarkMode.value
+                        ? "lib/assets/icons/auftragnowIconWhiteRed.svg"
+                        : "lib/assets/icons/auftragnowRedBalck.svg",
+                    fit: BoxFit.contain,
+                  )),
+            );
+          }),
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(
-                  padding: EdgeInsets.all(16.0.r),
-                  child: Image.asset(
-                    'lib/assets/images/select_language_image.png',
-                    height: 300.0.h,
-                    width: 200.0.w,
-                    fit: BoxFit.contain,
-                  ),
-                ),
+                Obx(() {
+                  return Padding(
+                    padding: EdgeInsets.all(16.0.r),
+                    child: SvgPicture.asset(
+                      Constants.isDarkMode.value
+                          ? 'lib/assets/icons/selectLangImageDark.svg'
+                          : 'lib/assets/icons/selectLangImageLight.svg',
+                      height: 180.0.h,
+                      width: 100.0.w,
+                      fit: BoxFit.contain,
+                    ),
+                  );
+                }),
                 Text(Strings.selectLanguageText(context),
                     textAlign: TextAlign.center,
                     style: TextStyle(

@@ -50,12 +50,16 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordContoller> {
                           .withOpacity(0.9),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: SvgPicture.asset(
-                      "lib/assets/icons/goback_button.svg",
-                      height: 19.h,
-                      width: 30.w,
-                      fit: BoxFit.contain,
-                    ),
+                    child: Obx(() {
+                      return SvgPicture.asset(
+                        Constants.isDarkMode.value
+                            ? "lib/assets/icons/gobackButtonDark.svg"
+                            : "lib/assets/icons/goback_button.svg",
+                        height: 19.h,
+                        width: 30.w,
+                        fit: BoxFit.contain,
+                      );
+                    }),
                   ),
                 ),
               ),

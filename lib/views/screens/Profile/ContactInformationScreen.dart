@@ -9,7 +9,6 @@ import 'package:workforceclientapp/Others/MyColors.dart';
 import 'package:workforceclientapp/Others/Strings.dart';
 import 'package:workforceclientapp/views/widgets/CommonTextFieldWhite.dart';
 import 'package:workforceclientapp/views/widgets/FullWidthElevatedButton.dart';
-import 'package:workforceclientapp/views/widgets/HeadingTextW500.dart';
 import 'package:workforceclientapp/views/widgets/HeadingTextW600.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
 

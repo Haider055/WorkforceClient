@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:workforceclientapp/Others/AppColorsExtension.dart';
+import 'package:workforceclientapp/Others/Constants.dart';
 import 'package:workforceclientapp/Others/MyColors.dart';
 
 /// Full-screen loader shown while a job draft is being restored.
@@ -40,7 +41,7 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
   Widget build(BuildContext context) {
     final msg = widget.msg?.trim() ?? '';
     return Material(
-      color: Colors.white,
+      color: Get.context!.appColors.whiteColor,
       child: SafeArea(
         child: Center(
           child: Column(
@@ -121,7 +122,9 @@ class _StepsProgressDialogState extends State<StepsProgressDialog>
       child: Padding(
         padding: const EdgeInsets.all(10.0),
         child: SvgPicture.asset(
-          "lib/assets/icons/auftragnowRedBalck.svg",
+          Constants.isDarkMode.value
+              ? "lib/assets/icons/auftragnowIconWhiteRed.svg"
+              : "lib/assets/icons/auftragnowRedBalck.svg",
           fit: BoxFit.contain,
         ),
       ),

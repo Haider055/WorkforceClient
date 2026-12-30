@@ -18,7 +18,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get yesText => 'Ja';
 
   @override
-  String get noText => 'Nein';
+  String get noText => 'NEIN';
 
   @override
   String get continueText => 'Weiter';

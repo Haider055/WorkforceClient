@@ -19,6 +19,7 @@
   "cancelledText": "CANCELLED",
   "lightText": "Light",
   "darkText": "Dark",
+  "noText": "No",
   "selectThemeText": "Select Theme",
   "loginText": "Login",
   "leftText": "Left",
